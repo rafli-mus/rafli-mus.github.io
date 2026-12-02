@@ -244,7 +244,10 @@ body.ready .hero-photo{opacity:1}
 .proj .meta .st.android-app{color:#5be38a;border-color:#1f5a33;background:rgba(91,227,138,.08)}
 .proj .meta .st.coming-soon{color:#9aa3ff;border-color:#2c3266;background:rgba(154,163,255,.08)}
 .proj-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding-bottom:4px;border-bottom:1px solid var(--red)}
-.proj-link span{color:var(--red);transition:transform .25s}.proj-link:hover span{transform:translate(3px,-3px)}
+.proj-link span{color:var(--red);transition:transform .25s}
+.proj-apk{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0b0b0b;background:var(--pc);padding:9px 14px;border-radius:999px}
+.proj-apk:hover{filter:brightness(1.1)}.proj-apk small{font-weight:500;opacity:.7;letter-spacing:.02em;text-transform:none}
+.proj-link + .proj-apk{margin-left:18px}.proj-link:hover span{transform:translate(3px,-3px)}
 .proj .tags span{font-family:var(--mono);font-size:10.5px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:#c6c6d0}
 .proj{position:relative}
 .proj>*{min-width:0}
@@ -621,10 +624,10 @@ const CONFIG = {
       tagline:"Dynamic Island ala Hyper Island untuk Poco F7.",
       desc:"Pil hitam di sekitar kamera yang melebar saat notifikasi masuk dan bisa ditekan, melebur dengan pulau bawaan saat cas, musik, telepon, timer & navigasi, sembunyi otomatis saat game/video, dan menyusut jadi titik saat panel notifikasi ditarik.",
       tags:["Java","Android","Notification Listener","Accessibility","Overlay"], link:"", color:"#8b5cf6" },
-    { type:"live", meta:"ANDROID APP", status:"Coming soon", title:"LAGZERO", italic:"Gaming Assistant",
+    { type:"live", meta:"ANDROID APP", status:"Android App", title:"LAGZERO", italic:"Gaming Assistant",
       tagline:"Asisten jaringan & performa untuk gamer Android.",
       desc:"Mengukur ping, jitter, packet loss, kecepatan internet, suhu baterai dan RAM secara nyata — tanpa angka palsu. Native Java + WebView dengan bridge JavaScript. Coba langsung di HP sebelah: itu UI aslinya, hanya angkanya disimulasikan karena browser tidak bisa mengukur jaringan seperti aplikasi Android.",
-      tags:["Java","Android","WebView","JavaScript"], demo:"demo/lagzero/index.html", link:"demo/lagzero/index.html", linkText:"Buka demo layar penuh", color:"#2fd36b" },
+      tags:["Java","Android","WebView","JavaScript"], demo:"demo/lagzero/index.html", link:"demo/lagzero/index.html", linkText:"Buka demo layar penuh", apk:"apk/LAGZERO.apk", apkInfo:"v1.8.0 · 80 KB · Android 5+", color:"#2fd36b" },
     { type:"web", meta:"WEBSITE INSTITUSI", status:"Live", title:"HIDAYATUL", italic:"Mubtadi-in",
       tagline:"Website resmi Pondok Pesantren Hidayatul Mubtadi-in, Jember.",
       desc:"Profil pondok, pendidikan, fasilitas, berita terkini, galeri kegiatan, asrama putra & putri, testimoni, dan pendaftaran santri baru — rapi di HP maupun laptop.",
@@ -746,6 +749,7 @@ $('#projList').innerHTML = CONFIG.projects.map((p, i) => `
       <p class="desc">${p.desc}</p>
       <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
       ${p.link ? `<a class="proj-link" href="${p.link}" target="_blank" rel="noopener">${p.linkText || 'Kunjungi website'} <span>↗</span></a>` : ''}
+      ${p.apk ? `<a class="proj-apk" href="${p.apk}" download>⬇ Download APK${p.apkInfo ? ` <small>${p.apkInfo}</small>` : ''}</a>` : ''}
     </div>
     <${p.link?'a':'div'} class="proj-media rv d1"${p.link?` href="${p.link}" target="_blank" rel="noopener" aria-label="Buka ${p.title}"`:''}>${projMedia(p)}</${p.link?'a':'div'}>
   </article>`).join('');
