@@ -837,9 +837,22 @@ $$('.phone.live').forEach(ph => {
   const f = ph.querySelector('iframe'), scr = ph.querySelector('.lscr');
   const fit = () => { const w = scr.clientWidth, h = scr.clientHeight; if (!w) return; ph.style.setProperty('--ls', w / 360); f.style.height = (h * 360 / w) + 'px'; };
   new ResizeObserver(fit).observe(scr); fit();
-  if (ph.dataset.flutter) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { warmFlutter(f.dataset.src); o.disconnect(); } }, { rootMargin: '2000px' }).observe(ph);
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { threshold: .35 }).observe(ph);
+  if (ph.dataset.flutter) {
+    // Demo Flutter dimuat jauh sebelum terlihat; animasi pembukanya sendiri menunggu sampai terlihat
+    // (window.splashGate di demo/*/index.html), jadi tidak ada layar muat yang sempat terlihat.
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { warmFlutter(f.dataset.src); o.disconnect(); } }, { rootMargin: '3000px' }).observe(ph);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { rootMargin: '1500px' }).observe(ph);
+  } else {
+    // demo HTML biasa (LAGZERO) ringan: jalankan saat terlihat agar animasi pembukanya tidak terlewat
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { threshold: .35 }).observe(ph);
+  }
 });
+// mesin Flutter dipakai bersama semua demo aplikasi: unduh setelah halaman tenang (kecuali mode hemat data)
+addEventListener('load', () => setTimeout(() => {
+  if (navigator.connection?.saveData) return;
+  const first = document.querySelector('.phone.live[data-flutter] iframe');
+  if (first) warmFlutter(first.dataset.src);
+}, 2500));
 
 /* liveweb: iframe dirender selebar 1280px (tampilan desktop), lalu diperkecil pas bingkai */
 $$('.lvp').forEach(vp => {

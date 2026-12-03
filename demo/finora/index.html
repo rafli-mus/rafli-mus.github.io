@@ -43,6 +43,17 @@
 
   <title>finora</title>
   <link rel="manifest" href="manifest.json">
+  <script>
+    // Di portofolio (di dalam iframe), animasi pembuka menunggu sampai demo terlihat di layar,
+    // jadi demo bisa dimuat lebih awal tanpa animasinya terlewat. Dibuka langsung: segera mulai.
+    window.splashGate = new Promise(function (go) {
+      if (window.top === window || !('IntersectionObserver' in window)) return go();
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].intersectionRatio >= 0.3) { io.disconnect(); go(); }
+      }, { threshold: [0, 0.3, 0.6, 1] });
+      io.observe(document.documentElement);
+    });
+  </script>
 </head>
 <body>
   <!--
