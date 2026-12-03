@@ -305,5 +305,6 @@ Yang bisa kamu coba di demo:
   css.textContent = `.hw-demo-badge{position:fixed;z-index:99999;left:50%;transform:translateX(-50%);top:4px;opacity:.85;font:600 8.5px/1 ui-monospace,monospace;letter-spacing:.12em;color:#ffd37a;background:rgba(20,16,4,.82);border:1px solid rgba(255,211,122,.35);padding:4px 8px;border-radius:999px;white-space:nowrap;pointer-events:none;backdrop-filter:blur(6px)}
 .hw-demo-toast{position:fixed;z-index:99999;left:50%;top:16px;transform:translateX(-50%);max-width:90vw;font:500 13px/1.4 system-ui,sans-serif;color:#fff;background:#1d1d24;border:1px solid #333;padding:10px 14px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.4)}`;
   document.head.append(css);
-  addEventListener('DOMContentLoaded', () => { const b = document.createElement('div'); b.className = 'hw-demo-badge'; b.textContent = 'DEMO · AI SIMULASI'; document.body.append(b); });
+  // tanpa label melayang; saat dibuka layar penuh cukup pemberitahuan singkat sekali
+  if (!EMBED) addEventListener('load', () => { try { if (SS.getItem('hw_noted')) return; SS.setItem('hw_noted', '1'); } catch { /* abaikan */ } setTimeout(() => demoToast('Mode demo — jawaban AI di sini disimulasikan.'), 900); });
 }());
