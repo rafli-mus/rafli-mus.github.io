@@ -7,15 +7,15 @@
 <meta name="theme-color" content="#050507">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#050507; --bg2:#0b0b10; --line:#1c1c24; --text:#e9e9ef; --muted:#8a8a99;
   --red:#ff3b3b; --orange:#ff6a3d; --card:rgba(255,255,255,.035);
-  --display:'Archivo',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif;
   --serif:'Instrument Serif',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;font-variation-settings:'opsz' 12}
 html{scroll-behavior:smooth;background:var(--bg);overflow-x:hidden;overflow-x:clip}
 body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body.menu-open{overflow:hidden}
@@ -230,7 +230,11 @@ body.ready .hero-photo{opacity:1}
 #projects .head{max-width:1300px;margin:0 auto clamp(40px,7vw,90px)}
 #projects .head h2{font-size:clamp(40px,7vw,96px);margin-top:14px}
 .proj{max-width:1300px;margin:0 auto clamp(56px,8vw,120px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,80px);align-items:center}
-.proj:nth-child(even) .proj-media{order:-1}
+.proj.alt .proj-media{order:-1}
+.proj-group{max-width:1300px;margin:0 auto clamp(36px,6vw,70px);display:flex;align-items:flex-end;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.proj-group h3{font-size:clamp(30px,4.6vw,58px)}
+.proj-group .n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);margin-left:auto;padding-bottom:6px;white-space:nowrap}
+.proj-group:not(:first-child){margin-top:clamp(70px,10vw,140px)}
 .proj .meta{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--muted);margin-bottom:14px}
 .proj h3{font-size:clamp(34px,4.6vw,64px)}
 .proj h3 .serif{display:block;font-size:.85em;line-height:1.1;background:linear-gradient(180deg,#fff,#b9b9c8);-webkit-background-clip:text;background-clip:text}
@@ -739,8 +743,16 @@ function projMedia(p){
     </div>`;
   return '';
 }
-$('#projList').innerHTML = CONFIG.projects.map((p, i) => `
-  <article class="proj t-${p.type}" style="--pc:${p.color || '#ff3b3b'}">
+const isApp = p => p.type === 'island' || p.type === 'live';
+const GROUPS = [
+  { title:"Website", italic:"& Web App", items: CONFIG.projects.filter(p => !isApp(p)) },
+  { title:"Aplikasi", italic:"Android", items: CONFIG.projects.filter(isApp) },
+];
+let projNo = 0;
+$('#projList').innerHTML = GROUPS.filter(g => g.items.length).map(g => `
+  <div class="proj-group rv"><h3 class="chrome">${g.title} <span class="serif">${g.italic}</span></h3><span class="n">${g.items.length} PROYEK</span></div>` +
+  g.items.map((p, k) => [p, projNo++, k]).map(([p, i, k]) => `
+  <article class="proj t-${p.type}${k % 2 ? ' alt' : ''}" style="--pc:${p.color || '#ff3b3b'}">
     <div class="proj-text rv">
       <span class="proj-no">${String(i+1).padStart(2,'0')}</span>
       <div class="meta">${String(i+1).padStart(2,'0')} — ${p.meta}${p.status ? `<span class="st ${p.status.toLowerCase().replace(/\s+/g,'-')}">${p.status}</span>` : ''}</div>
@@ -752,7 +764,7 @@ $('#projList').innerHTML = CONFIG.projects.map((p, i) => `
       ${p.apk ? `<a class="proj-apk" href="${p.apk}" download>⬇ Download APK${p.apkInfo ? ` <small>${p.apkInfo}</small>` : ''}</a>` : ''}
     </div>
     <${p.link?'a':'div'} class="proj-media rv d1"${p.link?` href="${p.link}" target="_blank" rel="noopener" aria-label="Buka ${p.title}"`:''}>${projMedia(p)}</${p.link?'a':'div'}>
-  </article>`).join('');
+  </article>`).join('')).join('');
 
 /* website: gambar halaman penuh bergulir pelan saat terlihat (berhenti saat disentuh/hover) */
 function setupPan(vp){
@@ -861,6 +873,20 @@ function noise(canvas, {density=.0018, alpha=1, mono=false}={}) {
    5. batang tegak lagi & menjadi huruf I, titik di bawahnya memudar
    6. nama ditahan, lalu diganti huruf demi huruf menjadi PORTFOLIO
    7. role muncul, layar berbintik, PORTFOLIO meluncur ke judul hero */
+/* ingat posisi scroll sebelum pindah halaman (mis. buka website proyek),
+   supaya saat tombol kembali ditekan, halaman langsung balik ke posisi tadi */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const saveScroll = () => { try { sessionStorage.setItem('scrollY', String(Math.round(scrollY))); } catch(e){} };
+addEventListener('pagehide', saveScroll);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveScroll(); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href]')) saveScroll(); }, true);
+const backY = (() => { try { return +sessionStorage.getItem('scrollY') || 0; } catch(e){ return 0; } })();
+function restoreScroll(){
+  if (!backY) return;
+  // ulangi beberapa kali karena tinggi halaman bisa berubah saat gambar dimuat
+  [0, 120, 400, 900].forEach(ms => setTimeout(() => scrollTo({ top: backY, behavior: 'instant' }), ms));
+}
+
 (function loader(){
   const L = $('#loader'), wrap = $('#ldWrap'), txt = $('#ldText'), ball = $('.ld-ball'), bar = $('.ld-bar'), glow = $('.ld-glow');
   let finished = false, stopNoise = () => {};
@@ -871,11 +897,12 @@ function noise(canvas, {density=.0018, alpha=1, mono=false}={}) {
     setTimeout(() => stopNoise(), 900);
   }
   L.addEventListener('click', done);
+  if (backY > 0) { done(); restoreScroll(); return; }
   if (reduce || location.hash || location.search.includes('skip')) { done(); return; }
 
   // tunggu font siap supaya posisi huruf I terukur tepat (maks 3 detik)
   const fontReady = document.fonts && document.fonts.load
-    ? Promise.race([document.fonts.load('900 100px Archivo'), new Promise(r => setTimeout(r, 3000))])
+    ? Promise.race([document.fonts.load('800 100px "Bricolage Grotesque"'), new Promise(r => setTimeout(r, 3000))])
     : Promise.resolve();
   fontReady.then(() => { if (!finished) run(); });
 
