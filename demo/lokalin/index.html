@@ -58,11 +58,18 @@
     // Di portofolio (di dalam iframe), animasi pembuka menunggu sampai demo terlihat di layar,
     // jadi demo bisa dimuat lebih awal tanpa animasinya terlewat. Dibuka langsung: segera mulai.
     window.splashGate = new Promise(function (go) {
-      if (window.top === window || !('IntersectionObserver' in window)) return go();
-      var io = new IntersectionObserver(function (es) {
-        if (es[0].intersectionRatio >= 0.3) { io.disconnect(); go(); }
+      var fe = null, P = window.parent;
+      try { fe = window.frameElement; } catch (e) {}
+      if (!fe || !P.IntersectionObserver) return go();
+      // amati elemen iframe dari halaman induk (lebih andal daripada <html> milik Flutter)
+      var io = new P.IntersectionObserver(function (es) {
+        if (es[es.length - 1].intersectionRatio >= 0.3) {
+          io.disconnect(); go();
+          // bangunkan render Flutter yang dimuat saat masih di luar layar
+          window.dispatchEvent(new Event('resize'));
+        }
       }, { threshold: [0, 0.3, 0.6, 1] });
-      io.observe(document.documentElement);
+      io.observe(fe);
     });
   </script>
 </head>
