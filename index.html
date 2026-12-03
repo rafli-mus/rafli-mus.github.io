@@ -590,10 +590,10 @@ const CONFIG = {
   // type: "web" (bingkai browser, gambar halaman penuh bergulir otomatis), "app" (bingkai HP), "island" (animasi dynamic island)
   // status: "Live" / "Beta" / "Design" / "Coming soon".  link boleh dikosongkan.
   projects: [
-    { type:"web", meta:"AI PLATFORM", status:"Beta", title:"HOWHY", italic:"AI Assistant",
+    { type:"live", group:"web", meta:"AI PLATFORM", status:"Beta", title:"HOWHY", italic:"AI Assistant",
       tagline:"Satu tempat untuk semua rasa penasaranmu.",
-      desc:"Platform AI multi-model dalam satu akun: chat, merangkum dokumen, bantuan coding, ngobrol lewat suara, sampai HoWhy Hologram — 35+ AI tools, paket berlangganan, ditenagai Gemini, Claude, ChatGPT & OpenRouter.",
-      tags:["AI","Multi-Model","Voice","Auth","Payments"], image:"img/howhy-full.webp", link:"https://howhy-ai-production.up.railway.app", color:"#4d7cff" },
+      desc:"Platform AI multi-model dalam satu akun: chat, merangkum dokumen, bantuan coding, ngobrol lewat suara, sampai HoWhy Hologram — 35+ AI tools, paket berlangganan, ditenagai Gemini, Claude, ChatGPT & OpenRouter. Yang ada di HP sebelah adalah tampilan aslinya, hanya jawaban AI-nya yang disimulasikan.",
+      tags:["AI","Multi-Model","Voice","Auth","Payments"], demo:"demo/howhy/index.html", link:"demo/howhy/index.html", linkText:"Buka demo layar penuh", hint:"Coba langsung — tanya “Kenapa langit berwarna biru?”", color:"#4d7cff" },
     { type:"web", meta:"SISTEM INFORMASI", status:"Live", title:"SISPENA", italic:"Sertifikasi Profesi",
       tagline:"Sistem Informasi Sertifikasi Profesi Kelautan & Perikanan — LSP BPPP Banyuwangi.",
       desc:"Lacak status sertifikasi dengan NIK, alur sertifikasi 5 langkah, cek validitas sertifikat, jadwal uji, daftar online, berita & pengumuman — lengkap dengan akun peserta dan mode gelap.",
@@ -743,7 +743,8 @@ function projMedia(p){
     </div>`;
   return '';
 }
-const isApp = p => p.type === 'island' || p.type === 'live';
+// group: "web" / "app" (kalau kosong: island & live dianggap aplikasi)
+const isApp = p => p.group ? p.group === 'app' : (p.type === 'island' || p.type === 'live');
 const GROUPS = [
   { title:"Website", italic:"& Web App", items: CONFIG.projects.filter(p => !isApp(p)) },
   { title:"Aplikasi", italic:"Android", items: CONFIG.projects.filter(isApp) },

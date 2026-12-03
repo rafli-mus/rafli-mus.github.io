@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sandbox</title></head><body><script>
+// Dimuat di iframe sandbox tanpa allow-same-origin, jadi tidak bisa membaca cookie atau halaman HoWhy.
+// Kode berjalan di worker supaya perulangan tak berujung tidak membekukan tab; induk menghapus iframe saat waktu habis.
+function jsWorker() {
+  const show = (v) => { if (typeof v === 'string') return v; try { return JSON.stringify(v); } catch { return String(v); } };
+  const log = (...a) => postMessage({ type: 'out', text: a.map(show).join(' ') });
+  console.log = console.info = console.warn = console.error = console.debug = log;
+  self.onmessage = async (e) => {
+    try {
+      const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+      const result = await new AsyncFunction(e.data)();
+      if (result !== undefined) log(result);
+      postMessage({ type: 'done' });
+    } catch (err) { postMessage({ type: 'error', text: String(err && err.message || err) }); }
+  };
+}
+function pyWorker() {
+  const base = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+  self.onmessage = async (e) => {
+    try {
+      postMessage({ type: 'status', text: 'Memuat Python… (pertama kali butuh beberapa detik)' });
+      importScripts(base + 'pyodide.js');
+      const send = (text) => postMessage({ type: 'out', text });
+      const py = await loadPyodide({ indexURL: base, stdout: send, stderr: send });
+      postMessage({ type: 'status', text: 'Menjalankan…' });
+      await py.loadPackagesFromImports(e.data);
+      const result = await py.runPythonAsync(e.data);
+      if (result !== undefined && result !== null) send(String(result));
+      postMessage({ type: 'done' });
+    } catch (err) { postMessage({ type: 'error', text: String(err && err.message || err) }); }
+  };
+}
+addEventListener('message', (e) => {
+  if (e.source !== parent) return;
+  const fn = e.data.lang === 'py' ? pyWorker : jsWorker;
+  const worker = new Worker(URL.createObjectURL(new Blob(['(' + fn + ')()'], { type: 'text/javascript' })));
+  worker.onmessage = (m) => parent.postMessage(m.data, '*');
+  worker.onerror = (err) => parent.postMessage({ type: 'error', text: err.message || 'Kode gagal dijalankan' }, '*');
+  worker.postMessage(e.data.code);
+});
+parent.postMessage({ type: 'ready' }, '*');
+</script></body></html>

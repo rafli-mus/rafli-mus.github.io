@@ -1,0 +1,10 @@
+/* ===== Loader HoWhy: logo + putaran ===== */
+.ld{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#000;opacity:0;transition:opacity .25s ease}
+.ld.on{opacity:1}.ld.out{opacity:0;transition:opacity .35s ease}
+.ld-wrap{position:relative;width:92px;height:92px;display:grid;place-items:center}
+.ld-spin{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.1);border-top-color:#fff;animation:ld-rot .8s linear infinite}
+.ld-logo{width:44px;height:auto;fill:#fff}
+@keyframes ld-rot{to{transform:rotate(360deg)}}
+:root[data-theme=light] .ld{background:#fff}:root[data-theme=light] .ld-logo{fill:#000}
+:root[data-theme=light] .ld-spin{border-color:rgba(0,0,0,.1);border-top-color:#000}
+@media(prefers-reduced-motion:reduce){.ld-spin{animation-duration:2.4s}}
