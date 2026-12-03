@@ -338,6 +338,11 @@ body.ready .hero-photo{opacity:1}
 .pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 0 var(--pc);animation:pd 1.6s infinite}
 @keyframes pd{70%{box-shadow:0 0 0 8px transparent}}
 @media(max-width:760px){.live-stage{aspect-ratio:3/4}.phone.live{height:88%}}
+/* liveweb: website asli (versi desktop) di dalam bingkai browser, bisa diklik */
+.lweb-stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lweb-stage .browser{width:100%}
+.browser .vp.lvp{background:#000}
+.lvp iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--ls,.4))}
 /* dynamic island */
 .island-stage{aspect-ratio:16/11;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border-radius:12px;padding-top:5%;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
 .phone.big{height:150%;flex:none;padding:clamp(5px,.6vw,8px);border-radius:clamp(30px,3vw,44px)}
@@ -590,10 +595,10 @@ const CONFIG = {
   // type: "web" (bingkai browser, gambar halaman penuh bergulir otomatis), "app" (bingkai HP), "island" (animasi dynamic island)
   // status: "Live" / "Beta" / "Design" / "Coming soon".  link boleh dikosongkan.
   projects: [
-    { type:"live", group:"web", meta:"AI PLATFORM", status:"Beta", title:"HOWHY", italic:"AI Assistant",
+    { type:"liveweb", group:"web", meta:"AI PLATFORM", status:"Live", title:"HOWHY", italic:"AI Assistant",
       tagline:"Satu tempat untuk semua rasa penasaranmu.",
-      desc:"Platform AI multi-model dalam satu akun: chat, merangkum dokumen, bantuan coding, ngobrol lewat suara, sampai HoWhy Hologram — 35+ AI tools, paket berlangganan, ditenagai Gemini, Claude, ChatGPT & OpenRouter. Yang ada di HP sebelah adalah tampilan aslinya, hanya jawaban AI-nya yang disimulasikan.",
-      tags:["AI","Multi-Model","Voice","Auth","Payments"], demo:"demo/howhy/index.html", link:"demo/howhy/index.html", linkText:"Buka demo layar penuh", hint:"Coba langsung — tanya “Kenapa langit berwarna biru?”", color:"#4d7cff" },
+      desc:"Platform AI multi-model dalam satu akun: chat, merangkum dokumen, bantuan coding, ngobrol lewat suara, sampai HoWhy Hologram — 35+ AI tools, paket berlangganan, ditenagai Gemini, Claude, ChatGPT & OpenRouter. Yang tampil di layar ini adalah tampilan aslinya dan bisa langsung dicoba, hanya jawaban AI-nya yang disimulasikan.",
+      tags:["AI","Multi-Model","Voice","Auth","Payments"], demo:"demo/howhy/index.html", url:"howhy · demo", link:"demo/howhy/index.html", linkText:"Buka demo layar penuh", hint:"Coba langsung — tanya “Kenapa langit berwarna biru?”", color:"#4d7cff" },
     { type:"web", meta:"SISTEM INFORMASI", status:"Live", title:"SISPENA", italic:"Sertifikasi Profesi",
       tagline:"Sistem Informasi Sertifikasi Profesi Kelautan & Perikanan — LSP BPPP Banyuwangi.",
       desc:"Lacak status sertifikasi dengan NIK, alur sertifikasi 5 langkah, cek validitas sertifikat, jadwal uji, daftar online, berita & pengumuman — lengkap dengan akun peserta dan mode gelap.",
@@ -708,6 +713,14 @@ function projMedia(p){
       <div class="vp"><img src="${p.image}" alt="Tampilan ${p.title}" loading="lazy"></div>
     </div>
     ${p.mobile ? `<div class="phone mini"><span class="cam"></span><div class="pscr"><img src="${p.mobile}" alt="${p.title} di HP" loading="lazy"></div></div>` : ''}`;
+  if (p.type === 'liveweb') return `
+    <div class="lweb-stage">
+      <div class="browser lweb">
+        <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${p.url || ''}</span><b class="live-dot">DEMO</b></div>
+        <div class="vp lvp"><iframe data-src="${p.demo}" title="Demo ${p.title}" loading="lazy"></iframe></div>
+      </div>
+      <div class="live-hint"><span class="pulse-dot"></span>${p.hint || 'Coba langsung — klik di dalam layar'}</div>
+    </div>`;
   if (p.type === 'dash') return `
     <div class="browser dash">
       <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${p.url}/<b class="path">${p.pages[0][0].toLowerCase().replace(/\s+/g,'-')}</b></span></div>
@@ -779,7 +792,7 @@ function setupPan(vp){
   if (img.complete) calc(); else img.addEventListener('load', calc);
   addEventListener('resize', calc);
 }
-$$('.browser .vp:not(.dvp)').forEach(setupPan);
+$$('.browser .vp:not(.dvp):not(.lvp)').forEach(setupPan);
 const panObs = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('run', e.isIntersecting)), {threshold:.25});
 $$('.browser .vp:not(.dvp), .phones, .phone.mini').forEach(v => panObs.observe(v));
 /* dash: ganti halaman otomatis, kursor bergerak ke menu yang "diklik" */
@@ -804,6 +817,14 @@ $$('.phone.live').forEach(ph => {
   const fit = () => { const w = scr.clientWidth, h = scr.clientHeight; if (!w) return; ph.style.setProperty('--ls', w / 360); f.style.height = (h * 360 / w) + 'px'; };
   new ResizeObserver(fit).observe(scr); fit();
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { rootMargin: '400px' }).observe(ph);
+});
+
+/* liveweb: iframe dirender selebar 1280px (tampilan desktop), lalu diperkecil pas bingkai */
+$$('.lvp').forEach(vp => {
+  const f = vp.querySelector('iframe');
+  const fit = () => { const w = vp.clientWidth, h = vp.clientHeight; if (!w) return; const k = w / 1280; vp.style.setProperty('--ls', k); f.style.height = (h / k) + 'px'; };
+  new ResizeObserver(fit).observe(vp); fit();
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { rootMargin: '400px' }).observe(vp);
 });
 
 $$('.phone.mini').forEach(m => { const img = m.querySelector('img'); const f = () => m.style.setProperty('--md', -Math.max(0, img.offsetHeight - m.querySelector('.pscr').clientHeight) + 'px'); img.complete ? f() : img.addEventListener('load', f); addEventListener('resize', f); });
