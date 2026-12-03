@@ -655,15 +655,15 @@ const CONFIG = {
     { type:"live", meta:"FLUTTER APP", status:"Android App", title:"FINORA", italic:"Personal Finance Tracker",
       tagline:"Take control of your money.",
       desc:"Aplikasi pencatat keuangan pribadi berbahasa Indonesia: catat pemasukan & pengeluaran, anggaran per kategori dengan peringatan, statistik arus kas & grafik donat, mode terang/gelap — offline dengan SQLite. Yang di HP sebelah adalah aplikasi aslinya (build Flutter Web); ketuk “Coba dengan Akun Demo”.",
-      tags:["Flutter","Dart","Riverpod","SQLite","Material 3"], demo:"demo/finora/index.html", link:"https://github.com/rafli-mus/finora", linkText:"Lihat kode di GitHub", hint:"Coba langsung — ketuk “Coba dengan Akun Demo”", color:"#3f7d5c" },
+      tags:["Flutter","Dart","Riverpod","SQLite","Material 3"], flutter:true, demo:"demo/finora/index.html", link:"https://github.com/rafli-mus/finora", linkText:"Lihat kode di GitHub", hint:"Coba langsung — ketuk “Coba dengan Akun Demo”", color:"#3f7d5c" },
     { type:"live", meta:"FLUTTER APP", status:"Android App", title:"PATUNGAN", italic:"Split Bill App",
       tagline:"Bagi tagihan, tanpa ribet.",
       desc:"Catat pengeluaran bersama — trip, kos, nongkrong — lalu hitung otomatis siapa transfer ke siapa dengan transfer sesedikit mungkin. Bagi rata, per nominal, atau per porsi; tandai lunas sekali ketuk; salin ringkasan ke WhatsApp. Yang di HP sebelah adalah aplikasi aslinya (build Flutter Web).",
-      tags:["Flutter","Dart","Riverpod","SQLite","Algoritma"], demo:"demo/patungan/index.html", link:"https://github.com/rafli-mus/arenix", linkText:"Lihat kode di GitHub", color:"#2e8b57" },
+      tags:["Flutter","Dart","Riverpod","SQLite","Algoritma"], flutter:true, demo:"demo/patungan/index.html", link:"https://github.com/rafli-mus/arenix", linkText:"Lihat kode di GitHub", color:"#2e8b57" },
     { type:"live", meta:"FLUTTER APP · UMKM", status:"Android App", title:"LOKALIN", italic:"Etalase UMKM Lokal",
       tagline:"Usaha lokal, gampang ditemukan.",
       desc:"Aplikasi untuk mendaftarkan dan mencari UMKM di sekitar, mulai dari batik, kuliner, kopi, sampai kerajinan. Pemilik usaha mengisi profil dan katalog produk lewat formulir 4 langkah, sedangkan pembeli bisa mencari per kategori atau kecamatan lalu langsung menghubungi penjual lewat WhatsApp. Yang di HP sebelah adalah aplikasi aslinya (build Flutter Web), dan data UMKM di dalamnya hanya contoh.",
-      tags:["Flutter","Dart","Material 3","SharedPreferences","url_launcher"], demo:"demo/lokalin/index.html", link:"https://github.com/rafli-mus/lokalin", linkText:"Lihat kode di GitHub", hint:"Coba langsung — buka tab “Usahaku” lalu daftarkan usaha", color:"#b4532a" },
+      tags:["Flutter","Dart","Material 3","SharedPreferences","url_launcher"], flutter:true, demo:"demo/lokalin/index.html", link:"https://github.com/rafli-mus/lokalin", linkText:"Lihat kode di GitHub", hint:"Coba langsung — buka tab “Usahaku” lalu daftarkan usaha", color:"#b4532a" },
   ],
 
   game: ["CODE THAT", "SHIPS"],   // tulisan yang dihancurkan di game (A-Z, spasi, !)
@@ -740,7 +740,7 @@ function projMedia(p){
     <div class="dtabs">${p.pages.map((g, k) => `<button class="${k ? '' : 'on'}" data-k="${k}">${g[0]}</button>`).join('')}</div>`;
   if (p.type === 'live') return `
     <div class="live-stage">
-      <div class="phone live"><span class="cam"></span><div class="lscr"><iframe data-src="${p.demo}" title="Demo ${p.title}"></iframe></div></div>
+      <div class="phone live"${p.flutter ? ' data-flutter="1"' : ''}><span class="cam"></span><div class="lscr"><iframe data-src="${p.demo}" title="Demo ${p.title}"></iframe></div></div>
       <div class="live-hint"><span class="pulse-dot"></span>${p.hint || 'Coba langsung — ketuk layarnya'}</div>
     </div>`;
   if (p.type === 'app') return `
@@ -822,12 +822,23 @@ $$('.proj').forEach(pr => {
   tabs.forEach((t, i) => t.addEventListener('click', () => { show(i); loop(); }));
   panObs.observe(vp); loop();
 });
-/* live: muat demo aplikasi saat hampir terlihat, skala iframe 360px ke lebar layar HP */
+/* live: demo aplikasi baru DIJALANKAN saat HP-nya benar-benar terlihat, supaya animasi pembukanya
+   selalu kelihatan dari awal. Supaya tetap cepat, berkas berat (mesin Flutter + kode aplikasi)
+   sudah diunduh lebih dulu di latar belakang saat kartunya masih jauh. */
+const FLUTTER_ENGINE = '4d35714800b9266b6693a58e1225ecd7e9e45ed7'; // samakan dengan engineRevision di demo/*/flutter_bootstrap.js
+const warmed = new Set();
+function warm(url){ if (warmed.has(url)) return; warmed.add(url); fetch(url, { mode:'cors', credentials:'omit', priority:'low' }).catch(() => {}); }
+function warmFlutter(demo){
+  const ck = 'https://www.gstatic.com/flutter-canvaskit/' + FLUTTER_ENGINE + '/' + (navigator.userAgentData?.brands?.some(b => /Chromium/.test(b.brand)) ? 'chromium/' : '');
+  warm(ck + 'canvaskit.js'); warm(ck + 'canvaskit.wasm');
+  warm(demo.replace(/index\.html.*$/, 'main.dart.js'));
+}
 $$('.phone.live').forEach(ph => {
   const f = ph.querySelector('iframe'), scr = ph.querySelector('.lscr');
   const fit = () => { const w = scr.clientWidth, h = scr.clientHeight; if (!w) return; ph.style.setProperty('--ls', w / 360); f.style.height = (h * 360 / w) + 'px'; };
   new ResizeObserver(fit).observe(scr); fit();
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { rootMargin: '400px' }).observe(ph);
+  if (ph.dataset.flutter) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { warmFlutter(f.dataset.src); o.disconnect(); } }, { rootMargin: '2000px' }).observe(ph);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { threshold: .35 }).observe(ph);
 });
 
 /* liveweb: iframe dirender selebar 1280px (tampilan desktop), lalu diperkecil pas bingkai */

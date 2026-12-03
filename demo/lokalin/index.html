@@ -43,8 +43,26 @@
 
   <title>Lokalin — UMKM Lokal</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#B4532A">
+  <style>
+    html,body{margin:0;height:100%;background:#B4532A}
+    /* splash instan selagi Flutter dimuat; posisi logo sama dengan SplashScreen di Flutter */
+    #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#B4532A;z-index:9;transition:opacity .25s ease}
+    #boot img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 24px rgba(0,0,0,.18);animation:breathe 1.4s ease-in-out infinite}
+    #boot.gone{opacity:0;pointer-events:none}
+    @keyframes breathe{50%{transform:scale(.94)}}
+  </style>
 </head>
 <body>
+  <div id="boot"><img src="logo_mark.png" alt="Lokalin"></div>
+  <script>
+    addEventListener('flutter-first-frame', function () {
+      var b = document.getElementById('boot');
+      setTimeout(function () { b.classList.add('gone'); }, 200);
+      setTimeout(function () { b.remove(); }, 600);
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
