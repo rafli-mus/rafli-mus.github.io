@@ -190,7 +190,7 @@ body.ready .hero-photo{opacity:1}
 .hero-photo .ph{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1e1e26,#07070b 70%)}
 .hero-photo .ph svg{width:55%;opacity:.9}
 .hero-photo canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 45% 50% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 45% 50% at 50% 40%,#000 20%,transparent 75%)}
-#heroDust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#heroDust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
 #home.dusty .hero-photo{transition:none;opacity:.002;will-change:opacity}
 /* HP: blur di belakang nav/kartu harus dihitung ulang tiap frame saat debu bergerak -> berat, jadi dimatikan */
 @media (pointer:coarse){nav{backdrop-filter:none;-webkit-backdrop-filter:none}.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:#101016f2}}
@@ -218,9 +218,7 @@ body.ready .hero-photo{opacity:1}
 .scroll-hint{position:absolute;right:clamp(18px,4vw,48px);bottom:28px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted);writing-mode:vertical-rl}
 
 /* ---------- ABOUT ---------- */
-#about{padding-top:0}
-.noise-strip{height:46px;margin:0 calc(-1*clamp(20px,5vw,64px)) clamp(48px,8vw,100px);position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.noise-strip canvas{width:100%;height:100%}
+#about{padding-top:calc(46px + clamp(48px,8vw,100px))}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;max-width:1200px;margin:0 auto}
 .about-grid h2{font-size:clamp(70px,12vw,170px);text-transform:none;margin-top:14px}
 .glass{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:clamp(20px,3vw,32px);backdrop-filter:blur(12px);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
@@ -526,7 +524,6 @@ footer{display:flex;justify-content:space-between;max-width:1200px;margin:clamp(
 
 <!-- ===== ABOUT ===== -->
 <section id="about">
-  <div class="noise-strip"><canvas id="strip"></canvas></div>
   <div class="about-grid">
     <div class="rv">
       <div class="label">About me</div>
@@ -1372,7 +1369,6 @@ function startHero(){
   setInterval(() => { h.classList.remove('glitch'); void h.offsetWidth; h.classList.add('glitch'); }, 4200);
 }
 noise($('#grain'), {density:.02, mono:true, alpha:.55});
-noise($("#strip"), {density:.04});
 
 /* ---------- cursor ---------- */
 (function cursor(){
