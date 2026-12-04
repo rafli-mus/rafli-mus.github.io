@@ -673,7 +673,7 @@ const CONFIG = {
     { type:"live", meta:"ANDROID APP", status:"Android App", title:"LAGZERO", italic:"Gaming Assistant",
       tagline:"Asisten jaringan & performa untuk gamer Android.",
       desc:"Mengukur ping, jitter, packet loss, kecepatan internet, suhu baterai dan RAM secara nyata — tanpa angka palsu. Native Java + WebView dengan bridge JavaScript. Coba langsung di HP sebelah: itu UI aslinya, hanya angkanya disimulasikan karena browser tidak bisa mengukur jaringan seperti aplikasi Android.",
-      tags:["Java","Android","WebView","JavaScript"], demo:"demo/lagzero/index.html", link:"https://github.com/rafli-mus/lagzero", linkText:"Lihat kode di GitHub", color:"#2fd36b" },
+      tags:["Java","Android","WebView","JavaScript"], demo:"demo/lagzero/index.html?v=2", link:"https://github.com/rafli-mus/lagzero", linkText:"Lihat kode di GitHub", color:"#2fd36b" },
     { type:"web", meta:"WEBSITE INSTITUSI", status:"Live", title:"HIDAYATUL", italic:"Mubtadi-in",
       tagline:"Website resmi Pondok Pesantren Hidayatul Mubtadi-in, Jember.",
       desc:"Profil pondok, pendidikan, fasilitas, berita terkini, galeri kegiatan, asrama putra & putri, testimoni, dan pendaftaran santri baru — rapi di HP maupun laptop.",
@@ -1084,7 +1084,11 @@ $$('.proj').forEach(pr => {
 let lastScrollAt = 0;
 ['scroll', 'touchmove', 'wheel'].forEach(ev => addEventListener(ev, () => lastScrollAt = performance.now(), { passive: true }));
 const loadQ = []; let demoBusy = false;
-function loadDemo(f){ if (f._q) return; f._q = 1; loadQ.push(f); pumpDemos(); }
+function loadDemo(f, light){
+  if (f._q) return; f._q = 1;
+  if (light) { f.src = f.dataset.src; return; }   // demo ringan (LAGZERO, ~80 KB): langsung, tidak ikut antre di belakang Flutter
+  loadQ.push(f); pumpDemos();
+}
 function pumpDemos(){
   if (demoBusy || !loadQ.length) return;
   const quiet = performance.now() - lastScrollAt;
@@ -1120,8 +1124,8 @@ $$('.phone.live').forEach(ph => {
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { warmFlutter(f.dataset.src); o.disconnect(); } }, { rootMargin: '3000px' }).observe(ph);
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f); o.disconnect(); } }, { rootMargin: '1500px' }).observe(ph);
   } else {
-    // demo HTML biasa (LAGZERO) ringan: jalankan saat terlihat agar animasi pembukanya tidak terlewat
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f); o.disconnect(); } }, { threshold: .35 }).observe(ph);
+    // demo HTML biasa (LAGZERO) ringan: dimuat lebih awal; animasi pembukanya sendiri menunggu sampai terlihat
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f, true); o.disconnect(); } }, { rootMargin: '900px' }).observe(ph);
   }
 });
 // mesin Flutter dipakai bersama semua demo aplikasi: unduh setelah halaman tenang (kecuali mode hemat data)

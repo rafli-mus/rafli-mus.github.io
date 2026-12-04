@@ -652,7 +652,7 @@
   // ---------- Boot ----------
   function boot() {
     $('#app').hidden = false; render();
-    setTimeout(() => { const sp = $('#splash'); if (sp) { sp.classList.add('hide'); setTimeout(() => sp.remove(), 450); } }, 900);
+    (window.splashGate || Promise.resolve()).then(() => setTimeout(() => { const sp = $('#splash'); if (sp) { sp.classList.add('hide'); setTimeout(() => sp.remove(), 450); } }, 900));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

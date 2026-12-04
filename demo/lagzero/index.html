@@ -6,6 +6,23 @@
 <meta name="theme-color" content="#070A09" />
 <title>LAGZERO</title>
 <link rel="stylesheet" href="css/app.css" />
+<style>html.wait #splash>*{visibility:hidden}html.wait #splash *,html.wait #splash *::after{animation-play-state:paused!important}</style>
+<script>
+/* Di portfolio, demo ini dimuat lebih awal di latar. Animasi pembuka baru diputar saat HP-nya
+   terlihat di layar (sama seperti demo Flutter), jadi tidak ada waktu tunggu yang terasa. */
+(function(){
+  var fe = null; try { fe = window.frameElement; } catch (e) {}
+  var P = fe && window.parent, html = document.documentElement;
+  if (!P || !P.IntersectionObserver) { window.splashGate = Promise.resolve(); return; }
+  html.classList.add('wait');
+  window.splashGate = new Promise(function (res) {
+    var io = new P.IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); html.classList.remove('wait'); res(); }
+    }, { threshold: .3 });
+    io.observe(fe);
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -43,6 +60,6 @@
 
 <script src="js/demo-bridge.js"></script>
 <script src="js/store.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
