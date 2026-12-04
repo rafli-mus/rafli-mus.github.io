@@ -164,7 +164,7 @@ body.ready .hero-photo{opacity:1}
 .hero-photo .ph svg{width:55%;opacity:.9}
 .hero-photo canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 45% 50% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 45% 50% at 50% 40%,#000 20%,transparent 75%)}
 #heroDust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-#home.dusty .hero-photo{transition:none;opacity:0;will-change:opacity}
+#home.dusty .hero-photo{transition:none;opacity:.002;will-change:opacity}
 /* HP: blur di belakang nav/kartu harus dihitung ulang tiap frame saat debu bergerak -> berat, jadi dimatikan */
 @media (pointer:coarse){nav{backdrop-filter:none;-webkit-backdrop-filter:none}.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:#101016f2}}
 .hero-title{position:relative;z-index:2;width:100%;text-align:center}
@@ -697,7 +697,16 @@ $('#facts').innerHTML = CONFIG.facts.map(([k,v]) => `<div><span>${k}</span>${v}<
 (function photo(){
   const box = $('#heroPhoto'), img = new Image();
   img.alt = CONFIG.name;
-  img.onload = () => { box.prepend(img); if (!reduce) requestAnimationFrame(() => heroDust(img)); };
+  img.onload = () => (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { box.prepend(img); if (!reduce) whenCalm(() => heroDust(img)); });
+  // persiapan debu (WebGL, ribuan titik) baru dimulai saat animasi pembuka sudah tenang
+  // (fase layar berbintik menjelang selesai) supaya bola jatuh / huruf terbang tidak tersendat
+  function whenCalm(fn){
+    const L = $('#loader'), calm = () => document.body.classList.contains('ready') || !L || L.classList.contains('static') || L.classList.contains('done');
+    if (calm()) return requestAnimationFrame(fn);
+    const mo = new MutationObserver(() => { if (calm()) { mo.disconnect(); requestAnimationFrame(fn); } });
+    mo.observe(L, { attributes: true, attributeFilter: ['class'] });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
   img.onerror = () => {
     const ph = document.createElement('div'); ph.className = 'ph';
     ph.innerHTML = `<svg viewBox="0 0 200 220"><circle cx="100" cy="70" r="44" fill="#5a5a66"/><path d="M15 220c0-55 38-90 85-90s85 35 85 90z" fill="#5a5a66"/></svg>`;
@@ -721,11 +730,11 @@ function dustGL(cv){
     void main(){
       // terbentuk: dari titik acak menuju posisinya di foto
       float q = clamp((uForm - aE.w) / 0.6, 0.0, 1.0);
-      float e = q < 0.5 ? 8.0*q*q*q*q : 1.0 - pow(-2.0*q + 2.0, 4.0) / 2.0;
+      float e = 0.5 - 0.5 * cos(3.14159 * q);
       vec2 home = mix(aHS.zw, aHS.xy, e);
       // pecah: tiap titik lepas bergiliran, mengalir melengkung ke posisinya di hamparan bintik
       float s = clamp((uSp - aP.z) / 0.6, 0.0, 1.0);
-      float es = s < 0.5 ? 4.0*s*s*s : 1.0 - pow(-2.0*s + 2.0, 3.0) / 2.0;
+      float es = 0.5 - 0.5 * cos(3.14159 * s);
       vec2 d = aE.xy - aHS.xy;
       vec2 p = mix(home, aE.xy, es) + normalize(vec2(-d.y, d.x) + 0.0001) * aP.w * uDpr * sin(3.14159 * es);
       p += vec2(sin(uT + aP.x), cos(uT * 0.8 + aP.x)) * 2.0 * uDpr * es;
@@ -787,12 +796,12 @@ function dust2D(cv){
       for (let k = 0; k < n; k++) {
         const o = k * 12;
         let q = (u.form - D[o + 7]) / .6; q = q < 0 ? 0 : q > 1 ? 1 : q;
-        const e = q < .5 ? 8 * q * q * q * q : 1 - Math.pow(-2 * q + 2, 4) / 2, f = 1 - e, ph = D[o + 8];
+        const e = .5 - .5 * Math.cos(Math.PI * q), f = 1 - e, ph = D[o + 8];
         let x = D[o] * e + D[o + 2] * f, y = D[o + 1] * e + D[o + 3] * f;
         let s = (u.sp - D[o + 10]) / .6; s = s < 0 ? 0 : s > 1 ? 1 : s;
         let tw = 1;
         if (s > 0) {
-          const es = s < .5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
+          const es = .5 - .5 * Math.cos(Math.PI * s);
           const dx = D[o + 4] - D[o], dy = D[o + 5] - D[o + 1], L = Math.hypot(dx, dy) || 1, c = D[o + 11] * dpr * Math.sin(Math.PI * es) / L;
           x += (D[o + 4] - x) * es - dy * c + Math.sin(tt + ph) * 2 * dpr * es;
           y += (D[o + 5] - y) * es + dx * c + Math.cos(tt * .8 + ph) * 2 * dpr * es;
@@ -816,27 +825,39 @@ function heroDust(imgEl){
   if (!R) { cv = document.createElement('canvas'); R = dust2D(cv); }
   cv.id = 'heroDust'; box.after(cv); home.classList.add('dusty');
 
-  let lastOp = '', W, H, dpr, count = 0, cssH = 1, formStart = 0, running = false, inView = true, spS = 0, lastT = 0, cleared = false, checked = false;
+  let formPending = false, lastOp = '', W, H, dpr, count = 0, cssH = 1, formStart = 0, running = false, inView = true, spS = 0, lastT = 0, cleared = false, checked = false;
   const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const rnd = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;   // ~normal
   let homeTop = 0;
 
-  function build(){
+  // Menyiapkan titik dikerjakan sedikit demi sedikit saat browser senggang, supaya animasi
+  // pembuka (bola jatuh dll.) tidak tersendat ("deg") karena satu pekerjaan berat sekaligus.
+  let buildId = 0;
+  const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout: 200 }) : setTimeout(r, 20));
+  async function build(){
+    const id = ++buildId, stale = () => id !== buildId;
+    let until = 0;
+    const slice = async () => { if (performance.now() > until) { await idle(); until = performance.now() + 5; } return stale(); };
+    await idle(); if (stale()) return; until = performance.now() + 5;
     const hr = home.getBoundingClientRect(), r = imgEl.getBoundingClientRect(), br = box.getBoundingClientRect();
     if (!r.width || !hr.width) return;
-    dpr = Math.min(devicePixelRatio || 1, R.dprCap); cssH = hr.height; homeTop = hr.top + scrollY;
-    W = cv.width = Math.round(hr.width * dpr); H = cv.height = Math.round(hr.height * dpr);
+    const dp = Math.min(devicePixelRatio || 1, R.dprCap), Wn = Math.round(hr.width * dp), Hn = Math.round(hr.height * dp);
     // posisi foto sebenarnya (object-fit:contain, rata bawah-tengah)
     const nw = imgEl.naturalWidth, nh = imgEl.naturalHeight, s = Math.min(r.width / nw, r.height / nh);
     const dw = nw * s, dh = nh * s, dx = r.left - hr.left + (r.width - dw) / 2, dy = r.top - hr.top + (r.height - dh);
     const mob = hr.width < 760, step = mob ? 1.4 : 1.7, target = mob ? R.mobTarget : R.deskTarget;
     const gw = Math.ceil(dw / step), gh = Math.ceil(dh / step);
+    const bTop = br.top - hr.top, bH = br.height;
+    // hamparan bintik akhir: selebar layar, dari atas sampai sedikit di bawah tulisan peran (seperti reel)
+    const sub = $('.hero-sub'), bandB = Math.min(hr.height, (sub ? sub.getBoundingClientRect().bottom - hr.top : hr.height * .85) + 40);
+    const top0 = hr.top + scrollY;
+    if (await slice()) return;
     const oc = document.createElement('canvas'); oc.width = gw; oc.height = gh;
     const ox = oc.getContext('2d', { willReadFrequently: true }); ox.drawImage(imgEl, 0, 0, gw, gh);
     const d = ox.getImageData(0, 0, gw, gh).data;
-    const bTop = br.top - hr.top, bH = br.height;
     const lum = new Float32Array(gw * gh); let sum = 0;
     for (let j = 0; j < gh; j++) {
+      if ((j & 7) === 0 && await slice()) return;
       const y = dy + (j + .5) * step, m = 1 - sm(bTop + bH * .7, bTop + bH * .96, y);   // ikut mask bawah foto
       for (let i = 0; i < gw; i++) {
         const k = (j * gw + i) * 4, a = d[k + 3] / 255;
@@ -845,45 +866,50 @@ function heroDust(imgEl){
       }
     }
     const kp = Math.min(1, target / (sum || 1));
-    // hamparan bintik akhir: selebar layar, dari atas sampai sedikit di bawah tulisan peran (seperti reel)
-    const sub = $('.hero-sub'), bandB = Math.min(hr.height, (sub ? sub.getBoundingClientRect().bottom - hr.top : hr.height * .85) + 40);
     const out = [];
-    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
-      const L = lum[j * gw + i]; if (L < .06 || Math.random() > L * kp) continue;
-      const hx = dx + (i + Math.random()) * step, hy = dy + (j + Math.random()) * step;
-      out.push(
-        hx * dpr, hy * dpr, Math.random() * W, Math.random() * H * .92,                    // rumah, asal
-        Math.random() * W, (hr.height * .03 + (bandB - hr.height * .03) * Math.pow(Math.random(), .8)) * dpr,   // tujuan di hamparan
-        Math.min(1, .5 + .9 * L), Math.random() * .4,                                      // terang, jeda terbentuk
-        Math.random() * 6.28, L > .2 ? 1 : 0,                                               // fase, besar
-        Math.random() * .4, rnd() * 70);                                                    // jeda pecah, lengkungan
+    for (let j = 0; j < gh; j++) {
+      if ((j & 7) === 0 && await slice()) return;
+      for (let i = 0; i < gw; i++) {
+        const L = lum[j * gw + i]; if (L < .06 || Math.random() > L * kp) continue;
+        const hx = dx + (i + Math.random()) * step, hy = dy + (j + Math.random()) * step;
+        out.push(
+          hx * dp, hy * dp, Math.random() * Wn, Math.random() * Hn * .92,                   // rumah, asal
+          Math.random() * Wn, (hr.height * .03 + (bandB - hr.height * .03) * Math.pow(Math.random(), .8)) * dp,   // tujuan di hamparan
+          Math.min(1, .5 + .9 * L), Math.random() * .4,                                     // terang, jeda terbentuk
+          Math.random() * 6.28, L > .2 ? 1 : 0,                                              // fase, besar
+          Math.random() * .4, rnd() * 70);                                                   // jeda pecah, lengkungan
+      }
     }
+    if (await slice()) return;
     const data = new Float32Array(out);
-    count = data.length / 12;
+    dpr = dp; W = cv.width = Wn; H = cv.height = Hn; cssH = hr.height; homeTop = top0;
     R.setup(data, W, H, dpr);
     if (!checked) {
       checked = true;
-      if (count && !R.works(data)) {                 // WebGL ada tapi tidak menggambar -> pakai 2D
+      if (data.length && !R.works(data)) {           // WebGL ada tapi tidak menggambar -> pakai 2D
         const c2 = document.createElement('canvas'); c2.id = 'heroDust'; cv.replaceWith(c2); cv = c2; R = dust2D(cv);
         return build();
       }
     }
-    cleared = false;
+    count = data.length / 12; home.dataset.dust = R.kind;
+    cleared = false; kick();
   }
 
   function frame(t){
     running = false;
     if (!count) return;
-    const form = formStart ? Math.min(1, (t - formStart) / 2800) : 0;
+    if (formPending) { formStart = t; formPending = false; }   // mulai terbentuk saat titik sudah siap
+    const form = formStart ? Math.min(1, (t - formStart) / 3000) : 0;
     const spT = Math.min(1, Math.max(0, (scrollY - homeTop) / (cssH * .6)));   // tanpa baca layout tiap frame
     // posisi debu "mengejar" posisi scroll dengan lembut (tidak patah-patah mengikuti jari)
     const dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
     spS += (spT - spS) * (1 - Math.exp(-dt / 140)); if (Math.abs(spT - spS) < .0004) spS = spT;
     const sp = spS, chasing = spS !== spT;
     // foto asli: tampil setelah debu terkumpul; begitu di-scroll langsung larut jadi debu
-    const photoOp = sm(.6, 1, form) * (1 - sm(0, .09, sp)), op = photoOp.toFixed(3);
+    // foto memudar masuk DI BAWAH debu yang tetap terang, lalu debu menghilang di atasnya -> tidak ada momen redup
+    const photoOp = sm(.5, .85, form) * (1 - sm(.01, .1, sp)), op = Math.max(.002, photoOp).toFixed(3);
     if (op !== lastOp) { box.style.opacity = op; lastOp = op; }
-    const dust = Math.max(0, 1 - photoOp) * (formStart ? 1 : 0);
+    const dust = formStart ? Math.max(1 - sm(.88, 1, form), sm(0, .025, sp) * (1 - .75 * photoOp)) : 0;   // saat foto masih tampak, debu ditipiskan agar tidak 'berkedip' terang
     if (dust > .002) { R.draw({ form, sp, t: t / 1500, dust }); cleared = false; }
     else if (!cleared) { R.clear(); cleared = true; }
     // terus animasi selama sedang terbentuk, debu sedang menyebar, atau masih mengejar scroll
@@ -892,13 +918,12 @@ function heroDust(imgEl){
   const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
 
   build();
-  home.dataset.dust = R.kind;
   new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) kick(); }).observe(home);
   addEventListener('scroll', kick, { passive: true });
   let rt, lw = innerWidth;
   // HP: bilah alamat yang muncul/hilang mengubah tinggi -> jangan bangun ulang kecuali lebar berubah
   new ResizeObserver(() => { if (count && innerWidth === lw) return; lw = innerWidth; clearTimeout(rt); rt = setTimeout(() => { build(); kick(); }, 150); }).observe(home);
-  const go = () => { formStart = backY > 0 ? -1e9 : performance.now(); kick(); };
+  const go = () => { if (backY > 0) formStart = -1e9; else formPending = true; kick(); };
   if (document.body.classList.contains('ready')) go();
   else new MutationObserver((_, o) => { if (document.body.classList.contains('ready')) { o.disconnect(); go(); } })
          .observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -1121,7 +1146,7 @@ function noise(canvas, {density=.0018, alpha=1, mono=false}={}) {
     requestAnimationFrame(frame);
     if (t - lastT < 30) return; lastT = t;          // bintik cukup ±30fps, sisa tenaga untuk scroll
     const host = canvas.parentElement;
-    if (host && host.style.opacity && +host.style.opacity < .99) { if (!host._gc) { ctx.clearRect(0,0,w,h); host._gc = 1; } return; }   // foto sedang larut: bintik foto tidak perlu
+    if (host && host.style.opacity && +host.style.opacity < .03) { if (!host._gc) { ctx.clearRect(0,0,w,h); host._gc = 1; } return; }   // foto tak terlihat: bintik foto tidak perlu
     if (host) host._gc = 0;
     ctx.clearRect(0,0,w,h); ctx.fillStyle = '#fff';
     for (const s of stars){
@@ -1174,7 +1199,8 @@ function restoreScroll(){
   const fontReady = document.fonts && document.fonts.load
     ? Promise.race([document.fonts.load('800 100px "Bricolage Grotesque"'), new Promise(r => setTimeout(r, 3000))])
     : Promise.resolve();
-  fontReady.then(() => { if (!finished) run(); });
+  // mulai setelah layar pertama benar-benar tergambar, supaya jadwal animasi tidak tertumpuk di awal
+  fontReady.then(() => requestAnimationFrame(() => requestAnimationFrame(() => { if (!finished) run(); })));
 
   function run(){
     const NAME = CONFIG.introName.trim().toUpperCase(), WORD = 'PORTFOLIO';
