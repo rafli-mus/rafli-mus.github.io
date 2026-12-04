@@ -76,7 +76,7 @@ body.locked .cursor,body.locked .cursor-ring{opacity:0}
 #loader.formed .ld-bar{transform:rotate(0);opacity:0;transition:opacity .45s ease .05s}
 /* teks */
 .ld-wrap{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);transition:transform 1s cubic-bezier(.7,0,.2,1)}
-.ld-text{display:flex;justify-content:center;white-space:nowrap;font-family:var(--display);font-weight:900;line-height:.9;letter-spacing:-.02em;perspective:600px;transform-origin:50% 50%}
+.ld-text{display:flex;justify-content:center;white-space:nowrap;font-family:var(--display);font-weight:900;line-height:.9;letter-spacing:-.02em;perspective:600px;transition:font-size 1s cubic-bezier(.2,.8,.2,1)}
 .ld-text .sl{display:inline-block;max-width:1.5em;opacity:0;transform-origin:50% 60%;
   background:linear-gradient(180deg,#ffffff 0%,#f1f1f8 38%,#8d8da6 56%,#d9d9e6 72%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   transition:max-width .45s ease,opacity .3s}
@@ -89,8 +89,8 @@ body.locked .cursor,body.locked .cursor-ring{opacity:0}
   55%{transform:translate(calc(var(--dx) * .3),calc(var(--dy) * .3 - var(--hop))) rotateY(calc(var(--ry) * .25)) rotateZ(calc(var(--rz) * .3)) scale(1.06)}
   80%{transform:translate(0,calc(var(--hop) * .08)) rotateZ(calc(var(--rz) * -.04)) scale(.98)}
   100%{opacity:1;transform:none}}
-.ld-text .sl.swap{animation:swap .2s ease-out both}
-@keyframes swap{0%{opacity:.55;transform:translateY(.06em)}100%{opacity:1;transform:none}}
+.ld-text .sl.swap{animation:swap .34s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes swap{0%{opacity:.2;transform:translateY(.12em) scale(.86);filter:blur(3px)}100%{opacity:1;transform:none;filter:blur(0)}}
 .ld-text .sl.gone{max-width:0;opacity:0;animation:none}
 .ld-text.measure,.ld-text.measure .sl{transition:none!important;animation:none!important}
 .ld-role{font-family:var(--body);font-weight:700;font-size:clamp(12px,1.5vw,18px);color:#fff;margin-top:.55em;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
@@ -1315,41 +1315,12 @@ function restoreScroll(){
     slots.slice(0, WORD.length).forEach((s, i) => T(M + i * step, () => {
       s.textContent = WORD[i];
       s.classList.remove('gone', 'isI', 'in', 'swap'); void s.offsetWidth; s.classList.add('swap');
-      if (txt._fit) txt._fit();   // sesuaikan skala di frame yang sama dengan pergantian huruf
     }));
     // sisa huruf nama yang lebih panjang dari PORTFOLIO memudar bertahap selama pergantian
     const extraS = slots.slice(WORD.length);
-    extraS.reverse().forEach((s, k) => T(M + (k + 1) * (WORD.length * step / (extraS.length + 1)), () => {
-      const e = txt._ex && txt._ex.find(x => x.s === s);
-      if (e) { e.ts = performance.now(); s.style.opacity = '0'; } else s.classList.add('gone');
-      if (txt._fit) txt._fit();
-    }));
+    extraS.reverse().forEach((s, k) => T(M + (k + 1) * (WORD.length * step / (extraS.length + 1)), () => s.classList.add('gone')));
     const mEnd = M + WORD.length * step + 450;
-    // Lebar kata meluncur mulus dari lebar nama ke lebar akhir PORTFOLIO (pakai transform scale,
-    // bukan font-size), supaya kata tidak mengecil lalu membesar lagi saat huruf-hurufnya berganti.
-    T(M - 30, () => {
-      const probe = document.createElement('div');
-      probe.className = 'ld-text measure'; probe.style.cssText = `position:absolute;visibility:hidden;font-size:${heroSize}px`;
-      probe.innerHTML = [...WORD].map(c => `<span class="sl">${c}</span>`).join('');
-      wrap.append(probe); const D1 = probe.offsetWidth; probe.remove();
-      const D0 = txt.offsetWidth, t0 = performance.now(), dur = mEnd - M + 30;
-      // huruf sisa nama menyusut lewat loop yang sama (bukan transisi CSS terpisah) supaya selalu sinkron
-      const ex = slots.slice(WORD.length).map(s => { const w = s.offsetWidth; s.style.transition = 'opacity .3s'; s.style.maxWidth = w + 'px'; return { s, w }; });
-      txt._ex = ex;
-      txt._fit = () => {
-        if (txt._glideEnd) return;
-        const now = performance.now();
-        ex.forEach(e => { if (e.ts == null) return; const q = Math.min(1, (now - e.ts) / 420); e.s.style.maxWidth = (e.w * (.5 + .5 * Math.cos(Math.PI * q))) + 'px'; });
-        let k = Math.min(1, (now - t0) / dur); k = .5 - .5 * Math.cos(Math.PI * k);
-        const w = txt.offsetWidth; if (w) txt.style.transform = `scale(${(D0 + (D1 - D0) * k) / w})`;
-      };
-      (function glide(){ if (finished || txt._glideEnd) return; txt._fit(); requestAnimationFrame(glide); })();
-    });
-    T(mEnd, () => {
-      txt._glideEnd = true;
-      slots.slice(WORD.length).forEach(s => s.remove());
-      txt.style.fontSize = heroSize + 'px'; txt.style.transform = '';   // ukuran asli = ukuran tampak, tanpa loncatan
-    });
+    T(mEnd, () => { slots.slice(WORD.length).forEach(s => s.remove()); txt.style.fontSize = heroSize + 'px'; });
     T(mEnd + 800,  () => L.classList.add('role'));
     T(mEnd + 1400, () => { stopNoise = noise($('#ldNoise'), {density:.004}); L.classList.add('static'); });
     T(mEnd + 2200, () => {
@@ -1424,19 +1395,35 @@ $$('.proj-media').forEach(m => {
     Y:"10001100010101000100001000010000100",Z:"11111000010001000100010001000011111","!":"00100001000010000100001000000000100",
     " ":"00000000000000000000000000000000000"
   };
-  const cv = $('#game'), ctx = cv.getContext('2d'), scr = $('#screen'), msg = $('#gameMsg');
-  let W, H, d, bricks, ball, pad, lives, launched, running = false, cell;
-  const MAX_LIVES = 3;
+  const cv = $('#game'), ctx = cv.getContext('2d', { alpha: false }), scr = $('#screen'), msg = $('#gameMsg');
+  let W, H, d, bricks, ball, pad, lives, launched, running = false, cell, sz, alive = 0, fading = [];
+  let layer, lctx, ballSpr, padSpr, glow, rect = null, padTarget = null;
+  const MAX_LIVES = 3, TICK = 1000 / 240;   // fisika dihitung 240x/detik, tidak tergantung refresh rate layar HP
 
   function layout(){
     d = Math.min(devicePixelRatio||1, 2);
-    W = cv.width = scr.clientWidth * d; H = cv.height = scr.clientHeight * d;
+    W = cv.width = Math.round(scr.clientWidth * d); H = cv.height = Math.round(scr.clientHeight * d);
+    layer = document.createElement('canvas'); layer.width = W; layer.height = H; lctx = layer.getContext('2d');
+    rect = null;
+  }
+  // efek cahaya (shadowBlur) berat kalau digambar tiap frame -> dibuat sekali jadi gambar, lalu ditempel
+  function sprite(w, h, blur, paint){
+    const c = document.createElement('canvas'); c.width = Math.ceil(w + blur * 4); c.height = Math.ceil(h + blur * 4);
+    const x = c.getContext('2d'); x.translate(blur * 2, blur * 2); paint(x); return c;
+  }
+  function makeSprites(){
+    const r = 5*d, bb = 14*d; glow = bb;
+    ballSpr = sprite(r*2, r*2, bb, x => { x.fillStyle = '#ff3b3b'; x.shadowColor = '#ff3b3b'; x.shadowBlur = bb; x.beginPath(); x.arc(r, r, r, 0, Math.PI*2); x.fill(); });
+    const pw = W*.16, ph = 7*d, pb = 10*d;
+    padSpr = sprite(pw, ph, pb, x => { const g = x.createLinearGradient(0,0,pw,0); g.addColorStop(0,'#ff3b3b'); g.addColorStop(1,'#ff7a3d');
+      x.fillStyle = g; x.shadowColor = '#ff3b3b'; x.shadowBlur = pb; x.fillRect(0, 0, pw, ph); });
+    padSpr._b = pb;
   }
   function build(){
     bricks = [];
     const lines = CONFIG.game.map(s => s.toUpperCase());
     const maxCols = Math.max(...lines.map(l => l.length)) * 6 - 1;
-    cell = Math.min(W*.82 / maxCols, H*.55 / (lines.length*8));
+    cell = Math.min(W*.82 / maxCols, H*.55 / (lines.length*8)); sz = cell * .82;
     const totalH = lines.length*8*cell - cell;
     lines.forEach((line, li) => {
       const cols = line.length*6 - 1, ox = (W - cols*cell)/2, oy = H*.1 + li*8*cell + (H*.55 - totalH)/2*.4;
@@ -1446,87 +1433,106 @@ $$('.proj-media').forEach(m => {
           bricks.push({x: ox + (ci*6+c)*cell, y: oy + r*cell, alive:true, hit:0});
       });
     });
+    alive = bricks.length; fading = [];
+    // semua bata digambar sekali ke lapisan sendiri; tiap frame cukup ditempel
+    lctx.clearRect(0, 0, W, H); lctx.fillStyle = '#f2f2f2';
+    for (const b of bricks) lctx.fillRect(b.x, b.y, sz, sz);
   }
   function reset(full){
     if (full){ lives = MAX_LIVES; build(); }
     pad = pad || {}; pad.w = W*.16; pad.h = 7*d; pad.y = H - 22*d; pad.x = pad.x ?? (W - pad.w)/2;
+    padTarget = pad.x;
     ball = {r:5*d, x:pad.x+pad.w/2, y:pad.y-6*d, vx:0, vy:0};
     launched = false; msg.style.display = ''; drawDots();
   }
   function drawDots(){ $('#ballDots').innerHTML = Array.from({length:MAX_LIVES},(_,i)=>`<i class="${i<lives?'':'off'}"></i>`).join(''); $('#ballDots').style.display='flex'; $('#ballDots').style.gap='4px'; }
   function launch(){
     if (launched) return;
-    if (!bricks.some(b=>b.alive) || lives<=0){ reset(true); }
+    if (!alive || lives<=0){ reset(true); }
     launched = true; msg.style.display = 'none';
-    const sp = Math.max(W,H) * .0085, a = (-Math.PI/2) + (Math.random()-.5)*.8;
+    // kecepatan dalam piksel per milidetik (sama dengan versi lama pada 60fps)
+    const sp = Math.max(W,H) * .0085 / 16.667, a = (-Math.PI/2) + (Math.random()-.5)*.8;
     ball.vx = Math.cos(a)*sp; ball.vy = Math.sin(a)*sp;
   }
+  // posisi kotak game disimpan, tidak diukur ulang di setiap gerakan jari
+  const getRect = () => rect || (rect = scr.getBoundingClientRect());
+  addEventListener('scroll', () => rect = null, { passive: true });
   function movePad(clientX){
-    const b = scr.getBoundingClientRect();
-    pad.x = Math.max(0, Math.min(W - pad.w, (clientX - b.left) * d - pad.w/2));
+    const b = getRect();
+    padTarget = Math.max(0, Math.min(W - pad.w, (clientX - b.left) * d - pad.w/2));
   }
   scr.addEventListener('mousemove', e => movePad(e.clientX));
   scr.addEventListener('touchmove', e => { movePad(e.touches[0].clientX); e.preventDefault(); }, {passive:false});
-  scr.addEventListener('touchstart', e => { movePad(e.touches[0].clientX); launch(); }, {passive:true});
+  scr.addEventListener('touchstart', e => { rect = null; movePad(e.touches[0].clientX); launch(); }, {passive:true});
   scr.addEventListener('click', launch);
   const keys = {};
   addEventListener('keydown', e => { if (!running) return; if (['ArrowLeft','ArrowRight',' '].includes(e.key)){ keys[e.key]=true; if(e.key===' '){launch();} e.preventDefault(); } });
   addEventListener('keyup', e => keys[e.key]=false);
 
-  function step(){
-    if (keys.ArrowLeft) pad.x = Math.max(0, pad.x - 9*d);
-    if (keys.ArrowRight) pad.x = Math.min(W-pad.w, pad.x + 9*d);
-    if (!launched){ ball.x = pad.x + pad.w/2; ball.y = pad.y - ball.r - 1; return; }
-    const sub = 3;
-    for (let s=0; s<sub; s++){
-      ball.x += ball.vx/sub; ball.y += ball.vy/sub;
-      if (ball.x < ball.r){ ball.x = ball.r; ball.vx *= -1; }
-      if (ball.x > W-ball.r){ ball.x = W-ball.r; ball.vx *= -1; }
-      if (ball.y < ball.r){ ball.y = ball.r; ball.vy *= -1; }
-      if (ball.vy > 0 && ball.y + ball.r >= pad.y && ball.y < pad.y + pad.h && ball.x > pad.x - ball.r && ball.x < pad.x + pad.w + ball.r){
-        const hit = (ball.x - (pad.x + pad.w/2)) / (pad.w/2), sp = Math.hypot(ball.vx, ball.vy) * 1.01;
-        const ang = -Math.PI/2 + hit * 1.05;
-        ball.vx = Math.cos(ang)*sp; ball.vy = Math.sin(ang)*sp; ball.y = pad.y - ball.r;
-      }
-      for (const b of bricks){
-        if (!b.alive) continue;
-        const sz = cell*.82;
-        if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + sz && ball.y + ball.r > b.y && ball.y - ball.r < b.y + sz){
-          b.alive = false; b.hit = 1;
-          const ox = Math.min(ball.x + ball.r - b.x, b.x + sz - (ball.x - ball.r));
-          const oy = Math.min(ball.y + ball.r - b.y, b.y + sz - (ball.y - ball.r));
-          if (ox < oy) ball.vx *= -1; else ball.vy *= -1;
-          break;
-        }
+  function breakBrick(b){
+    b.alive = false; b.hit = 1; alive--; fading.push(b);
+    lctx.clearRect(b.x - 1, b.y - 1, sz + 2, sz + 2);
+  }
+  function tick(){            // satu langkah fisika (TICK ms)
+    ball.x += ball.vx * TICK; ball.y += ball.vy * TICK;
+    if (ball.x < ball.r){ ball.x = ball.r; ball.vx = Math.abs(ball.vx); }
+    if (ball.x > W-ball.r){ ball.x = W-ball.r; ball.vx = -Math.abs(ball.vx); }
+    if (ball.y < ball.r){ ball.y = ball.r; ball.vy = Math.abs(ball.vy); }
+    if (ball.vy > 0 && ball.y + ball.r >= pad.y && ball.y < pad.y + pad.h && ball.x > pad.x - ball.r && ball.x < pad.x + pad.w + ball.r){
+      const hit = (ball.x - (pad.x + pad.w/2)) / (pad.w/2), sp = Math.hypot(ball.vx, ball.vy) * 1.01;
+      const ang = -Math.PI/2 + Math.max(-1, Math.min(1, hit)) * 1.05;
+      ball.vx = Math.cos(ang)*sp; ball.vy = Math.sin(ang)*sp; ball.y = pad.y - ball.r;
+    }
+    for (const b of bricks){
+      if (!b.alive) continue;
+      if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + sz && ball.y + ball.r > b.y && ball.y - ball.r < b.y + sz){
+        breakBrick(b);
+        const ox = Math.min(ball.x + ball.r - b.x, b.x + sz - (ball.x - ball.r));
+        const oy = Math.min(ball.y + ball.r - b.y, b.y + sz - (ball.y - ball.r));
+        if (ox < oy) ball.vx *= -1; else ball.vy *= -1;
+        break;
       }
     }
+  }
+  let acc = 0;
+  function step(dt){
+    const f = dt / 16.667;
+    if (keys.ArrowLeft) padTarget = Math.max(0, padTarget - 9*d*f);
+    if (keys.ArrowRight) padTarget = Math.min(W-pad.w, padTarget + 9*d*f);
+    // papan mengikuti jari dengan sangat cepat tapi halus (tidak loncat-loncat mengikuti event sentuh)
+    pad.x += (padTarget - pad.x) * (1 - Math.exp(-dt / 22));
+    for (const b of fading) b.hit -= .05 * f;
+    if (fading.length && fading[0].hit <= 0) fading = fading.filter(b => b.hit > 0);
+    if (!launched){ ball.x = pad.x + pad.w/2; ball.y = pad.y - ball.r - 1; acc = 0; return; }
+    acc += dt;
+    while (acc >= TICK){ tick(); acc -= TICK; if (ball.y > H + ball.r || !alive) break; }
     if (ball.y > H + ball.r){
-      lives--; drawDots();
+      lives--; drawDots(); acc = 0;
       if (lives <= 0){ msg.textContent = 'GAME OVER — TAP TO RETRY'; reset(false); }
       else { msg.textContent = 'TAP / CLICK TO LAUNCH'; reset(false); }
     }
-    if (!bricks.some(b=>b.alive)){ launched=false; msg.textContent='YOU BROKE IT! — TAP TO PLAY AGAIN'; msg.style.display=''; }
+    if (!alive && launched){ launched=false; msg.textContent='YOU BROKE IT! — TAP TO PLAY AGAIN'; msg.style.display=''; }
   }
   function draw(){
     ctx.fillStyle = '#000'; ctx.fillRect(0,0,W,H);
-    const sz = cell*.82;
-    for (const b of bricks){
-      if (b.alive){ ctx.fillStyle = '#f2f2f2'; ctx.fillRect(b.x, b.y, sz, sz); }
-      else if (b.hit > 0){ ctx.fillStyle = `rgba(255,80,60,${b.hit})`; ctx.fillRect(b.x, b.y, sz, sz); b.hit -= .05; }
-    }
-    ctx.fillStyle = '#ff3b3b'; ctx.shadowColor = '#ff3b3b'; ctx.shadowBlur = 14*d;
-    ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI*2); ctx.fill();
-    const g = ctx.createLinearGradient(pad.x,0,pad.x+pad.w,0); g.addColorStop(0,'#ff3b3b'); g.addColorStop(1,'#ff7a3d');
-    ctx.fillStyle = g; ctx.shadowBlur = 10*d; ctx.fillRect(pad.x, pad.y, pad.w, pad.h); ctx.shadowBlur = 0;
+    ctx.drawImage(layer, 0, 0);
+    for (const b of fading){ ctx.fillStyle = `rgba(255,80,60,${Math.max(0, b.hit)})`; ctx.fillRect(b.x, b.y, sz, sz); }
+    ctx.drawImage(ballSpr, ball.x - ball.r - glow * 2, ball.y - ball.r - glow * 2);
+    ctx.drawImage(padSpr, pad.x - padSpr._b * 2, pad.y - padSpr._b * 2);
   }
-  function loop(){ if (!running) return; step(); draw(); requestAnimationFrame(loop); }
+  let last = 0;
+  function loop(t){
+    if (!running) { last = 0; return; }
+    const dt = last ? Math.min(100, t - last) : 16.667; last = t;   // jeda panjang (pindah tab) tidak membuat bola meloncat
+    step(dt); draw(); requestAnimationFrame(loop);
+  }
 
-  layout(); reset(true); draw();
+  layout(); makeSprites(); reset(true); draw();
   let lastW = scr.clientWidth;
-  addEventListener('resize', () => { if (scr.clientWidth === lastW) return; lastW = scr.clientWidth; layout(); pad.x = Math.min(pad.x, W - W*.16); reset(true); draw(); });
+  addEventListener('resize', () => { if (scr.clientWidth === lastW) return; lastW = scr.clientWidth; layout(); makeSprites(); pad.x = Math.min(pad.x, W - W*.16); reset(true); draw(); });
   new IntersectionObserver(es => es.forEach(e => {
     const was = running; running = e.isIntersecting;
-    if (running && !was) loop();
+    if (running && !was) { last = 0; requestAnimationFrame(loop); }
   }), {threshold:.2}).observe(scr);
 })();
 </script>
