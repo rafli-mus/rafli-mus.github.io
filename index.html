@@ -870,6 +870,14 @@ function heroDust(imgEl){
   let cv = document.createElement('canvas'), R = dustGL(cv);
   if (!R) { cv = document.createElement('canvas'); R = dust2D(cv); }
   cv.id = 'heroDust'; box.after(cv); home.classList.add('dusty');
+  // HP hanya mengizinkan sedikit konteks WebGL sekaligus; demo Flutter juga memakainya. Kalau konteks foto
+  // diambil browser, efek debu langsung pindah ke versi 2D supaya foto tidak pernah hilang.
+  const onLost = e => {
+    e.preventDefault(); if (e.target !== cv || R.kind !== 'webgl') return;
+    const c2 = document.createElement('canvas'); c2.id = 'heroDust'; cv.replaceWith(c2); cv = c2; R = dust2D(cv);
+    count = 0; build();
+  };
+  if (R.kind === 'webgl') cv.addEventListener('webglcontextlost', onLost, { once: true });
 
   let formPending = false, lastOp = '', W, H, dpr, count = 0, cssH = 1, formStart = 0, running = false, inView = true, spS = 0, lastT = 0, cleared = false, checked = false;
   const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -1108,8 +1116,15 @@ const loadQ = []; let demoBusy = false;
 function loadDemo(f, light){
   if (f._q) return; f._q = 1;
   if (light) { f.src = f.dataset.src; return; }   // demo ringan (LAGZERO, ~80 KB): langsung, tidak ikut antre di belakang Flutter
-  loadQ.push(f); pumpDemos();
+  loadQ.push(f); nowIO.observe(f.closest('.phone, .vp') || f); pumpDemos();
 }
+// demo yang sudah tampil di layar tidak boleh ikut antre: langsung dimuat
+const near = f => { const r = f.getBoundingClientRect(); return r.bottom > -innerHeight * .5 && r.top < innerHeight * 1.5; };
+const nowIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; nowIO.unobserve(e.target);
+  const f = e.target.tagName === 'IFRAME' ? e.target : e.target.querySelector('iframe'), i = loadQ.indexOf(f);
+  if (i >= 0) { loadQ.splice(i, 1); f.src = f.dataset.src; }
+}), { rootMargin: '150px' });
 function pumpDemos(){
   if (demoBusy || !loadQ.length) return;
   const quiet = performance.now() - lastScrollAt;
@@ -1121,7 +1136,8 @@ function pumpDemos(){
   const next = () => { if (done) return; done = true; demoBusy = false; setTimeout(pumpDemos, 300); };
   f.addEventListener('load', () => {
     // Flutter masih menyiapkan mesinnya setelah 'load': tunggu frame pertamanya dulu baru lanjut ke demo berikutnya
-    try { if (f.closest('[data-flutter]')) { f.contentWindow.addEventListener('flutter-first-frame', next, { once: true }); setTimeout(next, 5000); return; } } catch (e) {}
+    // (demo di luar layar belum menggambar apa pun, jadi cukup jeda sebentar supaya antrean tidak tertahan)
+    try { if (f.closest('[data-flutter]')) { f.contentWindow.addEventListener('flutter-first-frame', next, { once: true }); setTimeout(next, near(f) ? 5000 : 1500); return; } } catch (e) {}
     setTimeout(next, 400);
   }, { once: true });
   setTimeout(next, 9000);
