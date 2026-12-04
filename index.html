@@ -163,6 +163,8 @@ body.ready .hero-photo{opacity:1}
 .hero-photo .ph{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1e1e26,#07070b 70%)}
 .hero-photo .ph svg{width:55%;opacity:.9}
 .hero-photo canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 45% 50% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 45% 50% at 50% 40%,#000 20%,transparent 75%)}
+#heroDust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#home.dusty .hero-photo{transition:none;opacity:0}
 .hero-title{position:relative;z-index:2;width:100%;text-align:center}
 .hero-word{position:relative;display:inline-block;font-size:clamp(48px,14.2vw,210px)}
 .hero-title h1{font-size:1em}
@@ -693,7 +695,7 @@ $('#facts').innerHTML = CONFIG.facts.map(([k,v]) => `<div><span>${k}</span>${v}<
 (function photo(){
   const box = $('#heroPhoto'), img = new Image();
   img.alt = CONFIG.name;
-  img.onload = () => box.prepend(img);
+  img.onload = () => { box.prepend(img); if (!reduce) requestAnimationFrame(() => heroDust(img)); };
   img.onerror = () => {
     const ph = document.createElement('div'); ph.className = 'ph';
     ph.innerHTML = `<svg viewBox="0 0 200 220"><circle cx="100" cy="70" r="44" fill="#5a5a66"/><path d="M15 220c0-55 38-90 85-90s85 35 85 90z" fill="#5a5a66"/></svg>`;
@@ -701,6 +703,105 @@ $('#facts').innerHTML = CONFIG.facts.map(([k,v]) => `<div><span>${k}</span>${v}<
   };
   img.src = CONFIG.photo;
 })();
+
+/* ---------- foto hero = debu partikel (seperti di reel) ----------
+   - saat hero muncul: ribuan titik berkumpul membentuk foto, lalu foto asli menyatu
+   - saat di-scroll: foto langsung pecah jadi debu yang menyebar ke seluruh layar */
+function heroDust(imgEl){
+  const home = $('#home'), box = $('#heroPhoto'), cv = document.createElement('canvas');
+  cv.id = 'heroDust'; box.after(cv); home.classList.add('dusty');
+  const ctx = cv.getContext('2d');
+  let W, H, dpr, img, buf, P = [], cssH = 1, formStart = 0, running = false, inView = true, last = -1;
+  const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const rnd = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;   // ~normal
+
+  function build(){
+    const hr = home.getBoundingClientRect(), r = imgEl.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (!r.width || !hr.width) return;
+    dpr = Math.min(devicePixelRatio || 1, 2); cssH = hr.height;
+    W = cv.width = Math.round(hr.width * dpr); H = cv.height = Math.round(hr.height * dpr);
+    img = ctx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
+    // posisi foto sebenarnya (object-fit:contain, rata bawah-tengah)
+    const nw = imgEl.naturalWidth, nh = imgEl.naturalHeight, s = Math.min(r.width / nw, r.height / nh);
+    const dw = nw * s, dh = nh * s, dx = r.left - hr.left + (r.width - dw) / 2, dy = r.top - hr.top + (r.height - dh);
+    const mob = hr.width < 760, step = mob ? 1.5 : 1.8, target = mob ? 40000 : 65000;
+    const gw = Math.ceil(dw / step), gh = Math.ceil(dh / step);
+    const oc = document.createElement('canvas'); oc.width = gw; oc.height = gh;
+    const ox = oc.getContext('2d', { willReadFrequently: true }); ox.drawImage(imgEl, 0, 0, gw, gh);
+    const d = ox.getImageData(0, 0, gw, gh).data;
+    const bTop = br.top - hr.top, bH = br.height;
+    const lum = new Float32Array(gw * gh); let sum = 0;
+    for (let j = 0; j < gh; j++) {
+      const y = dy + (j + .5) * step, m = 1 - sm(bTop + bH * .7, bTop + bH * .96, y);   // ikut mask bawah foto
+      for (let i = 0; i < gw; i++) {
+        const k = (j * gw + i) * 4, a = d[k + 3] / 255;
+        const L = Math.pow(((d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11) / 255) * a * m, 1.9);
+        lum[j * gw + i] = L; sum += L;
+      }
+    }
+    const kp = Math.min(1, target / (sum || 1)), cx = dx + dw / 2, cy = dy + dh * .38;
+    P = [];
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+      const L = lum[j * gw + i]; if (L < .06 || Math.random() > L * kp) continue;
+      const hx = dx + (i + Math.random()) * step, hy = dy + (j + Math.random()) * step;
+      P.push({
+        hx: hx * dpr, hy: hy * dpr,
+        sx: Math.random() * W, sy: Math.random() * H * .92,                               // asal saat terbentuk
+        // arah pecah: makin jauh dari tengah wajah makin jauh terlempar (tengah tetap terisi)
+        ex: ((hx - cx) * (1.2 + Math.random() * 2.6) + rnd() * hr.width * .28) * dpr,
+        ey: ((hy - cy) * (.5 + Math.random() * 1.4) + rnd() * hr.height * .16 + hr.height * .05) * dpr,
+        del: Math.random() * .4, ph: Math.random() * 6.28,
+        a: Math.min(255, (.5 + .9 * L) * 255) | 0, big: dpr >= 2 && L > .2
+      });
+    }
+    last = -1;
+  }
+
+  function put(x, y, a, big){
+    x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W - 1 || y >= H - 1) return;
+    const c = ((a << 24) | 0xffffff) >>> 0, i = y * W + x;
+    if ((buf[i] >>> 24) < a) buf[i] = c;
+    if (big) { if ((buf[i + 1] >>> 24) < a) buf[i + 1] = c; if ((buf[i + W] >>> 24) < a) buf[i + W] = c; if ((buf[i + W + 1] >>> 24) < a) buf[i + W + 1] = c; }
+  }
+
+  function frame(t){
+    running = false;
+    if (!P.length) return;
+    const form = formStart ? Math.min(1, (t - formStart) / 2400) : 0;
+    const sp = Math.min(1, Math.max(0, -home.getBoundingClientRect().top / (cssH * .6)));
+    const burst = Math.pow(sp, 1.35);
+    // foto asli: tampil setelah debu terkumpul, langsung hilang begitu mulai di-scroll
+    const photoOp = sm(.72, 1, form) * (1 - sm(0, .1, sp));
+    box.style.opacity = photoOp.toFixed(3);
+    const dustOp = Math.max(0, 1 - photoOp) * (formStart ? 1 : 0) * (1 - .45 * sp);
+    const settled = form >= 1 && sp === 0;
+    if (dustOp > .002 && !(settled && last === 0)) {
+      buf.fill(0);
+      const tt = t / 900, jit = sp > 0 ? 1 : 0;
+      for (const p of P) {
+        let q = (form - p.del) / (1 - .4); q = q < 0 ? 0 : q > 1 ? 1 : q;
+        const e = 1 - Math.pow(1 - q, 3), f = 1 - e;
+        const x = p.hx * e + p.sx * f + p.ex * burst + (jit ? Math.sin(tt + p.ph) * 5 * dpr * burst : 0);
+        const y = p.hy * e + p.sy * f + p.ey * burst + (jit ? Math.cos(tt * .8 + p.ph) * 4 * dpr * burst : 0);
+        const tw = sp > 0 ? .55 + .45 * Math.sin(tt * 3 + p.ph * 3) : 1;
+        put(x, y, (p.a * dustOp * (.35 + .65 * q) * tw) | 0, p.big && burst < .6);
+      }
+      ctx.putImageData(img, 0, 0); last = settled ? 0 : 1;
+    } else if (dustOp <= .002 && last !== 2) { ctx.clearRect(0, 0, W, H); last = 2; }
+    // terus animasi selama sedang terbentuk, atau debu terlihat & hero masih di layar
+    if (inView && (form < 1 || sp > 0)) kick();
+  }
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+
+  build();
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) kick(); }).observe(home);
+  addEventListener('scroll', kick, { passive: true });
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { build(); kick(); }, 150); }).observe(home);
+  const go = () => { formStart = backY > 0 ? -1e9 : performance.now(); kick(); };
+  if (document.body.classList.contains('ready')) go();
+  else new MutationObserver((_, o) => { if (document.body.classList.contains('ready')) { o.disconnect(); go(); } })
+         .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+}
 
 (function marquees(){
   const rows = 4, per = Math.ceil(CONFIG.stack.length / rows), wrap = $('#marquees');
