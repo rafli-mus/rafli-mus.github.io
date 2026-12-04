@@ -706,25 +706,114 @@ $('#facts').innerHTML = CONFIG.facts.map(([k,v]) => `<div><span>${k}</span>${v}<
 
 /* ---------- foto hero = debu partikel (seperti di reel) ----------
    - saat hero muncul: ribuan titik berkumpul membentuk foto, lalu foto asli menyatu
-   - saat di-scroll: foto langsung pecah jadi debu yang menyebar ke seluruh layar */
-function heroDust(imgEl){
-  const home = $('#home'), box = $('#heroPhoto'), cv = document.createElement('canvas');
-  cv.id = 'heroDust'; box.after(cv); home.classList.add('dusty');
+   - saat di-scroll: foto pecah jadi debu yang menyebar ke seluruh layar
+   Digambar dengan WebGL (posisi titik dihitung GPU, CPU HP nyaris diam). Jika WebGL tidak ada
+   atau ternyata tidak menggambar apa-apa, otomatis pindah ke versi canvas 2D yang lebih ringan. */
+function dustGL(cv){
+  const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
+  if (!gl) return null;
+  const vs = `
+    attribute vec4 aHS; attribute vec4 aE; attribute vec2 aP;
+    uniform vec2 uRes; uniform float uForm, uBurst, uSp, uT, uDust, uDpr;
+    varying float vA;
+    void main(){
+      float q = clamp((uForm - aE.w) / 0.6, 0.0, 1.0);
+      float e = q < 0.5 ? 8.0*q*q*q*q : 1.0 - pow(-2.0*q + 2.0, 4.0) / 2.0;
+      vec2 p = mix(aHS.zw, aHS.xy, e) + aE.xy * uBurst;
+      p += vec2(sin(uT + aP.x) * 5.0, cos(uT * 0.8 + aP.x) * 4.0) * uDpr * uBurst;
+      float tw = 1.0 - uSp * (0.3 - 0.3 * sin(uT * 2.0 + aP.x * 3.0));
+      vA = aE.z * uDust * (0.35 + 0.65 * q) * tw;
+      gl_Position = vec4(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0, 0.0, 1.0);
+      gl_PointSize = (aP.y > 0.5 && uBurst < 0.6) ? max(1.0, uDpr) : max(1.0, uDpr * 0.5);
+    }`;
+  const fs = `precision mediump float; varying float vA; void main(){ gl_FragColor = vec4(vA); }`;
+  const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  const U = {}; ['uRes','uForm','uBurst','uSp','uT','uDust','uDpr'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  const A = ['aHS','aE','aP'].map(n => gl.getAttribLocation(prog, n)), vbo = gl.createBuffer();
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+  let n = 0, W, H;
+  const R = {
+    kind: 'webgl', dprCap: 2, mobTarget: 45000, deskTarget: 70000,
+    setup(data, w, h, dpr){
+      W = w; H = h; n = data.length / 10; gl.viewport(0, 0, W, H);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      [[A[0],4,0],[A[1],4,16],[A[2],2,32]].forEach(([l, k, off]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 40, off); });
+      gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uDpr, dpr);
+    },
+    draw(u){
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(U.uForm, u.form); gl.uniform1f(U.uBurst, u.burst); gl.uniform1f(U.uSp, u.sp);
+      gl.uniform1f(U.uT, u.t); gl.uniform1f(U.uDust, u.dust);
+      gl.drawArrays(gl.POINTS, 0, n);
+    },
+    clear(){ gl.clear(gl.COLOR_BUFFER_BIT); },
+    // cek sungguhan: gambar foto utuh lalu baca beberapa piksel di posisi titik
+    works(data){
+      R.draw({ form: 1, burst: 0, sp: 0, t: 0, dust: 1 });
+      const px = new Uint8Array(4); let hit = 0;
+      for (let k = 0; k < 40; k++) {
+        const i = ((Math.random() * n) | 0) * 10;
+        gl.readPixels(data[i] | 0, (H - 1 - data[i + 1]) | 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        if (px[3] > 0) hit++;
+      }
+      R.clear(); return hit > 0;
+    }
+  };
+  return R;
+}
+
+function dust2D(cv){
   const ctx = cv.getContext('2d');
-  let W, H, dpr, img, buf, P = [], cssH = 1, formStart = 0, running = false, inView = true, last = -1, spS = 0, lastT = 0;
+  let img, buf, W, H, D, n = 0, dpr = 1;
+  return {
+    kind: '2d', dprCap: 1, mobTarget: 16000, deskTarget: 30000,
+    setup(data, w, h, d){ W = w; H = h; D = data; n = data.length / 10; dpr = d; img = ctx.createImageData(W, H); buf = new Uint32Array(img.data.buffer); },
+    draw(u){
+      buf.fill(0);
+      const tt = u.t, jit = u.burst > 0, ps = Math.max(1, dpr);
+      for (let k = 0; k < n; k++) {
+        const o = k * 10;
+        let q = (u.form - D[o + 7]) / .6; q = q < 0 ? 0 : q > 1 ? 1 : q;
+        const e = q < .5 ? 8 * q * q * q * q : 1 - Math.pow(-2 * q + 2, 4) / 2, f = 1 - e, ph = D[o + 8];
+        let x = D[o] * e + D[o + 2] * f + D[o + 4] * u.burst, y = D[o + 1] * e + D[o + 3] * f + D[o + 5] * u.burst;
+        if (jit) { x += Math.sin(tt + ph) * 5 * dpr * u.burst; y += Math.cos(tt * .8 + ph) * 4 * dpr * u.burst; }
+        const tw = 1 - u.sp * (.3 - .3 * Math.sin(tt * 2 + ph * 3));
+        const a = (D[o + 6] * u.dust * (.35 + .65 * q) * tw * 255) | 0;
+        x |= 0; y |= 0; if (a <= 0 || x < 0 || y < 0 || x >= W || y >= H) continue;
+        const i = y * W + x, c = ((a << 24) | 0xffffff) >>> 0;
+        if ((buf[i] >>> 24) < a) buf[i] = c;
+      }
+      ctx.putImageData(img, 0, 0);
+    },
+    clear(){ ctx.clearRect(0, 0, W, H); },
+    works(){ return true; }
+  };
+}
+
+function heroDust(imgEl){
+  const home = $('#home'), box = $('#heroPhoto');
+  let cv = document.createElement('canvas'), R = dustGL(cv);
+  if (!R) { cv = document.createElement('canvas'); R = dust2D(cv); }
+  cv.id = 'heroDust'; box.after(cv); home.classList.add('dusty');
+
+  let W, H, dpr, count = 0, cssH = 1, formStart = 0, running = false, inView = true, spS = 0, lastT = 0, cleared = false, checked = false;
   const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const rnd = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;   // ~normal
 
   function build(){
     const hr = home.getBoundingClientRect(), r = imgEl.getBoundingClientRect(), br = box.getBoundingClientRect();
     if (!r.width || !hr.width) return;
-    dpr = Math.min(devicePixelRatio || 1, hr.width < 760 ? 1.5 : 2); cssH = hr.height;   // HP: resolusi debu sedikit diturunkan agar tetap 60fps
+    dpr = Math.min(devicePixelRatio || 1, R.dprCap); cssH = hr.height;
     W = cv.width = Math.round(hr.width * dpr); H = cv.height = Math.round(hr.height * dpr);
-    img = ctx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
     // posisi foto sebenarnya (object-fit:contain, rata bawah-tengah)
     const nw = imgEl.naturalWidth, nh = imgEl.naturalHeight, s = Math.min(r.width / nw, r.height / nh);
     const dw = nw * s, dh = nh * s, dx = r.left - hr.left + (r.width - dw) / 2, dy = r.top - hr.top + (r.height - dh);
-    const mob = hr.width < 760, step = mob ? 1.5 : 1.8, target = mob ? 32000 : 60000;
+    const mob = hr.width < 760, step = mob ? 1.4 : 1.7, target = mob ? R.mobTarget : R.deskTarget;
     const gw = Math.ceil(dw / step), gh = Math.ceil(dh / step);
     const oc = document.createElement('canvas'); oc.width = gw; oc.height = gh;
     const ox = oc.getContext('2d', { willReadFrequently: true }); ox.drawImage(imgEl, 0, 0, gw, gh);
@@ -740,67 +829,59 @@ function heroDust(imgEl){
       }
     }
     const kp = Math.min(1, target / (sum || 1)), cx = dx + dw / 2, cy = dy + dh * .38;
-    P = [];
+    const out = [];
     for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
       const L = lum[j * gw + i]; if (L < .06 || Math.random() > L * kp) continue;
       const hx = dx + (i + Math.random()) * step, hy = dy + (j + Math.random()) * step;
-      P.push({
-        hx: hx * dpr, hy: hy * dpr,
-        sx: Math.random() * W, sy: Math.random() * H * .92,                               // asal saat terbentuk
+      out.push(
+        hx * dpr, hy * dpr, Math.random() * W, Math.random() * H * .92,                    // rumah, asal
         // arah pecah: makin jauh dari tengah wajah makin jauh terlempar (tengah tetap terisi)
-        ex: ((hx - cx) * (1.2 + Math.random() * 2.6) + rnd() * hr.width * .28) * dpr,
-        ey: ((hy - cy) * (.5 + Math.random() * 1.4) + rnd() * hr.height * .16 + hr.height * .05) * dpr,
-        del: Math.random() * .4, ph: Math.random() * 6.28,
-        a: Math.min(255, (.5 + .9 * L) * 255) | 0, big: dpr >= 1.5 && L > .2
-      });
+        ((hx - cx) * (1.2 + Math.random() * 2.6) + rnd() * hr.width * .28) * dpr,
+        ((hy - cy) * (.5 + Math.random() * 1.4) + rnd() * hr.height * .16 + hr.height * .05) * dpr,
+        Math.min(1, .5 + .9 * L), Math.random() * .4,                                      // terang, jeda
+        Math.random() * 6.28, L > .2 ? 1 : 0);                                              // fase, besar
     }
-    last = -1;
-  }
-
-  function put(x, y, a, big){
-    x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W - 1 || y >= H - 1) return;
-    const c = ((a << 24) | 0xffffff) >>> 0, i = y * W + x;
-    if ((buf[i] >>> 24) < a) buf[i] = c;
-    if (big) { if ((buf[i + 1] >>> 24) < a) buf[i + 1] = c; if ((buf[i + W] >>> 24) < a) buf[i + W] = c; if ((buf[i + W + 1] >>> 24) < a) buf[i + W + 1] = c; }
+    const data = new Float32Array(out);
+    count = data.length / 10;
+    R.setup(data, W, H, dpr);
+    if (!checked) {
+      checked = true;
+      if (count && !R.works(data)) {                 // WebGL ada tapi tidak menggambar -> pakai 2D
+        const c2 = document.createElement('canvas'); c2.id = 'heroDust'; cv.replaceWith(c2); cv = c2; R = dust2D(cv);
+        return build();
+      }
+    }
+    cleared = false;
   }
 
   function frame(t){
     running = false;
-    if (!P.length) return;
+    if (!count) return;
     const form = formStart ? Math.min(1, (t - formStart) / 2800) : 0;
     const spT = Math.min(1, Math.max(0, -home.getBoundingClientRect().top / (cssH * .6)));
     // posisi debu "mengejar" posisi scroll dengan lembut (tidak patah-patah mengikuti jari)
     const dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
-    spS += (spT - spS) * (1 - Math.exp(-dt / 160)); if (Math.abs(spT - spS) < .0004) spS = spT;
+    spS += (spT - spS) * (1 - Math.exp(-dt / 140)); if (Math.abs(spT - spS) < .0004) spS = spT;
     const sp = spS, chasing = spS !== spT;
     const burst = sp * sp * (3 - 2 * sp) * .35 + Math.pow(sp, 1.35) * .65;
     // foto asli: tampil setelah debu terkumpul, memudar halus begitu mulai di-scroll
     const photoOp = sm(.6, 1, form) * (1 - sm(0, .16, sp));
     box.style.opacity = photoOp.toFixed(3);
-    const dustOp = Math.max(0, 1 - photoOp) * (formStart ? 1 : 0) * (1 - .45 * sp);
-    const settled = form >= 1 && sp === 0;
-    if (dustOp > .002 && !(settled && last === 0)) {
-      buf.fill(0);
-      const tt = t / 1500, jit = sp > 0 ? 1 : 0;
-      for (const p of P) {
-        let q = (form - p.del) / (1 - .4); q = q < 0 ? 0 : q > 1 ? 1 : q;
-        const e = q < .5 ? 8 * q * q * q * q : 1 - Math.pow(-2 * q + 2, 4) / 2, f = 1 - e;   // easeInOutQuart
-        const x = p.hx * e + p.sx * f + p.ex * burst + (jit ? Math.sin(tt + p.ph) * 5 * dpr * burst : 0);
-        const y = p.hy * e + p.sy * f + p.ey * burst + (jit ? Math.cos(tt * .8 + p.ph) * 4 * dpr * burst : 0);
-        const tw = sp > 0 ? 1 - sp * (.3 - .3 * Math.sin(tt * 2 + p.ph * 3)) : 1;
-        put(x, y, (p.a * dustOp * (.35 + .65 * q) * tw) | 0, p.big && burst < .6);
-      }
-      ctx.putImageData(img, 0, 0); last = settled ? 0 : 1;
-    } else if (dustOp <= .002 && last !== 2) { ctx.clearRect(0, 0, W, H); last = 2; }
-    // terus animasi selama sedang terbentuk, atau debu terlihat & hero masih di layar
+    const dust = Math.max(0, 1 - photoOp) * (formStart ? 1 : 0) * (1 - .45 * sp);
+    if (dust > .002) { R.draw({ form, burst, sp, t: t / 1500, dust }); cleared = false; }
+    else if (!cleared) { R.clear(); cleared = true; }
+    // terus animasi selama sedang terbentuk, debu sedang menyebar, atau masih mengejar scroll
     if (inView && (form < 1 || sp > 0 || chasing)) kick(); else lastT = 0;
   }
   const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
 
   build();
+  home.dataset.dust = R.kind;
   new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) kick(); }).observe(home);
   addEventListener('scroll', kick, { passive: true });
-  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { build(); kick(); }, 150); }).observe(home);
+  let rt, lw = innerWidth;
+  // HP: bilah alamat yang muncul/hilang mengubah tinggi -> jangan bangun ulang kecuali lebar berubah
+  new ResizeObserver(() => { if (count && innerWidth === lw) return; lw = innerWidth; clearTimeout(rt); rt = setTimeout(() => { build(); kick(); }, 150); }).observe(home);
   const go = () => { formStart = backY > 0 ? -1e9 : performance.now(); kick(); };
   if (document.body.classList.contains('ready')) go();
   else new MutationObserver((_, o) => { if (document.body.classList.contains('ready')) { o.disconnect(); go(); } })
@@ -1007,24 +1088,33 @@ $('#copyBtn').addEventListener('click', async () => {
 
 /* ---------- noise / starfield helper ---------- */
 function noise(canvas, {density=.0018, alpha=1, mono=false}={}) {
-  const ctx = canvas.getContext('2d'); let w, h, stars = [];
+  const ctx = canvas.getContext('2d'); let w = 0, h = 0, stars = [], vis = true, lastT = 0, looping = false;
   function size(){
-    const d = Math.min(devicePixelRatio||1, 2);
-    w = canvas.width = canvas.offsetWidth * d; h = canvas.height = canvas.offsetHeight * d;
-    stars = Array.from({length: Math.floor(w*h*density/d)}, () => ({x:Math.random()*w, y:Math.random()*h, s:Math.random()*1.6*d+.3, p:Math.random()*6}));
+    const d = Math.min(devicePixelRatio||1, 2), nw = Math.round(canvas.offsetWidth * d), nh = Math.round(canvas.offsetHeight * d);
+    if (nw === w && nh === h) return;               // bilah alamat HP naik-turun: tidak perlu bangun ulang
+    w = canvas.width = nw; h = canvas.height = nh;
+    stars = Array.from({length: Math.floor(w*h*density/d)}, () => ({x:Math.random()*w|0, y:Math.random()*h|0, s:Math.random()*1.6*d+.3, p:Math.random()*6}));
+    ctx.fillStyle = '#fff';
   }
   size(); addEventListener('resize', size);
+  // hanya menggambar saat terlihat di layar
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !looping) { looping = true; requestAnimationFrame(frame); } }).observe(canvas);
   let alive = true;
-  (function frame(t){
-    if (!alive) return;
-    ctx.clearRect(0,0,w,h);
+  function frame(t){
+    if (!alive || !vis) { looping = false; return; }
+    requestAnimationFrame(frame);
+    if (t - lastT < 30) return; lastT = t;          // bintik cukup ±30fps, sisa tenaga untuk scroll
+    const host = canvas.parentElement;
+    if (host && host.style.opacity === '0.000') { if (stars.length) ctx.clearRect(0,0,w,h); return; }
+    ctx.clearRect(0,0,w,h); ctx.fillStyle = '#fff';
     for (const s of stars){
       const a = mono ? Math.random() : (.35 + .65*Math.abs(Math.sin(t/600 + s.p))) * (Math.random()>.97?0:1);
-      ctx.fillStyle = `rgba(255,255,255,${a*alpha})`;
+      ctx.globalAlpha = a*alpha;
       ctx.fillRect(s.x, s.y, s.s, s.s);
     }
-    requestAnimationFrame(frame);
-  })(0);
+    ctx.globalAlpha = 1;
+  }
+  looping = true; requestAnimationFrame(frame);
   return () => alive = false;
 }
 
