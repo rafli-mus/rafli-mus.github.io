@@ -275,7 +275,8 @@ body.ready .hero-photo{opacity:1}
 .browser .live-dot{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#5be38a;display:flex;align-items:center;gap:5px;font-weight:400}
 .browser .live-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:#5be38a;box-shadow:0 0 8px #5be38a;animation:blink 1.6s infinite}
 .browser .vp{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0c0c12}
-.browser .vp img{display:block;width:calc(100% + 2px);margin-left:-1px;height:auto;will-change:transform}
+.browser .vp img{display:block;width:calc(100% + 2px);margin-left:-1px;height:auto}
+.browser .vp.run img{will-change:transform}   /* lapisan GPU hanya saat sedang bergerak: hemat memori HP */
 .browser .vp.pan.run img{animation:pan var(--dur,14s) ease-in-out infinite}
 .proj-media:hover .browser .vp img,.browser .vp:active img{animation-play-state:paused}
 @keyframes pan{0%,8%{transform:translateY(0)}48%,56%{transform:translateY(var(--dist))}96%,100%{transform:translateY(0)}}
@@ -949,21 +950,21 @@ function projMedia(p){
   if (p.type === 'web') return `
     <div class="browser${p.mobile ? ' has-m' : ''}">
       <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${domainOf(p.link)}</span>${p.link ? '<b class="live-dot">LIVE</b>' : ''}</div>
-      <div class="vp"><img src="${p.image}" alt="Tampilan ${p.title}" loading="lazy"></div>
+      <div class="vp"><img src="${p.image}" alt="Tampilan ${p.title}" loading="lazy" decoding="async"></div>
     </div>
-    ${p.mobile ? `<div class="phone mini"><span class="cam"></span><div class="pscr"><img src="${p.mobile}" alt="${p.title} di HP" loading="lazy"></div></div>` : ''}`;
+    ${p.mobile ? `<div class="phone mini"><span class="cam"></span><div class="pscr"><img src="${p.mobile}" alt="${p.title} di HP" loading="lazy" decoding="async"></div></div>` : ''}`;
   if (p.type === 'liveweb') return `
     <div class="lweb-stage">
       <div class="browser lweb">
         <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${p.url || ''}</span><b class="live-dot">DEMO</b></div>
-        <div class="vp lvp"><iframe data-src="${p.demo}" title="Demo ${p.title}" loading="lazy"></iframe></div>
+        <div class="vp lvp"><iframe data-src="${p.demo}" title="Demo ${p.title}" loading="lazy" decoding="async"></iframe></div>
       </div>
       <div class="live-hint"><span class="pulse-dot"></span>${p.hint || 'Coba langsung — klik di dalam layar'}</div>
     </div>`;
   if (p.type === 'dash') return `
     <div class="browser dash">
       <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${p.url}/<b class="path">${p.pages[0][0].toLowerCase().replace(/\s+/g,'-')}</b></span></div>
-      <div class="vp dvp">${p.pages.map((g, k) => `<img src="${g[1]}" alt="${p.title} — ${g[0]}" loading="lazy" class="${k ? '' : 'on'}">`).join('')}<span class="cursor"></span><span class="prog"></span></div>
+      <div class="vp dvp">${p.pages.map((g, k) => `<img src="${g[1]}" alt="${p.title} — ${g[0]}" loading="lazy" decoding="async" class="${k ? '' : 'on'}">`).join('')}<span class="cursor"></span><span class="prog"></span></div>
     </div>
     <div class="dtabs">${p.pages.map((g, k) => `<button class="${k ? '' : 'on'}" data-k="${k}">${g[0]}</button>`).join('')}</div>`;
   if (p.type === 'live') return `
@@ -974,7 +975,7 @@ function projMedia(p){
   if (p.type === 'app') return `
     <div class="phones n${p.screens.length}">
       <div class="phone solo"><span class="cam"></span>
-        <div class="pscr"><div class="track">${p.screens.map((src, i) => `<img src="${src}" alt="Layar ${p.title} ${i+1}" loading="lazy">`).join('')}</div><span class="shine"></span></div>
+        <div class="pscr"><div class="track">${p.screens.map((src, i) => `<img src="${src}" alt="Layar ${p.title} ${i+1}" loading="lazy" decoding="async">`).join('')}</div><span class="shine"></span></div>
       </div>
       ${p.screens.length > 1 ? `<div class="pdots">${p.screens.map(() => '<i></i>').join('')}</div>` : ''}
       ${(p.chips || []).map((c, i) => `<span class="chip k${i}">${c}</span>`).join('')}
@@ -1053,6 +1054,30 @@ $$('.proj').forEach(pr => {
 /* live: demo aplikasi baru DIJALANKAN saat HP-nya benar-benar terlihat, supaya animasi pembukanya
    selalu kelihatan dari awal. Supaya tetap cepat, berkas berat (mesin Flutter + kode aplikasi)
    sudah diunduh lebih dulu di latar belakang saat kartunya masih jauh. */
+/* Demo berat (iframe) dimuat BERGILIRAN dan hanya saat layar sedang diam (jari berhenti scroll).
+   Booting aplikasi memakai prosesor yang sama dengan halaman ini; kalau terjadi sambil scroll,
+   scroll jadi tersendat. Yang paling dekat dengan layar didahulukan. */
+let lastScrollAt = 0;
+['scroll', 'touchmove', 'wheel'].forEach(ev => addEventListener(ev, () => lastScrollAt = performance.now(), { passive: true }));
+const loadQ = []; let demoBusy = false;
+function loadDemo(f){ if (f._q) return; f._q = 1; loadQ.push(f); pumpDemos(); }
+function pumpDemos(){
+  if (demoBusy || !loadQ.length) return;
+  const quiet = performance.now() - lastScrollAt;
+  if (quiet < 250) { setTimeout(pumpDemos, 260 - quiet); return; }
+  const dist = f => Math.abs(f.getBoundingClientRect().top - innerHeight / 2);
+  loadQ.sort((a, b) => dist(a) - dist(b));
+  const f = loadQ.shift(); demoBusy = true;
+  let done = false;
+  const next = () => { if (done) return; done = true; demoBusy = false; setTimeout(pumpDemos, 300); };
+  f.addEventListener('load', () => {
+    // Flutter masih menyiapkan mesinnya setelah 'load': tunggu frame pertamanya dulu baru lanjut ke demo berikutnya
+    try { if (f.closest('[data-flutter]')) { f.contentWindow.addEventListener('flutter-first-frame', next, { once: true }); setTimeout(next, 5000); return; } } catch (e) {}
+    setTimeout(next, 400);
+  }, { once: true });
+  setTimeout(next, 9000);
+  f.src = f.dataset.src;
+}
 const FLUTTER_ENGINE = '4d35714800b9266b6693a58e1225ecd7e9e45ed7'; // samakan dengan engineRevision di demo/*/flutter_bootstrap.js
 const warmed = new Set();
 function warm(url){ if (warmed.has(url)) return; warmed.add(url); fetch(url, { mode:'cors', credentials:'omit', priority:'low' }).catch(() => {}); }
@@ -1069,10 +1094,10 @@ $$('.phone.live').forEach(ph => {
     // Demo Flutter dimuat jauh sebelum terlihat; animasi pembukanya sendiri menunggu sampai terlihat
     // (window.splashGate di demo/*/index.html), jadi tidak ada layar muat yang sempat terlihat.
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { warmFlutter(f.dataset.src); o.disconnect(); } }, { rootMargin: '3000px' }).observe(ph);
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { rootMargin: '1500px' }).observe(ph);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f); o.disconnect(); } }, { rootMargin: '1500px' }).observe(ph);
   } else {
     // demo HTML biasa (LAGZERO) ringan: jalankan saat terlihat agar animasi pembukanya tidak terlewat
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { threshold: .35 }).observe(ph);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f); o.disconnect(); } }, { threshold: .35 }).observe(ph);
   }
 });
 // mesin Flutter dipakai bersama semua demo aplikasi: unduh setelah halaman tenang (kecuali mode hemat data)
@@ -1087,7 +1112,7 @@ $$('.lvp').forEach(vp => {
   const f = vp.querySelector('iframe');
   const fit = () => { const w = vp.clientWidth, h = vp.clientHeight; if (!w) return; const k = w / 1280; vp.style.setProperty('--ls', k); f.style.height = (h / k) + 'px'; };
   new ResizeObserver(fit).observe(vp); fit();
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { rootMargin: '400px' }).observe(vp);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f); o.disconnect(); } }, { rootMargin: '400px' }).observe(vp);
 });
 
 $$('.phone.mini').forEach(m => { const img = m.querySelector('img'); const f = () => m.style.setProperty('--md', -Math.max(0, img.offsetHeight - m.querySelector('.pscr').clientHeight) + 'px'); img.complete ? f() : img.addEventListener('load', f); addEventListener('resize', f); });
