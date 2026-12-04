@@ -5,10 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portfolio</title>
 <meta name="theme-color" content="#050507">
-<link rel="preload" as="image" href="foto.webp?v=2" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!-- font disimpan di situs sendiri: tanpa mampir ke 2 server Google dulu, intro bisa mulai lebih cepat -->
+<link rel="preload" href="fonts/bricolagegrotesque-latin-4efd1a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plusjakartasans-latin-be2572.woff2" as="font" type="font/woff2" crossorigin>
+<!-- foto baru dibutuhkan setelah intro selesai: jangan berebut jalur dengan font -->
+<link rel="preload" as="image" href="foto.webp?v=2" fetchpriority="low">
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500 800; font-stretch: 100%; font-display: swap; src: url(fonts/bricolagegrotesque-latin-ext-6441e9.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500 800; font-stretch: 100%; font-display: swap; src: url(fonts/bricolagegrotesque-latin-4efd1a.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/instrumentserif-latin-ext-4bed00.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/instrumentserif-latin-99cc6e.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/jetbrainsmono-latin-ext-76306e.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/jetbrainsmono-latin-1cd702.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/jetbrainsmono-latin-ext-76306e.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/jetbrainsmono-latin-1cd702.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plusjakartasans-latin-ext-305d44.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plusjakartasans-latin-be2572.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/plusjakartasans-latin-ext-305d44.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/plusjakartasans-latin-be2572.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/plusjakartasans-latin-ext-305d44.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/plusjakartasans-latin-be2572.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/plusjakartasans-latin-ext-305d44.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/plusjakartasans-latin-be2572.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/plusjakartasans-latin-ext-305d44.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/plusjakartasans-latin-be2572.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
 <style>
 :root{
   --bg:#050507; --bg2:#0b0b10; --line:#1c1c24; --text:#e9e9ef; --muted:#8a8a99;
@@ -628,7 +649,7 @@ const CONFIG = {
     { type:"liveweb", group:"web", meta:"AI PLATFORM", status:"Live", title:"HOWHY", italic:"AI Assistant",
       tagline:"Satu tempat untuk semua rasa penasaranmu.",
       desc:"Platform AI multi-model dalam satu akun: chat, merangkum dokumen, bantuan coding, ngobrol lewat suara, sampai HoWhy Hologram — 35+ AI tools, paket berlangganan, ditenagai Gemini, Claude, ChatGPT & OpenRouter. Yang tampil di layar ini adalah tampilan aslinya dan bisa langsung dicoba, hanya jawaban AI-nya yang disimulasikan.",
-      tags:["AI","Multi-Model","Voice","Auth","Payments"], demo:"demo/howhy/index.html?v=1796259674", url:"howhy · demo", link:"demo/howhy/index.html", linkText:"Buka demo layar penuh", hint:"Coba langsung — tanya “Kenapa langit berwarna biru?”", color:"#4d7cff" },
+      tags:["AI","Multi-Model","Voice","Auth","Payments"], demo:"demo/howhy/index.html?v=1796365676", url:"howhy · demo", link:"demo/howhy/index.html", linkText:"Buka demo layar penuh", hint:"Coba langsung — tanya “Kenapa langit berwarna biru?”", color:"#4d7cff" },
     { type:"web", meta:"SISTEM INFORMASI", status:"Live", title:"SISPENA", italic:"Sertifikasi Profesi",
       tagline:"Sistem Informasi Sertifikasi Profesi Kelautan & Perikanan — LSP BPPP Banyuwangi.",
       desc:"Lacak status sertifikasi dengan NIK, alur sertifikasi 5 langkah, cek validitas sertifikat, jadwal uji, daftar online, berita & pengumuman — lengkap dengan akun peserta dan mode gelap.",
@@ -1151,8 +1172,20 @@ $$('.lvp').forEach(vp => {
   const f = vp.querySelector('iframe');
   const fit = () => { const w = vp.clientWidth, h = vp.clientHeight; if (!w) return; const k = w / 1280; vp.style.setProperty('--ls', k); f.style.height = (h / k) + 'px'; };
   new ResizeObserver(fit).observe(vp); fit();
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f); o.disconnect(); } }, { rootMargin: '400px' }).observe(vp);
+  // berkas terberat (CSS, KaTeX, kamus bahasa, kode tampilan) diunduh di latar lebih dulu, lalu demo dinyalakan sebelum kartunya terlihat
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { warmSite(f.dataset.src); o.disconnect(); } }, { rootMargin: '2500px' }).observe(vp);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f); o.disconnect(); } }, { rootMargin: '1200px' }).observe(vp);
 });
+function warmSite(demo){
+  const base = demo.replace(/index\.html.*$/, '');
+  if (!/howhy/.test(base)) return;
+  const v = (demo.match(/[?&]v=(\d+)/) || [])[1];
+  ['css/app.css?v=2', 'css/loader.css', 'vendor/katex/katex.min.css', 'vendor/katex/katex.min.js', 'js/i18n-en.js', 'js/i18n.js', 'js/theme.js', 'js/loader.js', 'js/boot.js', 'js/main.js',
+   'js/core.js', 'js/holo.js', 'js/motion.js', 'js/md.js', 'js/chart.js', 'js/views/public.js', 'js/views/auth.js', 'js/views/app.js', 'js/views/chat.js', 'js/views/billing.js', 'js/views/admin.js',
+   'img/bg-waves.svg', 'hologram-howhy.webp']
+    .concat(v ? ['js/demo-fixtures.js?v=' + v, 'js/demo-shim.js?v=' + v] : [])
+    .forEach(f => warm(base + f));
+}
 
 $$('.phone.mini').forEach(m => { const img = m.querySelector('img'); const f = () => m.style.setProperty('--md', -Math.max(0, img.offsetHeight - m.querySelector('.pscr').clientHeight) + 'px'); img.complete ? f() : img.addEventListener('load', f); addEventListener('resize', f); });
 

@@ -52,8 +52,8 @@ header>*{pointer-events:auto}
 .hb #newchat svg{width:15px;height:15px;opacity:.85}
 @media(max-width:560px){header .brand .ai,header .mid{display:none!important}.hb #newchat{width:38px;padding:0!important;justify-content:center;font-size:0!important;gap:0}.hb #newchat svg{width:17px;height:17px;opacity:1}.hb #dash{padding:0 10px!important}}
 
-</style><script src="/demo/howhy/js/demo-fixtures.js?v=1796259674"></script>
-<script src="/demo/howhy/js/demo-shim.js?v=1796259674"></script>
+</style><script src="/demo/howhy/js/demo-fixtures.js?v=1796365676"></script>
+<script src="/demo/howhy/js/demo-shim.js?v=1796365676"></script>
 <script src="/demo/howhy/js/i18n-en.js"></script>
 <script src="/demo/howhy/js/i18n.js"></script>
 </head><body>
@@ -74,9 +74,9 @@ header>*{pointer-events:auto}
 </div>
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
-// ===== HOLOGRAM PROSEDURAL — gambar asli HoWhy (public/hologram-howhy.png) yang dihidupkan dengan kode =====
+// ===== HOLOGRAM PROSEDURAL — gambar asli HoWhy (public/hologram-howhy.webp) yang dihidupkan dengan kode =====
 // Koordinat di IMG = piksel pada gambar sumber (480x470). Ganti gambar? Sesuaikan titik-titik ini.
-const IMG={src:'hologram-howhy.png',w:480,h:470,head:{x:248,y:190},face:{x:248,y:212},core:{x:246,y:440},neckY:312,
+const IMG={src:'hologram-howhy.webp',w:480,h:470,head:{x:248,y:190},face:{x:248,y:212},core:{x:246,y:440},neckY:312,
   faceBox:{x0:158,x1:340,y0:120,y1:292},wave:38};
 let QS=1,ema=16,fc=0,W,H,DPR,bl=[],state='standby',amp=.25,env=0,envC=0,envB=0,prevEnv=0,lastRip=0,hist=[],rec,agent='',px=.5,py=.5,rip=[],micLevel=0,an,anBuf,sp={on:false,text:'',pos:0,t0:0,cps:13},T0=performance.now(),last=T0;
 let FP=[],spawnAcc=0,lastT=0,FMC=null; // partikel api/aura yang keluar dari kepala

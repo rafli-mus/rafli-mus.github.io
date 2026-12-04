@@ -118,7 +118,7 @@ export async function home() {
     ['', 'folder', 'Proyek & memori', 'HoWhy mengingat konteks kerjamu per proyek.'],
     ['', 'shield', 'Keamanan akun', 'Password di-hash, API key terenkripsi, dan sesi bisa dicabut kapan saja.']];
   wrap.append(h('section.section', h('div.container', h('div.section-h', h('span.mono.eyebrow', 'Fitur'), h('h2', 'Satu AI untuk semua rasa penasaranmu')),
-    h('div.bento', BENTO.map(([cls, ic, t, d, link]) => h(`${link ? 'a' : 'div'}.bx${cls ? '.' + cls : ''}`, link ? { href: link } : {}, icon(ic), h('h3', t), h('p', d), cls === 'big' ? h('img.bx-face.reveal', { src: '/demo/howhy/hologram-howhy.png', alt: 'Wajah hologram HoWhy', loading: 'lazy' }) : null))))));
+    h('div.bento', BENTO.map(([cls, ic, t, d, link]) => h(`${link ? 'a' : 'div'}.bx${cls ? '.' + cls : ''}`, link ? { href: link } : {}, icon(ic), h('h3', t), h('p', d), cls === 'big' ? h('img.bx-face.reveal', { src: '/demo/howhy/hologram-howhy.webp', alt: 'Wajah hologram HoWhy', loading: 'lazy' }) : null))))));
   // wajah hologram terungkap saat kotaknya masuk layar
   setTimeout(() => { const el = wrap.querySelector('.bx-face.reveal'); if (!el) return;
     if (!('IntersectionObserver' in window)) { el.classList.add('in'); return; }
