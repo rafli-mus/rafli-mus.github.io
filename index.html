@@ -61,7 +61,19 @@ body.locked .cursor,body.locked .cursor-ring{opacity:0}
 #loader.drop .ld-ball{opacity:1;animation:drop .8s forwards}
 #loader.rest .ld-ball::before,#loader.rest .ld-ball::after{animation:breathe 1s ease-in-out infinite alternate}
 #loader.rest .ld-ball::after{animation-name:halo}
-#loader.named .ld-ball{animation:none;opacity:0;transform:scale(.3);transition:opacity .5s ease,transform .5s ease}
+/* titik tidak sekadar hilang: ia mengambil ancang-ancang, melompat masuk ke kaki huruf I,
+   lalu huruf I berkilau & memantul kecil seperti "terisi" oleh titik itu */
+#loader.named .ld-ball{animation:ballIn .62s forwards}
+@keyframes ballIn{
+  0%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.3,0,.5,1)}
+  28%{opacity:1;transform:translateY(3px) scale(1.25,.75);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  70%{opacity:1;transform:translateY(calc(var(--up,30px) * -.85)) scale(.8,1.25);animation-timing-function:cubic-bezier(.5,0,.8,.4)}
+  100%{opacity:0;transform:translateY(calc(var(--up,30px) * -1)) scale(.15,.4)}}
+#loader.real-i.named .ld-text .sl.isI{animation:glint .75s .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes glint{
+  0%{transform:none;filter:brightness(1)}
+  30%{transform:scale(1.06,1.1);filter:brightness(1.9) drop-shadow(0 0 6px rgba(255,255,255,.8))}
+  100%{transform:none;filter:brightness(1)}}
 @keyframes drop{
   0%{transform:translateY(-55vh) scale(.9);opacity:0;animation-timing-function:cubic-bezier(.5,0,1,.6)}
   8%{opacity:1}
@@ -1286,6 +1298,8 @@ function restoreScroll(){
       backgroundSize: `100% ${ir.height}px`, backgroundPosition: `0 ${ir.top - barTop}px` });
     // huruf I berputar dengan poros di ujung bawah tintanya, persis seperti batang tanda seru
     I.style.transformOrigin = `${barX - ir.left}px ${barBottom - ir.top}px`;
+    // jarak lompatan titik: dari tengah bola sampai sedikit masuk ke kaki huruf I
+    L.style.setProperty('--up', (fs * 0.14 + ballD / 2 + ballD * 0.4) + 'px');
     L.classList.add('real-i');
     L.style.setProperty('--fs', fs + 'px');
     L.style.setProperty('--gw', Math.max(220, fs * 4.2) + 'px');
