@@ -658,13 +658,10 @@ const CONFIG = {
       tagline:"Jualan jadi lebih mudah.",
       desc:"Aplikasi kasir untuk warung makan: tekan menu, terima uang, cetak nota. Stok dan laporan penjualan tercatat otomatis, bisa di-install di HP seperti aplikasi (PWA). Sudah versi 3.3.0.",
       tags:["POS","PWA","Inventory","Laporan"], image:"img/kedaighani.webp", mobile:"img/kedaighani-m.webp", link:"https://kedaighani.web.id", color:"#e0561b" },
-    { type:"dash", meta:"WEB APP · LARAVEL", status:"Proyek UAS", title:"EXPLORE", italic:"EastJava",
+    { type:"web", meta:"WEB APP · LARAVEL", status:"Proyek UAS", title:"EXPLORE", italic:"EastJava",
       tagline:"Dari Kawah Ijen sampai Pulau Merah, tinggal pilih paket.",
-      desc:"Website paket wisata Banyuwangi dengan ekstensi Bromo yang saya buat untuk UAS Pemrograman Web Lanjut. Ada katalog 60 destinasi lengkap dengan peta, open trip dan private trip dengan harga bertingkat, pemesanan online dengan add-on, upload bukti transfer DP atau lunas, e-voucher, dan ulasan. Di sisi admin ada dashboard dengan grafik pendapatan, verifikasi pembayaran, laporan yang bisa diekspor ke CSV, serta pengelolaan data paket, destinasi, penginapan, dan armada. Tampilan di samping adalah layar asli aplikasinya.",
-      tags:["Laravel 12","MySQL","Tailwind CSS","Leaflet","Chart.js"], link:"https://github.com/rafli-mus/explore-eastjava", linkText:"Lihat kode di GitHub", color:"#0f7a6c",
-      url:"explore-eastjava.test", pages:[
-        ["Beranda","img/eastjava-1beranda.webp"],["Detail Paket","img/eastjava-2paket.webp"],["Destinasi","img/eastjava-3destinasi.webp"],
-        ["Pesan Paket","img/eastjava-4pesan.webp"],["Dashboard Admin","img/eastjava-5admin.webp"],["Laporan","img/eastjava-6laporan.webp"]] },
+      desc:"Website paket wisata Banyuwangi dengan ekstensi Bromo yang saya buat untuk UAS Pemrograman Web Lanjut. Ada katalog 60 destinasi lengkap dengan peta, open trip dan private trip dengan harga bertingkat, pemesanan online dengan add-on, upload bukti transfer DP atau lunas, e-voucher, dan ulasan. Di sisi admin ada dashboard dengan grafik pendapatan, verifikasi pembayaran, laporan yang bisa diekspor ke CSV, serta pengelolaan data paket, destinasi, penginapan, dan armada. Tampilan di samping adalah halaman beranda aslinya.",
+      tags:["Laravel 12","MySQL","Tailwind CSS","Leaflet","Chart.js"], image:"img/eastjava-full.webp", url:"explore-eastjava.test", link:"https://github.com/rafli-mus/explore-eastjava", linkText:"Lihat kode di GitHub", color:"#0f7a6c" },
     { type:"dash", meta:"WEB APP · LARAVEL", status:"Live", title:"SIM-SURAT", italic:"Sistem Informasi Persuratan",
       tagline:"Setiap surat tercatat, setiap arsip mudah ditemukan.",
       desc:"Aplikasi arsip surat masuk & surat keluar berbasis Laravel 12: login, peran petugas/pembaca, kategori surat, unggah lampiran, pencarian & filter, serta dashboard ringkasan. Tampilan di samping adalah layar asli aplikasinya.",
@@ -1009,7 +1006,7 @@ const domainOf = u => { try { return new URL(u).host.replace(/^www\./,'') + new 
 function projMedia(p){
   if (p.type === 'web') return `
     <div class="browser${p.mobile ? ' has-m' : ''}">
-      <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${domainOf(p.link)}</span>${p.link ? '<b class="live-dot">LIVE</b>' : ''}</div>
+      <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${p.url || domainOf(p.link)}</span>${p.link && p.status === 'Live' ? '<b class="live-dot">LIVE</b>' : ''}</div>
       <div class="vp"><img src="${p.image}" alt="Tampilan ${p.title}" loading="lazy" decoding="async"></div>
     </div>
     ${p.mobile ? `<div class="phone mini"><span class="cam"></span><div class="pscr"><img src="${p.mobile}" alt="${p.title} di HP" loading="lazy" decoding="async"></div></div>` : ''}`;
