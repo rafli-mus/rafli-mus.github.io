@@ -76,12 +76,12 @@ body.locked .cursor,body.locked .cursor-ring{opacity:0}
 #loader.formed .ld-bar{transform:rotate(0);opacity:0;transition:opacity .45s ease .05s}
 /* teks */
 .ld-wrap{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);transition:transform 1s cubic-bezier(.7,0,.2,1)}
-.ld-text{display:flex;justify-content:center;white-space:nowrap;font-family:var(--display);font-weight:900;line-height:.9;letter-spacing:-.02em;perspective:600px;transition:font-size 1s cubic-bezier(.2,.8,.2,1)}
+.ld-text{display:flex;justify-content:center;white-space:nowrap;font-family:var(--display);font-weight:900;line-height:.9;letter-spacing:-.02em;perspective:600px;transform-origin:50% 50%}
 .ld-text .sl{display:inline-block;max-width:1.5em;opacity:0;transform-origin:50% 60%;
   background:linear-gradient(180deg,#ffffff 0%,#f1f1f8 38%,#8d8da6 56%,#d9d9e6 72%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   transition:max-width .45s ease,opacity .3s}
 .ld-text .sl.in{opacity:1;animation:fly .78s cubic-bezier(.25,.6,.35,1) both}
-.ld-text .sl.isI{transition:opacity .4s ease}
+.ld-text .sl.isI{transition:none}
 .ld-text .sl.isI.in{animation:none}
 @keyframes fly{
   0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(.25)}
@@ -89,8 +89,8 @@ body.locked .cursor,body.locked .cursor-ring{opacity:0}
   55%{transform:translate(calc(var(--dx) * .3),calc(var(--dy) * .3 - var(--hop))) rotateY(calc(var(--ry) * .25)) rotateZ(calc(var(--rz) * .3)) scale(1.06)}
   80%{transform:translate(0,calc(var(--hop) * .08)) rotateZ(calc(var(--rz) * -.04)) scale(.98)}
   100%{opacity:1;transform:none}}
-.ld-text .sl.swap{animation:swap .34s cubic-bezier(.2,.9,.3,1.3) both}
-@keyframes swap{0%{opacity:.2;transform:translateY(.12em) scale(.86);filter:blur(3px)}100%{opacity:1;transform:none;filter:blur(0)}}
+.ld-text .sl.swap{animation:swap .2s ease-out both}
+@keyframes swap{0%{opacity:.55;transform:translateY(.06em)}100%{opacity:1;transform:none}}
 .ld-text .sl.gone{max-width:0;opacity:0;animation:none}
 .ld-text.measure,.ld-text.measure .sl{transition:none!important;animation:none!important}
 .ld-role{font-family:var(--body);font-weight:700;font-size:clamp(12px,1.5vw,18px);color:#fff;margin-top:.55em;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
@@ -1315,12 +1315,41 @@ function restoreScroll(){
     slots.slice(0, WORD.length).forEach((s, i) => T(M + i * step, () => {
       s.textContent = WORD[i];
       s.classList.remove('gone', 'isI', 'in', 'swap'); void s.offsetWidth; s.classList.add('swap');
+      if (txt._fit) txt._fit();   // sesuaikan skala di frame yang sama dengan pergantian huruf
     }));
     // sisa huruf nama yang lebih panjang dari PORTFOLIO memudar bertahap selama pergantian
     const extraS = slots.slice(WORD.length);
-    extraS.reverse().forEach((s, k) => T(M + (k + 1) * (WORD.length * step / (extraS.length + 1)), () => s.classList.add('gone')));
+    extraS.reverse().forEach((s, k) => T(M + (k + 1) * (WORD.length * step / (extraS.length + 1)), () => {
+      const e = txt._ex && txt._ex.find(x => x.s === s);
+      if (e) { e.ts = performance.now(); s.style.opacity = '0'; } else s.classList.add('gone');
+      if (txt._fit) txt._fit();
+    }));
     const mEnd = M + WORD.length * step + 450;
-    T(mEnd, () => { slots.slice(WORD.length).forEach(s => s.remove()); txt.style.fontSize = heroSize + 'px'; });
+    // Lebar kata meluncur mulus dari lebar nama ke lebar akhir PORTFOLIO (pakai transform scale,
+    // bukan font-size), supaya kata tidak mengecil lalu membesar lagi saat huruf-hurufnya berganti.
+    T(M - 30, () => {
+      const probe = document.createElement('div');
+      probe.className = 'ld-text measure'; probe.style.cssText = `position:absolute;visibility:hidden;font-size:${heroSize}px`;
+      probe.innerHTML = [...WORD].map(c => `<span class="sl">${c}</span>`).join('');
+      wrap.append(probe); const D1 = probe.offsetWidth; probe.remove();
+      const D0 = txt.offsetWidth, t0 = performance.now(), dur = mEnd - M + 30;
+      // huruf sisa nama menyusut lewat loop yang sama (bukan transisi CSS terpisah) supaya selalu sinkron
+      const ex = slots.slice(WORD.length).map(s => { const w = s.offsetWidth; s.style.transition = 'opacity .3s'; s.style.maxWidth = w + 'px'; return { s, w }; });
+      txt._ex = ex;
+      txt._fit = () => {
+        if (txt._glideEnd) return;
+        const now = performance.now();
+        ex.forEach(e => { if (e.ts == null) return; const q = Math.min(1, (now - e.ts) / 420); e.s.style.maxWidth = (e.w * (.5 + .5 * Math.cos(Math.PI * q))) + 'px'; });
+        let k = Math.min(1, (now - t0) / dur); k = .5 - .5 * Math.cos(Math.PI * k);
+        const w = txt.offsetWidth; if (w) txt.style.transform = `scale(${(D0 + (D1 - D0) * k) / w})`;
+      };
+      (function glide(){ if (finished || txt._glideEnd) return; txt._fit(); requestAnimationFrame(glide); })();
+    });
+    T(mEnd, () => {
+      txt._glideEnd = true;
+      slots.slice(WORD.length).forEach(s => s.remove());
+      txt.style.fontSize = heroSize + 'px'; txt.style.transform = '';   // ukuran asli = ukuran tampak, tanpa loncatan
+    });
     T(mEnd + 800,  () => L.classList.add('role'));
     T(mEnd + 1400, () => { stopNoise = noise($('#ldNoise'), {density:.004}); L.classList.add('static'); });
     T(mEnd + 2200, () => {
