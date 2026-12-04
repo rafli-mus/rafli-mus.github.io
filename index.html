@@ -685,15 +685,15 @@ const CONFIG = {
     { type:"live", meta:"FLUTTER APP", status:"Android App", title:"FINORA", italic:"Personal Finance Tracker",
       tagline:"Take control of your money.",
       desc:"Aplikasi pencatat keuangan pribadi berbahasa Indonesia: catat pemasukan & pengeluaran, anggaran per kategori dengan peringatan, statistik arus kas & grafik donat, mode terang/gelap — offline dengan SQLite. Yang di HP sebelah adalah aplikasi aslinya (build Flutter Web); ketuk “Coba dengan Akun Demo”.",
-      tags:["Flutter","Dart","Riverpod","SQLite","Material 3"], flutter:true, demo:"demo/finora/index.html", link:"https://github.com/rafli-mus/finora", linkText:"Lihat kode di GitHub", hint:"Coba langsung — ketuk “Coba dengan Akun Demo”", color:"#3f7d5c" },
+      tags:["Flutter","Dart","Riverpod","SQLite","Material 3"], flutter:true, demo:"demo/finora/index.html?v=2", link:"https://github.com/rafli-mus/finora", linkText:"Lihat kode di GitHub", hint:"Coba langsung — ketuk “Coba dengan Akun Demo”", color:"#3f7d5c" },
     { type:"live", meta:"FLUTTER APP", status:"Android App", title:"PATUNGAN", italic:"Split Bill App",
       tagline:"Bagi tagihan, tanpa ribet.",
       desc:"Catat pengeluaran bersama — trip, kos, nongkrong — lalu hitung otomatis siapa transfer ke siapa dengan transfer sesedikit mungkin. Bagi rata, per nominal, atau per porsi; tandai lunas sekali ketuk; salin ringkasan ke WhatsApp. Yang di HP sebelah adalah aplikasi aslinya (build Flutter Web).",
-      tags:["Flutter","Dart","Riverpod","SQLite","Algoritma"], flutter:true, demo:"demo/patungan/index.html", link:"https://github.com/rafli-mus/arenix", linkText:"Lihat kode di GitHub", color:"#2e8b57" },
+      tags:["Flutter","Dart","Riverpod","SQLite","Algoritma"], flutter:true, demo:"demo/patungan/index.html?v=2", link:"https://github.com/rafli-mus/arenix", linkText:"Lihat kode di GitHub", color:"#2e8b57" },
     { type:"live", meta:"FLUTTER APP · UMKM", status:"Android App", title:"LOKALIN", italic:"Etalase UMKM Lokal",
       tagline:"Usaha lokal, gampang ditemukan.",
       desc:"Aplikasi untuk mendaftarkan dan mencari UMKM di sekitar, mulai dari batik, kuliner, kopi, sampai kerajinan. Pemilik usaha mengisi profil dan katalog produk lewat formulir 4 langkah, sedangkan pembeli bisa mencari per kategori atau kecamatan lalu langsung menghubungi penjual lewat WhatsApp. Yang di HP sebelah adalah aplikasi aslinya (build Flutter Web), dan data UMKM di dalamnya hanya contoh.",
-      tags:["Flutter","Dart","Material 3","SharedPreferences","url_launcher"], flutter:true, demo:"demo/lokalin/index.html", link:"https://github.com/rafli-mus/lokalin", linkText:"Lihat kode di GitHub", hint:"Coba langsung — buka tab “Usahaku” lalu daftarkan usaha", color:"#b4532a" },
+      tags:["Flutter","Dart","Material 3","SharedPreferences","url_launcher"], flutter:true, demo:"demo/lokalin/index.html?v=2", link:"https://github.com/rafli-mus/lokalin", linkText:"Lihat kode di GitHub", hint:"Coba langsung — buka tab “Usahaku” lalu daftarkan usaha", color:"#b4532a" },
   ],
 
   game: ["CODE THAT", "SHIPS"],   // tulisan yang dihancurkan di game (A-Z, spasi, !)
@@ -1106,13 +1106,23 @@ function pumpDemos(){
   setTimeout(next, 9000);
   f.src = f.dataset.src;
 }
+const FLUTTER_ASSETS = {"finora":["assets/FontManifest.json","assets/AssetManifest.bin.json","assets/fonts/MaterialIcons-Regular.otf","assets/assets/fonts/Inter-Regular.ttf","assets/assets/fonts/Inter-Medium.ttf","assets/assets/fonts/Inter-SemiBold.ttf","assets/assets/fonts/Inter-Bold.ttf","sqlite3.wasm"],"patungan":["assets/FontManifest.json","assets/AssetManifest.bin.json","assets/fonts/MaterialIcons-Regular.otf","assets/assets/fonts/Inter-Regular.ttf","assets/assets/fonts/Inter-Medium.ttf","assets/assets/fonts/Inter-SemiBold.ttf","assets/assets/fonts/Inter-Bold.ttf","sqlite3.wasm","assets/assets/images/logo_mark.png"],"lokalin":["assets/FontManifest.json","assets/AssetManifest.bin.json","assets/fonts/MaterialIcons-Regular.otf","assets/assets/fonts/Inter-Regular.ttf","assets/assets/fonts/Inter-Medium.ttf","assets/assets/fonts/Inter-SemiBold.ttf","assets/assets/fonts/Inter-Bold.ttf","assets/packages/cupertino_icons/assets/CupertinoIcons.ttf","assets/assets/images/logo_mark.png"]};  // dibuat oleh /root/apps-src/flutter-preload.py
 const FLUTTER_ENGINE = '4d35714800b9266b6693a58e1225ecd7e9e45ed7'; // samakan dengan engineRevision di demo/*/flutter_bootstrap.js
 const warmed = new Set();
-function warm(url){ if (warmed.has(url)) return; warmed.add(url); fetch(url, { mode:'cors', credentials:'omit', priority:'low' }).catch(() => {}); }
+function warm(url){
+  if (warmed.has(url)) return; warmed.add(url);
+  // berkas situs sendiri diambil dengan cara yang sama seperti demo memintanya, supaya cache-nya terpakai
+  const same = new URL(url, location.href).origin === location.origin;
+  fetch(url, same ? { priority:'low' } : { mode:'cors', credentials:'omit', priority:'low' }).catch(() => {});
+}
 function warmFlutter(demo){
   const ck = 'https://www.gstatic.com/flutter-canvaskit/' + FLUTTER_ENGINE + '/' + (navigator.userAgentData?.brands?.some(b => /Chromium/.test(b.brand)) ? 'chromium/' : '');
   warm(ck + 'canvaskit.js'); warm(ck + 'canvaskit.wasm');
-  warm(demo.replace(/index\.html.*$/, 'main.dart.js'));
+  const base = demo.replace(/index\.html.*$/, ''), name = base.split('/').filter(Boolean).pop();
+  warm(base + 'main.dart.js');
+  // font, ikon, database (sqlite3.wasm) dll. ikut diunduh di latar, jadi demo tidak menunggu berantai
+  (FLUTTER_ASSETS[name] || []).forEach(f => warm(base + f));
+  warm('https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2');
 }
 $$('.phone.live').forEach(ph => {
   const f = ph.querySelector('iframe'), scr = ph.querySelector('.lscr');
@@ -1121,8 +1131,9 @@ $$('.phone.live').forEach(ph => {
   if (ph.dataset.flutter) {
     // Demo Flutter dimuat jauh sebelum terlihat; animasi pembukanya sendiri menunggu sampai terlihat
     // (window.splashGate di demo/*/index.html), jadi tidak ada layar muat yang sempat terlihat.
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { warmFlutter(f.dataset.src); o.disconnect(); } }, { rootMargin: '3000px' }).observe(ph);
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f); o.disconnect(); } }, { rootMargin: '1500px' }).observe(ph);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { warmFlutter(f.dataset.src); o.disconnect(); } }, { rootMargin: '4500px' }).observe(ph);
+    // dinyalakan lebih awal (3000px sebelum terlihat) supaya proses start-up Flutter sudah selesai saat kartunya sampai
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f); o.disconnect(); } }, { rootMargin: '3000px' }).observe(ph);
   } else {
     // demo HTML biasa (LAGZERO) ringan: dimuat lebih awal; animasi pembukanya sendiri menunggu sampai terlihat
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadDemo(f, true); o.disconnect(); } }, { rootMargin: '900px' }).observe(ph);

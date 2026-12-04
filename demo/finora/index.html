@@ -15,6 +15,19 @@
     the `--base-href` argument provided to `flutter build`.
   -->
   <base href="/demo/finora/">
+  <!-- preload:start (flutter-preload.py) semua berkas diunduh bersamaan, bukan berantai -->
+  <link rel="preload" href="main.dart.js" as="script">
+  <link rel="preload" href="assets/FontManifest.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/AssetManifest.bin.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Inter-Regular.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Inter-Medium.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Inter-SemiBold.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Inter-Bold.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="sqlite3.wasm" as="fetch" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2" as="fetch" crossorigin>
+  <script>(function(){var ck='https://www.gstatic.com/flutter-canvaskit/4d35714800b9266b6693a58e1225ecd7e9e45ed7/'+(navigator.userAgentData&&navigator.userAgentData.brands.some(function(b){return /Chromium/.test(b.brand)})?'chromium/':'');[['canvaskit.wasm','fetch']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.href=ck+x[0];l.as=x[1];if(x[1]==='fetch')l.crossOrigin='anonymous';document.head.appendChild(l)})})();</script>
+  <!-- preload:end -->
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
