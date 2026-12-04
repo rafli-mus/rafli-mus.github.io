@@ -164,7 +164,9 @@ body.ready .hero-photo{opacity:1}
 .hero-photo .ph svg{width:55%;opacity:.9}
 .hero-photo canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 45% 50% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 45% 50% at 50% 40%,#000 20%,transparent 75%)}
 #heroDust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-#home.dusty .hero-photo{transition:none;opacity:0}
+#home.dusty .hero-photo{transition:none;opacity:0;will-change:opacity}
+/* HP: blur di belakang nav/kartu harus dihitung ulang tiap frame saat debu bergerak -> berat, jadi dimatikan */
+@media (pointer:coarse){nav{backdrop-filter:none;-webkit-backdrop-filter:none}.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:#101016f2}}
 .hero-title{position:relative;z-index:2;width:100%;text-align:center}
 .hero-word{position:relative;display:inline-block;font-size:clamp(48px,14.2vw,210px)}
 .hero-title h1{font-size:1em}
@@ -713,18 +715,24 @@ function dustGL(cv){
   const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
   if (!gl) return null;
   const vs = `
-    attribute vec4 aHS; attribute vec4 aE; attribute vec2 aP;
-    uniform vec2 uRes; uniform float uForm, uBurst, uSp, uT, uDust, uDpr;
+    attribute vec4 aHS; attribute vec4 aE; attribute vec4 aP;
+    uniform vec2 uRes; uniform float uForm, uSp, uT, uDust, uDpr;
     varying float vA;
     void main(){
+      // terbentuk: dari titik acak menuju posisinya di foto
       float q = clamp((uForm - aE.w) / 0.6, 0.0, 1.0);
       float e = q < 0.5 ? 8.0*q*q*q*q : 1.0 - pow(-2.0*q + 2.0, 4.0) / 2.0;
-      vec2 p = mix(aHS.zw, aHS.xy, e) + aE.xy * uBurst;
-      p += vec2(sin(uT + aP.x) * 5.0, cos(uT * 0.8 + aP.x) * 4.0) * uDpr * uBurst;
-      float tw = 1.0 - uSp * (0.3 - 0.3 * sin(uT * 2.0 + aP.x * 3.0));
+      vec2 home = mix(aHS.zw, aHS.xy, e);
+      // pecah: tiap titik lepas bergiliran, mengalir melengkung ke posisinya di hamparan bintik
+      float s = clamp((uSp - aP.z) / 0.6, 0.0, 1.0);
+      float es = s < 0.5 ? 4.0*s*s*s : 1.0 - pow(-2.0*s + 2.0, 3.0) / 2.0;
+      vec2 d = aE.xy - aHS.xy;
+      vec2 p = mix(home, aE.xy, es) + normalize(vec2(-d.y, d.x) + 0.0001) * aP.w * uDpr * sin(3.14159 * es);
+      p += vec2(sin(uT + aP.x), cos(uT * 0.8 + aP.x)) * 2.0 * uDpr * es;
+      float tw = mix(1.0, 0.45 + 0.35 * sin(uT * 2.2 + aP.x * 3.0), es);
       vA = aE.z * uDust * (0.35 + 0.65 * q) * tw;
       gl_Position = vec4(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0, 0.0, 1.0);
-      gl_PointSize = (aP.y > 0.5 && uBurst < 0.6) ? max(1.0, uDpr) : max(1.0, uDpr * 0.5);
+      gl_PointSize = (aP.y > 0.5 && es < 0.35) ? max(1.0, uDpr) : max(1.0, uDpr * 0.5);
     }`;
   const fs = `precision mediump float; varying float vA; void main(){ gl_FragColor = vec4(vA); }`;
   const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -733,31 +741,31 @@ function dustGL(cv){
   gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
   gl.useProgram(prog);
-  const U = {}; ['uRes','uForm','uBurst','uSp','uT','uDust','uDpr'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  const U = {}; ['uRes','uForm','uSp','uT','uDust','uDpr'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
   const A = ['aHS','aE','aP'].map(n => gl.getAttribLocation(prog, n)), vbo = gl.createBuffer();
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
   let n = 0, W, H;
   const R = {
     kind: 'webgl', dprCap: 2, mobTarget: 45000, deskTarget: 70000,
     setup(data, w, h, dpr){
-      W = w; H = h; n = data.length / 10; gl.viewport(0, 0, W, H);
+      W = w; H = h; n = data.length / 12; gl.viewport(0, 0, W, H);
       gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      [[A[0],4,0],[A[1],4,16],[A[2],2,32]].forEach(([l, k, off]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 40, off); });
+      [[A[0],4,0],[A[1],4,16],[A[2],4,32]].forEach(([l, k, off]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 48, off); });
       gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uDpr, dpr);
     },
     draw(u){
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(U.uForm, u.form); gl.uniform1f(U.uBurst, u.burst); gl.uniform1f(U.uSp, u.sp);
+      gl.uniform1f(U.uForm, u.form); gl.uniform1f(U.uSp, u.sp);
       gl.uniform1f(U.uT, u.t); gl.uniform1f(U.uDust, u.dust);
       gl.drawArrays(gl.POINTS, 0, n);
     },
     clear(){ gl.clear(gl.COLOR_BUFFER_BIT); },
     // cek sungguhan: gambar foto utuh lalu baca beberapa piksel di posisi titik
     works(data){
-      R.draw({ form: 1, burst: 0, sp: 0, t: 0, dust: 1 });
+      R.draw({ form: 1, sp: 0, t: 0, dust: 1 });
       const px = new Uint8Array(4); let hit = 0;
       for (let k = 0; k < 40; k++) {
-        const i = ((Math.random() * n) | 0) * 10;
+        const i = ((Math.random() * n) | 0) * 12;
         gl.readPixels(data[i] | 0, (H - 1 - data[i + 1]) | 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
         if (px[3] > 0) hit++;
       }
@@ -772,21 +780,28 @@ function dust2D(cv){
   let img, buf, W, H, D, n = 0, dpr = 1;
   return {
     kind: '2d', dprCap: 1, mobTarget: 16000, deskTarget: 30000,
-    setup(data, w, h, d){ W = w; H = h; D = data; n = data.length / 10; dpr = d; img = ctx.createImageData(W, H); buf = new Uint32Array(img.data.buffer); },
+    setup(data, w, h, d){ W = w; H = h; D = data; n = data.length / 12; dpr = d; img = ctx.createImageData(W, H); buf = new Uint32Array(img.data.buffer); },
     draw(u){
       buf.fill(0);
-      const tt = u.t, jit = u.burst > 0, ps = Math.max(1, dpr);
+      const tt = u.t;
       for (let k = 0; k < n; k++) {
-        const o = k * 10;
+        const o = k * 12;
         let q = (u.form - D[o + 7]) / .6; q = q < 0 ? 0 : q > 1 ? 1 : q;
         const e = q < .5 ? 8 * q * q * q * q : 1 - Math.pow(-2 * q + 2, 4) / 2, f = 1 - e, ph = D[o + 8];
-        let x = D[o] * e + D[o + 2] * f + D[o + 4] * u.burst, y = D[o + 1] * e + D[o + 3] * f + D[o + 5] * u.burst;
-        if (jit) { x += Math.sin(tt + ph) * 5 * dpr * u.burst; y += Math.cos(tt * .8 + ph) * 4 * dpr * u.burst; }
-        const tw = 1 - u.sp * (.3 - .3 * Math.sin(tt * 2 + ph * 3));
+        let x = D[o] * e + D[o + 2] * f, y = D[o + 1] * e + D[o + 3] * f;
+        let s = (u.sp - D[o + 10]) / .6; s = s < 0 ? 0 : s > 1 ? 1 : s;
+        let tw = 1;
+        if (s > 0) {
+          const es = s < .5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
+          const dx = D[o + 4] - D[o], dy = D[o + 5] - D[o + 1], L = Math.hypot(dx, dy) || 1, c = D[o + 11] * dpr * Math.sin(Math.PI * es) / L;
+          x += (D[o + 4] - x) * es - dy * c + Math.sin(tt + ph) * 2 * dpr * es;
+          y += (D[o + 5] - y) * es + dx * c + Math.cos(tt * .8 + ph) * 2 * dpr * es;
+          tw = 1 + es * (-.55 + .35 * Math.sin(tt * 2.2 + ph * 3));
+        }
         const a = (D[o + 6] * u.dust * (.35 + .65 * q) * tw * 255) | 0;
         x |= 0; y |= 0; if (a <= 0 || x < 0 || y < 0 || x >= W || y >= H) continue;
-        const i = y * W + x, c = ((a << 24) | 0xffffff) >>> 0;
-        if ((buf[i] >>> 24) < a) buf[i] = c;
+        const i = y * W + x, cc = ((a << 24) | 0xffffff) >>> 0;
+        if ((buf[i] >>> 24) < a) buf[i] = cc;
       }
       ctx.putImageData(img, 0, 0);
     },
@@ -801,14 +816,15 @@ function heroDust(imgEl){
   if (!R) { cv = document.createElement('canvas'); R = dust2D(cv); }
   cv.id = 'heroDust'; box.after(cv); home.classList.add('dusty');
 
-  let W, H, dpr, count = 0, cssH = 1, formStart = 0, running = false, inView = true, spS = 0, lastT = 0, cleared = false, checked = false;
+  let lastOp = '', W, H, dpr, count = 0, cssH = 1, formStart = 0, running = false, inView = true, spS = 0, lastT = 0, cleared = false, checked = false;
   const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const rnd = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;   // ~normal
+  let homeTop = 0;
 
   function build(){
     const hr = home.getBoundingClientRect(), r = imgEl.getBoundingClientRect(), br = box.getBoundingClientRect();
     if (!r.width || !hr.width) return;
-    dpr = Math.min(devicePixelRatio || 1, R.dprCap); cssH = hr.height;
+    dpr = Math.min(devicePixelRatio || 1, R.dprCap); cssH = hr.height; homeTop = hr.top + scrollY;
     W = cv.width = Math.round(hr.width * dpr); H = cv.height = Math.round(hr.height * dpr);
     // posisi foto sebenarnya (object-fit:contain, rata bawah-tengah)
     const nw = imgEl.naturalWidth, nh = imgEl.naturalHeight, s = Math.min(r.width / nw, r.height / nh);
@@ -828,21 +844,22 @@ function heroDust(imgEl){
         lum[j * gw + i] = L; sum += L;
       }
     }
-    const kp = Math.min(1, target / (sum || 1)), cx = dx + dw / 2, cy = dy + dh * .38;
+    const kp = Math.min(1, target / (sum || 1));
+    // hamparan bintik akhir: selebar layar, dari atas sampai sedikit di bawah tulisan peran (seperti reel)
+    const sub = $('.hero-sub'), bandB = Math.min(hr.height, (sub ? sub.getBoundingClientRect().bottom - hr.top : hr.height * .85) + 40);
     const out = [];
     for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
       const L = lum[j * gw + i]; if (L < .06 || Math.random() > L * kp) continue;
       const hx = dx + (i + Math.random()) * step, hy = dy + (j + Math.random()) * step;
       out.push(
         hx * dpr, hy * dpr, Math.random() * W, Math.random() * H * .92,                    // rumah, asal
-        // arah pecah: makin jauh dari tengah wajah makin jauh terlempar (tengah tetap terisi)
-        ((hx - cx) * (1.2 + Math.random() * 2.6) + rnd() * hr.width * .28) * dpr,
-        ((hy - cy) * (.5 + Math.random() * 1.4) + rnd() * hr.height * .16 + hr.height * .05) * dpr,
-        Math.min(1, .5 + .9 * L), Math.random() * .4,                                      // terang, jeda
-        Math.random() * 6.28, L > .2 ? 1 : 0);                                              // fase, besar
+        Math.random() * W, (hr.height * .03 + (bandB - hr.height * .03) * Math.pow(Math.random(), .8)) * dpr,   // tujuan di hamparan
+        Math.min(1, .5 + .9 * L), Math.random() * .4,                                      // terang, jeda terbentuk
+        Math.random() * 6.28, L > .2 ? 1 : 0,                                               // fase, besar
+        Math.random() * .4, rnd() * 70);                                                    // jeda pecah, lengkungan
     }
     const data = new Float32Array(out);
-    count = data.length / 10;
+    count = data.length / 12;
     R.setup(data, W, H, dpr);
     if (!checked) {
       checked = true;
@@ -858,17 +875,16 @@ function heroDust(imgEl){
     running = false;
     if (!count) return;
     const form = formStart ? Math.min(1, (t - formStart) / 2800) : 0;
-    const spT = Math.min(1, Math.max(0, -home.getBoundingClientRect().top / (cssH * .6)));
+    const spT = Math.min(1, Math.max(0, (scrollY - homeTop) / (cssH * .6)));   // tanpa baca layout tiap frame
     // posisi debu "mengejar" posisi scroll dengan lembut (tidak patah-patah mengikuti jari)
     const dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
     spS += (spT - spS) * (1 - Math.exp(-dt / 140)); if (Math.abs(spT - spS) < .0004) spS = spT;
     const sp = spS, chasing = spS !== spT;
-    const burst = sp * sp * (3 - 2 * sp) * .35 + Math.pow(sp, 1.35) * .65;
-    // foto asli: tampil setelah debu terkumpul, memudar halus begitu mulai di-scroll
-    const photoOp = sm(.6, 1, form) * (1 - sm(0, .16, sp));
-    box.style.opacity = photoOp.toFixed(3);
-    const dust = Math.max(0, 1 - photoOp) * (formStart ? 1 : 0) * (1 - .45 * sp);
-    if (dust > .002) { R.draw({ form, burst, sp, t: t / 1500, dust }); cleared = false; }
+    // foto asli: tampil setelah debu terkumpul; begitu di-scroll langsung larut jadi debu
+    const photoOp = sm(.6, 1, form) * (1 - sm(0, .09, sp)), op = photoOp.toFixed(3);
+    if (op !== lastOp) { box.style.opacity = op; lastOp = op; }
+    const dust = Math.max(0, 1 - photoOp) * (formStart ? 1 : 0);
+    if (dust > .002) { R.draw({ form, sp, t: t / 1500, dust }); cleared = false; }
     else if (!cleared) { R.clear(); cleared = true; }
     // terus animasi selama sedang terbentuk, debu sedang menyebar, atau masih mengejar scroll
     if (inView && (form < 1 || sp > 0 || chasing)) kick(); else lastT = 0;
@@ -1105,7 +1121,8 @@ function noise(canvas, {density=.0018, alpha=1, mono=false}={}) {
     requestAnimationFrame(frame);
     if (t - lastT < 30) return; lastT = t;          // bintik cukup ±30fps, sisa tenaga untuk scroll
     const host = canvas.parentElement;
-    if (host && host.style.opacity === '0.000') { if (stars.length) ctx.clearRect(0,0,w,h); return; }
+    if (host && host.style.opacity && +host.style.opacity < .99) { if (!host._gc) { ctx.clearRect(0,0,w,h); host._gc = 1; } return; }   // foto sedang larut: bintik foto tidak perlu
+    if (host) host._gc = 0;
     ctx.clearRect(0,0,w,h); ctx.fillStyle = '#fff';
     for (const s of stars){
       const a = mono ? Math.random() : (.35 + .65*Math.abs(Math.sin(t/600 + s.p))) * (Math.random()>.97?0:1);
