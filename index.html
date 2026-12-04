@@ -43,20 +43,25 @@ body.locked .cursor,body.locked .cursor-ring{opacity:0}
 #loader canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
 #loader.static canvas{opacity:1}
 /* cahaya lembut yang mengikuti bola / ujung batang */
-.ld-glow{position:absolute;left:50%;top:50%;width:var(--gw,300px);height:var(--gw,300px);margin:calc(var(--gw,300px) / -2);border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(215,222,255,.30),rgba(190,200,255,.10) 35%,transparent 68%);opacity:0;transform:scale(.6);
-  transition:opacity .6s,transform .6s,left .35s cubic-bezier(.3,.7,.3,1),top .35s cubic-bezier(.3,.7,.3,1)}
-#loader.landed .ld-glow{opacity:1;transform:scale(1)}
-#loader.rest .ld-glow{opacity:.55;transform:scale(.9)}
-#loader.bar .ld-glow{opacity:.9;transform:scale(1.05)}
-#loader.named .ld-glow{opacity:0;transform:scale(1.6);transition:opacity 1.4s,transform 1.4s}
-/* bola */
-.ld-ball{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;opacity:0;
-  box-shadow:0 0 12px rgba(255,255,255,.9),0 0 34px rgba(255,255,255,.4)}
+/* cahaya digeser dengan transform (GPU), bukan left/top, supaya mulus di HP */
+.ld-glow{position:absolute;left:0;top:0;width:var(--gw,300px);height:var(--gw,300px);margin:calc(var(--gw,300px) / -2);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(215,222,255,.30),rgba(190,200,255,.10) 35%,transparent 68%);opacity:0;
+  --gx:50vw;--gy:50vh;--gs:.6;transform:translate(var(--gx),var(--gy)) scale(var(--gs));will-change:transform,opacity;
+  transition:opacity .6s,transform .45s cubic-bezier(.3,.7,.3,1)}
+#loader.landed .ld-glow{opacity:1;--gs:1}
+#loader.rest .ld-glow{opacity:.55;--gs:.9}
+#loader.bar .ld-glow{opacity:.9;--gs:1.05}
+#loader.named .ld-glow{opacity:0;--gs:1.6;transition:opacity 1.4s,transform 1.4s}
+/* bola: bungkus luar = jatuh & menghilang, titik di dalam (::before) = bernapas.
+   Cahaya napasnya lapisan terpisah (::after) yang hanya berubah opacity -> tidak menggambar ulang bayangan tiap frame */
+.ld-ball{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;opacity:0;will-change:transform,opacity}
+.ld-ball::before,.ld-ball::after{content:'';position:absolute;inset:0;border-radius:50%}
+.ld-ball::before{background:#fff;box-shadow:0 0 12px rgba(255,255,255,.9),0 0 34px rgba(255,255,255,.4)}
+.ld-ball::after{box-shadow:0 0 20px #fff,0 0 56px rgba(255,255,255,.5);opacity:0}
 #loader.drop .ld-ball{opacity:1;animation:drop .8s forwards}
-#loader.rest .ld-ball{animation:breathe 1s ease-in-out infinite alternate}
-#loader.formed .ld-ball{animation:none}
-#loader.named .ld-ball{opacity:0;transform:scale(.3);transition:opacity .5s,transform .5s}
+#loader.rest .ld-ball::before,#loader.rest .ld-ball::after{animation:breathe 1s ease-in-out infinite alternate}
+#loader.rest .ld-ball::after{animation-name:halo}
+#loader.named .ld-ball{animation:none;opacity:0;transform:scale(.3);transition:opacity .5s ease,transform .5s ease}
 @keyframes drop{
   0%{transform:translateY(-55vh) scale(.9);opacity:0;animation-timing-function:cubic-bezier(.5,0,1,.6)}
   8%{opacity:1}
@@ -64,7 +69,8 @@ body.locked .cursor,body.locked .cursor-ring{opacity:0}
   70%{transform:translateY(0) scale(1)}
   84%{transform:translateY(calc(var(--fs,60px) * -.35));animation-timing-function:cubic-bezier(.6,0,1,.6)}
   100%{transform:translateY(0)}}
-@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.14);box-shadow:0 0 20px #fff,0 0 56px rgba(255,255,255,.5)}}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.14)}}
+@keyframes halo{from{transform:scale(1);opacity:0}to{transform:scale(1.14);opacity:1}}
 /* batang tanda seru (berporos di bawah) -> huruf I */
 .ld-bar{position:absolute;left:50%;top:40%;width:9px;height:60px;margin-left:-4.5px;transform-origin:50% 100%;transform:scaleY(0);
   background:linear-gradient(180deg,#ffffff 0%,#f1f1f8 38%,#8d8da6 56%,#d9d9e6 72%,#ffffff 100%);box-shadow:0 0 18px rgba(255,255,255,.25);
@@ -1283,7 +1289,7 @@ function restoreScroll(){
     L.classList.add('real-i');
     L.style.setProperty('--fs', fs + 'px');
     L.style.setProperty('--gw', Math.max(220, fs * 4.2) + 'px');
-    const glowAt = (x, y) => Object.assign(glow.style, { left: x + 'px', top: y + 'px' });
+    const glowAt = (x, y) => { glow.style.setProperty('--gx', x + 'px'); glow.style.setProperty('--gy', y + 'px'); };
     glowAt(cx, base + fs * 0.1);
 
     // ujung batang saat roboh ke kiri / kanan (berporos di bawah batang)
