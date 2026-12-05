@@ -318,6 +318,7 @@ body.ready .hero-photo{opacity:1}
 .browser .bar>i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.browser .bar>i:nth-child(2){background:#febc2e}.browser .bar>i:nth-child(3){background:#28c840}
 .browser .url{flex:1;margin:0 10px;height:22px;border-radius:7px;background:#0d0d13;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:#a9a9b8;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 10px}
 .browser .url svg{width:10px;height:10px;color:#5be38a;flex:none}
+.browser .url .fav{width:14px;height:14px;border-radius:3px;object-fit:contain;flex:none}
 .browser .live-dot{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#5be38a;display:flex;align-items:center;gap:5px;font-weight:400}
 .browser .live-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:#5be38a;box-shadow:0 0 8px #5be38a;animation:blink 1.6s infinite}
 .browser .vp{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0c0c12}
@@ -646,52 +647,52 @@ const CONFIG = {
   // type: "web" (bingkai browser, gambar halaman penuh bergulir otomatis), "app" (bingkai HP), "island" (animasi dynamic island)
   // status: "Live" / "Beta" / "Design" / "Coming soon".  link boleh dikosongkan.
   projects: [
-    { type:"liveweb", group:"web", meta:"AI PLATFORM", status:"Live", title:"HOWHY", italic:"AI Assistant",
+    { type:"liveweb", group:"web", meta:"AI PLATFORM", status:"Live", icon:"img/fav/howhy.svg", title:"HOWHY", italic:"AI Assistant",
       tagline:"Satu tempat untuk semua rasa penasaranmu.",
       desc:"Platform AI multi-model dalam satu akun: chat, merangkum dokumen, bantuan coding, ngobrol lewat suara, sampai HoWhy Hologram — 35+ AI tools, paket berlangganan, ditenagai Gemini, Claude, ChatGPT & OpenRouter. Yang tampil di layar ini adalah tampilan aslinya dan bisa langsung dicoba, hanya jawaban AI-nya yang disimulasikan.",
       tags:["AI","Multi-Model","Voice","Auth","Payments"], demo:"demo/howhy/index.html?v=1796365676", url:"howhy · demo", link:"demo/howhy/index.html", linkText:"Buka demo layar penuh", hint:"Coba langsung — tanya “Kenapa langit berwarna biru?”", color:"#4d7cff" },
-    { type:"web", meta:"SISTEM INFORMASI", status:"Live", title:"SISPENA", italic:"Sertifikasi Profesi",
+    { type:"web", meta:"SISTEM INFORMASI", status:"Live", icon:"img/fav/sispena.png", title:"SISPENA", italic:"Sertifikasi Profesi",
       tagline:"Sistem Informasi Sertifikasi Profesi Kelautan & Perikanan — LSP BPPP Banyuwangi.",
       desc:"Lacak status sertifikasi dengan NIK, alur sertifikasi 5 langkah, cek validitas sertifikat, jadwal uji, daftar online, berita & pengumuman — lengkap dengan akun peserta dan mode gelap.",
       tags:["Web App","Database","Login","Dark Mode"], image:"img/sispena-full.webp", link:"https://bpppbanyuwangi.com/sispena/", color:"#1e6bd6" },
-    { type:"web", meta:"POINT OF SALE", status:"Live", title:"KEDAI GHANI", italic:"Kasir & Stok",
+    { type:"web", meta:"POINT OF SALE", status:"Live", icon:"img/fav/kedaighani.png", title:"KEDAI GHANI", italic:"Kasir & Stok",
       tagline:"Jualan jadi lebih mudah.",
       desc:"Aplikasi kasir untuk warung makan: tekan menu, terima uang, cetak nota. Stok dan laporan penjualan tercatat otomatis, bisa di-install di HP seperti aplikasi (PWA). Sudah versi 3.3.0.",
       tags:["POS","PWA","Inventory","Laporan"], image:"img/kedaighani.webp", mobile:"img/kedaighani-m.webp", link:"https://kedaighani.web.id", color:"#e0561b" },
-    { type:"web", meta:"WEB APP · LARAVEL", status:"Proyek UAS", title:"EXPLORE", italic:"EastJava",
+    { type:"web", meta:"WEB APP · LARAVEL", status:"Proyek UAS", icon:"img/fav/eastjava.png", title:"EXPLORE", italic:"EastJava",
       tagline:"Dari Bromo sampai Gili Labak, tinggal pilih paket.",
       desc:"Website paket wisata alam Jawa Timur yang saya buat untuk UAS Pemrograman Web Lanjut. Isinya 47 destinasi di 13 kabupaten/kota, mulai dari Bromo, Kawah Ijen, dan Ranu Kumbolo sampai pantai di Malang, Pacitan, dan Madura, lengkap dengan peta satelit dan cuaca langsung. Pengunjung bisa memilih open trip atau private trip dengan harga bertingkat, memesan online dengan add-on, mengunggah bukti transfer DP atau lunas, mencetak e-voucher, dan memberi ulasan. Di sisi admin ada dashboard dengan grafik pendapatan, verifikasi pembayaran, laporan yang bisa diekspor ke CSV, serta pengelolaan paket, destinasi, dan penginapan. Tampilan di samping adalah halaman beranda aslinya.",
       tags:["Laravel 12","MySQL","Tailwind CSS","Leaflet","Chart.js"], image:"img/eastjava-full.webp?v=2", url:"explore-eastjava.test", link:"https://github.com/rafli-mus/explore-eastjava", linkText:"Lihat kode di GitHub", color:"#0f7a6c" },
-    { type:"web", meta:"TOKO ONLINE · LARAVEL", status:"Live", title:"SORA MASK", italic:"by Pama",
+    { type:"web", meta:"TOKO ONLINE · LARAVEL", status:"Live", icon:"img/fav/soramask.png", title:"SORA MASK", italic:"by Pama",
       tagline:"Masker beras dan kopi, dari kuis kulit sampai paket diterima.",
       desc:"Toko online untuk SoRa Mask by Pama, masker bubuk alami dari beras dan kopi. Pembeli bisa mencari dan menyaring produk, mengikuti kuis jenis kulit yang memberi rekomendasi produk dan rutinitas maskeran, lalu belanja dengan keranjang yang langsung menghitung promo beli 2 gratis 1 dan voucher. Total dihitung ulang di server dan stok dikunci saat checkout, kemudian pembeli mengunggah bukti transfer, melacak pesanan, dan memberi ulasan. Admin punya dashboard pendapatan, verifikasi pembayaran, laporan penjualan yang bisa diekspor ke CSV, dan pengelolaan produk, voucher, serta artikel. Harga dan pesanan di dalamnya masih data contoh. Tampilan di samping adalah halaman beranda aslinya.",
       tags:["Laravel 12","MySQL","Tailwind CSS","Chart.js","Blade"], image:"img/soramask-full.webp", url:"soramask.test", link:"https://github.com/rafli-mus/soramask", linkText:"Lihat kode di GitHub", color:"#6b3f35" },
-    { type:"dash", meta:"WEB APP · LARAVEL", status:"Live", title:"SIM-SURAT", italic:"Sistem Informasi Persuratan",
+    { type:"dash", meta:"WEB APP · LARAVEL", status:"Live", icon:"img/fav/simsurat.svg", title:"SIM-SURAT", italic:"Sistem Informasi Persuratan",
       tagline:"Setiap surat tercatat, setiap arsip mudah ditemukan.",
       desc:"Aplikasi arsip surat masuk & surat keluar berbasis Laravel 12: login, peran petugas/pembaca, kategori surat, unggah lampiran, pencarian & filter, serta dashboard ringkasan. Tampilan di samping adalah layar asli aplikasinya.",
       tags:["Laravel 12","PHP","Blade","SQLite","Vite"], link:"https://github.com/rafli-mus/Projek_laravel", linkText:"Lihat kode di GitHub", color:"#2f6f57",
       url:"sim-surat.test", pages:[
         ["Dashboard","img/simsurat-2dash.webp"],["Surat Masuk","img/simsurat-3masuk.webp"],["Detail Surat","img/simsurat-4show.webp"],
         ["Tambah Surat","img/simsurat-5create.webp"],["Surat Keluar","img/simsurat-6keluar.webp"],["Login","img/simsurat-1login.webp"]] },
-    { type:"dash", meta:"WEB APP · PHP NATIVE", status:"Siap Hosting", title:"INVENTARIS", italic:"Aset SMAN Ambulu",
+    { type:"dash", meta:"WEB APP · PHP NATIVE", status:"Siap Hosting", icon:"img/fav/inventaris.png", title:"INVENTARIS", italic:"Aset SMAN Ambulu",
       tagline:"Semua aset sekolah tercatat, terlacak, dan mudah dicari.",
       desc:"Sistem inventaris aset sekolah untuk SMAN Ambulu: data barang sesuai Kartu Inventaris Barang (KIB), kondisi barang, lokasi per ruangan, nilai aset otomatis, foto barang, ekspor laporan, serta pengguna dengan peran & hak akses. Bisa di-install di HP/laptop seperti aplikasi (PWA). Tampilan di samping adalah layar asli aplikasinya.",
       tags:["PHP","MySQL","MVC","PWA","Bootstrap"], link:"https://github.com/rafli-mus/inventarisbarang", linkText:"Lihat kode di GitHub", color:"#1f7a3a",
       url:"localhost/inventarisbarang", pages:[
         ["Beranda","img/inventaris-2home.webp"],["Data Barang","img/inventaris-3barang.webp"],["Detail Barang","img/inventaris-4detail.webp"],
         ["Tambah Barang","img/inventaris-5tambah.webp"],["Ruang","img/inventaris-6ruang.webp"],["Login","img/inventaris-1login.webp"]] },
-    { type:"dash", meta:"WEB APP · NODE.JS", status:"Dalam Pengembangan", title:"SIGRIYA", italic:"Sistem Informasi Klinik",
+    { type:"dash", meta:"WEB APP · NODE.JS", status:"Dalam Pengembangan", icon:"img/fav/sigriya.png", title:"SIGRIYA", italic:"Sistem Informasi Klinik",
       tagline:"Dari daftar online sampai bayar di kasir, semuanya tercatat.",
       desc:"Sistem informasi untuk Klinik Griya Sehat: website profil klinik, janji temu online, antrean per poli, rekam medis, resep dan stok obat, kasir, sampai pengaduan pasien. Ada 8 peran pengguna (pasien, dokter, perawat, pendaftaran, farmasi, kasir, admin, super admin) dengan hak akses yang dicek di server, dan admin bisa menyusun ulang halaman publik lewat editor. Tampilan di samping adalah layar asli aplikasinya. Proyek ini masih terus saya kerjakan.",
       tags:["Node.js","SQLite","JavaScript","RBAC","CMS"], link:"https://github.com/rafli-mus/griya", linkText:"Lihat kode di GitHub", color:"#1b2a6b",
       url:"sigriya.test", pages:[
         ["Beranda","img/griya-1beranda.webp"],["Panel Dokter","img/griya-4panel-dokter.webp"],["Pendaftaran","img/griya-3pendaftaran.webp?v=2"],
         ["Kasir","img/griya-5kasir.webp"],["Editor Situs","img/griya-6editor.webp?v=2"],["Daftar Dokter","img/griya-2dokter.webp"]] },
-    { type:"web", meta:"TOUR & TRAVEL", status:"Live", title:"JAVA HERITAGE", italic:"Path",
+    { type:"web", meta:"TOUR & TRAVEL", status:"Live", icon:"img/fav/javaheritage.png", title:"JAVA HERITAGE", italic:"Path",
       tagline:"Trusted travel for your dream vacation — wisata Pulau Jawa.",
       desc:"Website agen tour & travel: paket wisata Bromo, Kawah Ijen (Blue Fire), Borobudur dan Prambanan, peta region interaktif, paket pribadi, guide berbahasa Inggris, dan konsultasi gratis via WhatsApp.",
       tags:["Travel","Multi-language","Tour Packages","WhatsApp"], image:"img/javaheritage-full.webp", link:"https://javaheritagepath.com", color:"#18a5a7" },
-    { type:"web", meta:"WEBSITE LAYANAN JASA", status:"Live", title:"JEKPIN", italic:"Si Pintar",
+    { type:"web", meta:"WEBSITE LAYANAN JASA", status:"Live", icon:"img/fav/jekpin.png", title:"JEKPIN", italic:"Si Pintar",
       tagline:"Cepat, pintar, dan bisa diandalkan.",
       desc:"Website platform jasa serba bisa: ojek, angkut barang, bersih-bersih, laundry, jastip, teknisi, IT, editing, joki tugas, sampai spa — tiap layanan punya halamannya sendiri, dilengkapi testimoni dengan rating bintang dan tombol WhatsApp.",
       tags:["HTML","CSS","JavaScript","Responsive","GitHub Pages"], image:"img/jekpin-full.webp", link:"https://rafli-mus.github.io/JekPinSiPintar/", color:"#1f8a4c" },
@@ -703,11 +704,11 @@ const CONFIG = {
       tagline:"Asisten jaringan & performa untuk gamer Android.",
       desc:"Mengukur ping, jitter, packet loss, kecepatan internet, suhu baterai dan RAM secara nyata — tanpa angka palsu. Native Java + WebView dengan bridge JavaScript. Coba langsung di HP sebelah: itu UI aslinya, hanya angkanya disimulasikan karena browser tidak bisa mengukur jaringan seperti aplikasi Android.",
       tags:["Java","Android","WebView","JavaScript"], demo:"demo/lagzero/index.html?v=2", link:"https://github.com/rafli-mus/lagzero", linkText:"Lihat kode di GitHub", color:"#2fd36b" },
-    { type:"web", meta:"WEBSITE INSTITUSI", status:"Live", title:"HIDAYATUL", italic:"Mubtadi-in",
+    { type:"web", meta:"WEBSITE INSTITUSI", status:"Live", icon:"img/fav/hidayatul.png", title:"HIDAYATUL", italic:"Mubtadi-in",
       tagline:"Website resmi Pondok Pesantren Hidayatul Mubtadi-in, Jember.",
       desc:"Profil pondok, pendidikan, fasilitas, berita terkini, galeri kegiatan, asrama putra & putri, testimoni, dan pendaftaran santri baru — rapi di HP maupun laptop.",
       tags:["Website","Responsive","Berita","Pendaftaran"], image:"img/pesantren-full.webp", link:"https://pphidayatulmubtadiin.com", color:"#1f9d55" },
-    { type:"web", meta:"WEBSITE WISATA", status:"Live", title:"TROOPER", italic:"Wisata Banyuwangi",
+    { type:"web", meta:"WEBSITE WISATA", status:"Live", icon:"img/fav/trooper.png", title:"TROOPER", italic:"Wisata Banyuwangi",
       tagline:"Jelajahi alam Banyuwangi dengan jeep petualang.",
       desc:"Website usaha tur jeep Trooper: tentang kami, alasan memilih, galeri perjalanan, lokasi, rekomendasi wisata (Kawah Ijen, Pulau Merah, Baluran, Kawah Wurung, Sukamade, Telunjuk Raung) dan tombol pesan.",
       tags:["HTML","CSS","Responsive","Pariwisata","GitHub Pages"], image:"img/trooper-full.webp", link:"https://rafli-mus.github.io/wisata-banyuwangi/", color:"#1e5bb8" },
@@ -1010,21 +1011,21 @@ const domainOf = u => { try { return new URL(u).host.replace(/^www\./,'') + new 
 function projMedia(p){
   if (p.type === 'web') return `
     <div class="browser${p.mobile ? ' has-m' : ''}">
-      <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${p.url || domainOf(p.link)}</span>${p.link && p.status === 'Live' ? '<b class="live-dot">LIVE</b>' : ''}</div>
+      <div class="bar"><i></i><i></i><i></i><span class="url">${p.icon ? `<img class="fav" src="${p.icon}" alt="" width="14" height="14">` : '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>'}${p.url || domainOf(p.link)}</span>${p.link && p.status === 'Live' ? '<b class="live-dot">LIVE</b>' : ''}</div>
       <div class="vp"><img src="${p.image}" alt="Tampilan ${p.title}" loading="lazy" decoding="async"></div>
     </div>
     ${p.mobile ? `<div class="phone mini"><span class="cam"></span><div class="pscr"><img src="${p.mobile}" alt="${p.title} di HP" loading="lazy" decoding="async"></div></div>` : ''}`;
   if (p.type === 'liveweb') return `
     <div class="lweb-stage">
       <div class="browser lweb">
-        <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${p.url || ''}</span><b class="live-dot">DEMO</b></div>
+        <div class="bar"><i></i><i></i><i></i><span class="url">${p.icon ? `<img class="fav" src="${p.icon}" alt="" width="14" height="14">` : '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>'}${p.url || ''}</span><b class="live-dot">DEMO</b></div>
         <div class="vp lvp"><iframe data-src="${p.demo}" title="Demo ${p.title}" loading="lazy" decoding="async"></iframe></div>
       </div>
       <div class="live-hint"><span class="pulse-dot"></span>${p.hint || 'Coba langsung — klik di dalam layar'}</div>
     </div>`;
   if (p.type === 'dash') return `
     <div class="browser dash">
-      <div class="bar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${p.url}/<b class="path">${p.pages[0][0].toLowerCase().replace(/\s+/g,'-')}</b></span></div>
+      <div class="bar"><i></i><i></i><i></i><span class="url">${p.icon ? `<img class="fav" src="${p.icon}" alt="" width="14" height="14">` : '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>'}${p.url}/<b class="path">${p.pages[0][0].toLowerCase().replace(/\s+/g,'-')}</b></span></div>
       <div class="vp dvp">${p.pages.map((g, k) => `<img src="${g[1]}" alt="${p.title} — ${g[0]}" loading="lazy" decoding="async" class="${k ? '' : 'on'}">`).join('')}<span class="cursor"></span><span class="prog"></span></div>
     </div>
     <div class="dtabs">${p.pages.map((g, k) => `<button class="${k ? '' : 'on'}" data-k="${k}">${g[0]}</button>`).join('')}</div>`;
