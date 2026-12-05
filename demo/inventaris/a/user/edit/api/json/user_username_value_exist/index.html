@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+		<title>user</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" /><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+		<meta name="theme-color" content="#14532d" />
+<meta name="application-name" content="Inventaris SMAN" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Inventaris SMAN" />
+<link rel="manifest" href="/demo/inventaris/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="/demo/inventaris/assets/images/icon-192.png" />
+<link rel="shortcut icon" href="/demo/inventaris/assets/images/favicon.png" />
+<link rel="apple-touch-icon" href="/demo/inventaris/assets/images/apple-touch-icon.png" />
+				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/font-awesome.min.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/animate.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/bootstrap-theme-default.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/custom-style.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/modern-theme.css?v=1796249692" />
+			<script type="text/javascript" src="/demo/inventaris/assets/js/jquery-3.3.1.min.js?v=1796249692"></script>
+			<script>window.DEMO={prefix:"/demo/inventaris",tree:"a"}</script><script src="/demo/inventaris/demo-shim.js?v=2"></script></head>
+	<body id="index" class="auth-body">
+		<div id="page-wrapper">
+			<div id="topbar" class="navbar navbar-expand-md fixed-top navbar-dark bg-dark">
+				<div class="container-fluid">
+					<a class="navbar-brand" href="/demo/inventaris/a/Home/">
+						<img class="img-responsive brand-logo" src="/demo/inventaris/assets/images/logo.png" alt="Logo SMAN Ambulu" />
+						<span class="brand-text"><strong>Inventaris Aset</strong><small>SMAN Ambulu</small></span>
+					</a>
+				</div>
+			</div>
+			<div id="main-content">
+				<div id="page-content">
+					<div class="container">
+	<div class="bg-light p-4">
+		<h1 class="text-danger bold">Error 500 </h1>
+		<p class=" bold">Server Error</p>
+	</div>
+			<div class="">
+			<div class="py-4">
+				<h3 >Exception Traces</h3>
+                <small class="text-muted bold">This will only be displayed in DEVELOPMENT_MODE.</small>
+			</div>
+			<table class="table table-striped table-bordered">
+				<tr>
+					<th style="width:20%">Error Message</th>
+					<td>GUMP::filter_input(): Argument #1 ($data) must be of type array, string given, called in /root/apps-src/inventarisbarang/system/BaseController.php on line 254</td>
+				</tr>
+				<tr>
+					<th>File</th>
+					<td>/root/apps-src/inventarisbarang/libs/GUMP.php <strong>On Line</strong> 117</td>
+				</tr>
+				<tr>
+					<th>Stack Trace</th>
+					<td>
+						1 /root/apps-src/inventarisbarang/system/BaseController.php(254): GUMP::filter_input()<hr />2 /root/apps-src/inventarisbarang/app/controllers/UserController.php(210): BaseController->validate_form()<hr />3 /root/apps-src/inventarisbarang/system/Router.php(196): UserController->edit()<hr />4 /root/apps-src/inventarisbarang/system/Router.php(109): Router->run()<hr />5 /root/apps-src/inventarisbarang/index.php(106): Router->init()<hr />6 /root/apps-src/inv-router.php(4): require('/root/apps-src/inventarisbarang/index.php')<hr />					</td>
+				</tr>
+			</table>
+		</div>
+		
+	<div class="card card-body my-3">
+		<p class="lead bold">Please contact system administrator</p>
+		
+		<div>Tel:  <a href="tel:+233*********" class="bold">+233*********</a></div>
+		<div>Email: <a href="mailto:support@Inventaris Aset SMAN Ambulu.com" class="bold">support@Inventaris Aset SMAN Ambulu.com</a></div>
+	</div>
+	
+	<div class="text-center">
+		<a href="/demo/inventaris/a/Home/" class="btn btn-primary">Go to Home Page</a>
+	</div>
+</div>				</div>
+				<footer class="footer app-footer">
+	<div class="container-fluid">
+		<div class="app-footer-inner">
+			<div class="copyright">Hak Cipta &copy; PLP SMAN AMBULU 2026</div>
+			<div class="app-footer-meta">Inventaris Aset SMAN Ambulu</div>
+		</div>
+	</div>
+</footer>
+			</div>
+		</div>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/popper.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/bootstrap-4.3.1.min.js?v=1796249692"></script>
+				<script>
+(function(){
+	if(!('serviceWorker' in navigator)){ return; }
+	// service worker hanya jalan di https:// atau localhost
+	window.addEventListener('load', function(){
+		navigator.serviceWorker.register('/demo/inventaris/a/sw.js', { scope: '/demo/inventaris/a/' }).catch(function(){});
+	});
+	var deferred = null;
+	var btn = document.getElementById('pwa-install-btn');
+	window.addEventListener('beforeinstallprompt', function(e){
+		e.preventDefault();
+		deferred = e;
+		if(btn){ btn.hidden = false; }
+	});
+	if(btn){
+		btn.addEventListener('click', function(){
+			if(!deferred){ return; }
+			deferred.prompt();
+			deferred.userChoice.finally(function(){ deferred = null; btn.hidden = true; });
+		});
+	}
+	window.addEventListener('appinstalled', function(){ if(btn){ btn.hidden = true; } });
+})();
+</script>
+	</body>
+</html>

@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<title>Data Barang</title>
+		<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" /><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+		<meta name="theme-color" content="#14532d" />
+<meta name="application-name" content="Inventaris SMAN" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Inventaris SMAN" />
+<link rel="manifest" href="/demo/inventaris/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="/demo/inventaris/assets/images/icon-192.png" />
+<link rel="shortcut icon" href="/demo/inventaris/assets/images/favicon.png" />
+<link rel="apple-touch-icon" href="/demo/inventaris/assets/images/apple-touch-icon.png" />
+				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/font-awesome.min.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/animate.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/blueimp-gallery.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/bootstrap-theme-default.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/custom-style.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/modern-theme.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/bootstrap-editable.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/dropzone.min.css?v=1796249692" />
+			<script type="text/javascript" src="/demo/inventaris/assets/js/jquery-3.3.1.min.js?v=1796249692"></script>
+			<script>window.DEMO={prefix:"/demo/inventaris",tree:"a"}</script><script src="/demo/inventaris/demo-shim.js?v=2"></script></head>
+		<body id="main" class="with-login barang-index">
+		<div id="page-wrapper">
+			<!-- Show progress bar when ajax upload-->
+			<div class="progress ajax-progress-bar">
+				<div class="progress-bar"></div>
+			</div>
+			<div id="topbar" class="navbar navbar-expand-md fixed-top navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/demo/inventaris/a/Home/">
+            <img class="img-responsive brand-logo" src="/demo/inventaris/assets/images/logo.png" alt="Logo SMAN Ambulu" />
+            <span class="brand-text"><strong>Inventaris Aset</strong><small>SMAN Ambulu</small></span>
+            </a>
+                        <button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
+            </button>
+            <button type="button" id="sidebarCollapse" class="btn btn-dark">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse navbar-responsive-collapse">
+                <ul class="navbar-nav ml-auto align-items-center">
+                    <li class="nav-item"><button type="button" id="pwa-install-btn" class="btn btn-sm btn-install" hidden title="Pasang aplikasi di perangkat ini"><i class="fa fa-download"></i> <span>Install Aplikasi</span></button></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+                            <span class="avatar-icon"><i class="fa fa-user"></i></span> 
+                            <span>Hi Admin !</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <a class="dropdown-item" href="/demo/inventaris/a/account/"><i class="fa fa-user"></i> My Account</a>
+                            <a class="dropdown-item" href="/demo/inventaris/a/index/logout/"><i class="fa fa-sign-out"></i> Logout</a>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+                    </div>
+    </div>
+        <nav id="sidebar" class="navbar-dark bg-dark">
+        <ul class="nav navbar-nav w-100 flex-column align-self-start">
+            <li class="menu-profile text-center nav-item">
+                <a class="avatar" href="/demo/inventaris/a/account/">
+                    <span class="avatar-icon"><i class="fa fa-user"></i></span>
+                </a>
+                <h5 class="user-name">Hi 
+                    Admin                    <small class="user-role">Administrator</small>
+                </h5>
+            </li>
+        </ul>
+        			<ul id="menu-inr5zupqxy9s" class="nav navbar-nav w-100 flex-column align-self-start">
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/home/">
+									<i class="fa fa-home "></i>									<span class="menu-label">Home</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link active" href="/demo/inventaris/a/barang/">
+									<i class="fa fa-cubes "></i>									<span class="menu-label">Barang</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/kategori/">
+									<i class="fa fa-tags "></i>									<span class="menu-label">Kategori</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/kondisi/">
+									<i class="fa fa-check-circle "></i>									<span class="menu-label">Kondisi</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/ruang/">
+									<i class="fa fa-building "></i>									<span class="menu-label">Ruang</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/user/">
+									<i class="fa fa-users "></i>									<span class="menu-label">User</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/roles/">
+									<i class="fa fa-shield "></i>									<span class="menu-label">Peran</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/role_permissions/">
+									<i class="fa fa-key "></i>									<span class="menu-label">Akses</span>
+								</a>
+							</li>
+							</ul>
+		        <div class="sidebar-mobile-extra">
+            <a class="nav-link" href="/demo/inventaris/a/account/"><i class="fa fa-user-circle"></i><span class="menu-label">Akun Saya</span></a>
+            <a class="nav-link nav-link-logout" href="/demo/inventaris/a/index/logout/"><i class="fa fa-sign-out"></i><span class="menu-label">Keluar</span></a>
+        </div>
+    </nav>
+    <div id="sidebar-backdrop"></div>
+    			<div id="main-content">
+				<!-- Page Main Content Start -->
+					<div id="page-content">
+						<section class="page page-barang-list" id="list-page-go0x4wpzt7ne" data-page-type="list" data-display-type="table" data-page-url="/demo/inventaris/a/barang?limit_count=20">
+        <div class="page-head">
+        <div class="container-fluid">
+            <div class="page-head-row">
+                <div class="page-head-title">
+                    <span class="page-head-icon"><i class="fa fa-cubes"></i></span>
+                    <div>
+                        <h4 class="record-title">Data Barang</h4>
+                        <p class="page-head-sub">37 aset terdaftar &middot; diurutkan menurut tanggal perolehan</p>
+                    </div>
+                </div>
+                <div class="page-head-tools">
+                    <form class="search" action="/demo/inventaris/a/barang/" method="get">
+                        <div class="input-group search-box">
+                            <div class="input-group-prepend"><span class="input-group-text"><i class="fa fa-search"></i></span></div>
+                            <input value="" class="form-control" type="text" name="search" placeholder="Cari nama, kode, penyedia..." />
+                        </div>
+                    </form>
+                                        <a class="btn btn-primary btn-add" href="/demo/inventaris/a/barang/add/">
+                        <i class="fa fa-plus"></i> Tambah Barang
+                    </a>
+                                    </div>
+            </div>
+                    </div>
+    </div>
+        <div class="page-body">
+        <div class="container-fluid">
+                        <div class="data-card animated fadeIn page-content">
+                <div id="barang-list-records">
+                    <div id="page-report-body" class="table-responsive">
+                        <table class="table data-table barang-table">
+                            <thead>
+                                <tr>
+                                                                        <th class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="toggle-check-all custom-control-input" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </th>
+                                                                        <th class="td-sno">No</th>
+                                    <th class="td-Gambar_Barang">Foto</th>
+                                    <th class="td-Nama_Barang">Nama Barang</th>
+                                    <th class="td-KIB text-center">KIB</th>
+                                    <th class="td-Tgl_Perolehan">Perolehan &amp; Lokasi</th>
+                                    <th class="td-Kondisi">Kondisi</th>
+                                    <th class="td-Total text-right">Nilai Total</th>
+                                    <th class="td-btn text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                                                        <tbody class="page-data" id="page-data-list-page-go0x4wpzt7ne">
+                                <!--record-->
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="4" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">1</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/4/">CCTV</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">09 Februari 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang Tamu</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 1.399.000</strong>
+                                        <span class="item-sub">1 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/4/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/4/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="5" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">2</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/5/">Tablet Komputer</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">09 Februari 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang TU</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 8.000.000</strong>
+                                        <span class="item-sub">1 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/5/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/5/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="28" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">3</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/28/">BUKU</a>
+                                        <span class="item-sub">Perlengkapan Perpustakaan</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">23 Februari 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Perpustakaan</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 27.795.000.000</strong>
+                                        <span class="item-sub">255 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/28/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/28/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="29" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">4</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/29/">BUKU</a>
+                                        <span class="item-sub">Perlengkapan Perpustakaan</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">23 Februari 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Perpustakaan</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 32.310.000.000</strong>
+                                        <span class="item-sub">450 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/29/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/29/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="30" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">5</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/30/">BUKU</a>
+                                        <span class="item-sub">Perlengkapan Perpustakaan</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">23 Februari 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Perpustakaan</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 14.790.000.000</strong>
+                                        <span class="item-sub">255 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/30/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/30/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="31" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">6</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/31/">BUKU</a>
+                                        <span class="item-sub">Perlengkapan Perpustakaan</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">23 Februari 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Perpustakaan</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 24.633.000.000</strong>
+                                        <span class="item-sub">255 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/31/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/31/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="32" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">7</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/32/">DRUM</a>
+                                        <span class="item-sub">Peralatan dan Seni Budaya</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">23 Februari 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Perpustakaan</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 8.500.000</strong>
+                                        <span class="item-sub">1 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/32/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/32/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="15" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">8</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/15/">AC</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">26 Februari 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang TU</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 44.700.000</strong>
+                                        <span class="item-sub">6 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/15/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/15/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="7" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">9</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/7/">AC</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">14 Maret 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang Lab Komputer</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 21.900.000</strong>
+                                        <span class="item-sub">2 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/7/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/7/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="8" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">10</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/uploads/files/bzf0_agucpr293i.webp">
+					<img class="page-img" src="/demo/inventaris/uploads/files/bzf0_agucpr293i.webp" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/8/">Sound System</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">14 Maret 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang TU</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 9.000.000</strong>
+                                        <span class="item-sub">2 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/8/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/8/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="9" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">11</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/9/">Personal Komputer</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">14 Maret 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang Kurikulum</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 36.000.000</strong>
+                                        <span class="item-sub">2 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/9/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/9/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="34" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">12</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/34/">BUKU</a>
+                                        <span class="item-sub">Perlengkapan Perpustakaan</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">14 April 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Perpustakaan</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 20.340.000.000</strong>
+                                        <span class="item-sub">180 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/34/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/34/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="35" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">13</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/35/">BUKU</a>
+                                        <span class="item-sub">Perlengkapan Perpustakaan</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">14 April 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Perpustakaan</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 22.440.000.000</strong>
+                                        <span class="item-sub">255 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/35/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/35/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="36" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">14</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/36/">BUKU</a>
+                                        <span class="item-sub">Perlengkapan Perpustakaan</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">14 April 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Perpustakaan</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 20.700.000.000</strong>
+                                        <span class="item-sub">180 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/36/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/36/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="33" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">15</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/33/">ORGEN</a>
+                                        <span class="item-sub">Peralatan dan Seni Budaya</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">22 April 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang Manager Umum</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 9.500.000</strong>
+                                        <span class="item-sub">1 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/33/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/33/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="12" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">16</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/12/">Deskbook</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">25 Mei 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang TU</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 44.800.000</strong>
+                                        <span class="item-sub">4 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/12/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/12/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="13" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">17</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/13/">Asus</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">25 Mei 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang Kurikulum</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 32.000.000</strong>
+                                        <span class="item-sub">2 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/13/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/13/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="14" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">18</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/14/">Laptop</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">25 Mei 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang Kurikulum</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 33.000.000</strong>
+                                        <span class="item-sub">2 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/14/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/14/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="10" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">19</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/10/">Sound System</a>
+                                        <span class="item-sub">Barang Elektronik</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">26 Mei 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang Tamu</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 14.400.000</strong>
+                                        <span class="item-sub">24 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/10/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/10/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="11" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                                                            <td class="td-sno">20</td>
+                                    <td class="td-media td-Gambar_Barang"><div class="thumb">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" width="56" height="56" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div></td>
+                                    <td class="td-main td-Nama_Barang">
+                                        <a class="item-name" href="/demo/inventaris/a/barang/view/11/">MODEM WIFI</a>
+                                        <span class="item-sub">Perlengkapan Tata Usaha</span>
+                                    </td>
+                                    <td class="td-KIB text-center"><span class="kib-pill">B</span></td>
+                                    <td class="td-Tgl_Perolehan">
+                                        <span class="text-nowrap">26 Juni 2026</span>
+                                        <span class="item-sub td-Ruangan"><i class="fa fa-map-marker"></i> Ruang TU</span>
+                                    </td>
+                                    <td class="td-Kondisi"><span class="badge badge-success">Baik</span></td>
+                                    <td class="td-Total text-right text-nowrap">
+                                        <strong>Rp 64.800.000</strong>
+                                        <span class="item-sub">36 unit</span>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/barang/view/11/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/barang/delete/11/q/redirect~3Dbarang~253Flimit_count~253D20/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <!--endrecord-->
+                            </tbody>
+                            <tbody class="search-data" id="search-data-list-page-go0x4wpzt7ne"></tbody>
+                                                    </table>
+                                            </div>
+                                        <div class="data-card-footer">
+                        <div class="footer-tools">
+                                                        <button data-prompt-msg="Yakin ingin menghapus data yang dipilih?" data-display-style="modal" data-url="/demo/inventaris/a/barang/delete/{sel_ids}/q/redirect~3Dbarang~253Flimit_count~253D20/" class="btn btn-sm btn-danger btn-delete-selected d-none">
+                                <i class="fa fa-trash"></i> Hapus Terpilih
+                            </button>
+                                                        <div class="dropup export-btn-holder">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="fa fa-download"></i> Export
+                                </button>
+                                <div class="dropdown-menu">
+                                                                        <a class="dropdown-item export-link-btn" data-format="print" href="/demo/inventaris/a/barang/q/format~3Dprint~26limit_count~3D20/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/print.png" class="mr-2" /> PRINT
+                                    </a>
+                                                                        <a class="dropdown-item export-link-btn" data-format="pdf" href="/demo/inventaris/a/barang/q/format~3Dpdf~26limit_count~3D20/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/pdf.png" class="mr-2" /> PDF
+                                    </a>
+                                                                        <a class="dropdown-item export-link-btn" data-format="word" href="/demo/inventaris/a/barang/q/format~3Dword~26limit_count~3D20/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/doc.png" class="mr-2" /> WORD
+                                    </a>
+                                                                        <a class="dropdown-item export-link-btn" data-format="csv" href="/demo/inventaris/a/barang/q/format~3Dcsv~26limit_count~3D20/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/csv.png" class="mr-2" /> CSV
+                                    </a>
+                                                                        <a class="dropdown-item export-link-btn" data-format="excel" href="/demo/inventaris/a/barang/q/format~3Dexcel~26limit_count~3D20/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/xsl.png" class="mr-2" /> EXCEL
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-pager">
+                            
+		<form class="mt-3 pagination-form" id="form4u60s9qgrytd" action="/demo/inventaris/a/barang/q/limit_count~3D20/" method="get">
+			<div class="row justify-content-center">
+									<div class="col">
+													<small class="text-primary"> 
+								Records : 
+								<span class="record-position font-weight-bold">20</span> 
+								of
+								<span class="total-records font-weight-bold">37</span> 
+								
+						</small>
+													| <small class="text-primary">Page :
+								<select style="display:inline-block;width:70px" id="formselect4u60s9qgrytd" onchange="$('#form4u60s9qgrytd').submit()" name="limit_start" class="custom form-control form-control-sm page-num">
+																			<option selected>1</option>
+																			<option >2</option>
+																	</select>
+								of 
+								<span class="total-page font-weight-bold">2</span>
+							</small>
+						 |
+							<small class="text-muted">
+								Limit
+								<input style="display:inline-block;width:60px" onchange="$('#formselect4u60s9qgrytd').val(1);$('#form4u60s9qgrytd').submit()" type="number" step="1" min="1" value="20" name="limit_count" class="form-control form-control-sm" />
+							</small>
+											</div>
+
+					<hr class="d-none d-block-sm" />
+											<div class="col-md-5">
+							<ul class="pagination pagination-sm">
+																	<li class="page-item">
+										<a class="page-link" title="First Page"><i class="fa fa-angle-double-left"></i></a>
+									</li>
+																	<li class="page-item">
+										<a class="page-link" title="Previous Page"><i class="fa fa-angle-left"></i></a>
+									</li>
+																				<li class="page-item active">
+												<a class="page-link" title="Page 1">1</a>
+											</li>
+																					<li class="page-item">
+												<a class="page-link" title="Go to Page 2" href="/demo/inventaris/a/barang/q/limit_count~3D20~26limit_start~3D2/">
+													2												</a>
+											</li>
+																		<li class="page-item">
+										<a class="page-link" title="Go to Next Page" href="/demo/inventaris/a/barang/q/limit_count~3D20~26limit_start~3D2/">
+											<i class="fa fa-angle-right"></i>
+										</a>
+									</li>
+
+																	<li class="page-item">
+										<a class="page-link" title="Go to Last Page" href="/demo/inventaris/a/barang/q/limit_count~3D20~26limit_start~3D2/">
+											<i class="fa fa-angle-double-right"></i>
+										</a>
+									</li>
+															</ul>
+						</div>
+							</div>
+		</form>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</section>
+					</div>
+				<!-- Page Main Content [End] -->
+				<!-- Page Footer Start -->
+					<footer class="footer app-footer">
+	<div class="container-fluid">
+		<div class="app-footer-inner">
+			<div class="copyright">Hak Cipta &copy; PLP SMAN AMBULU 2026</div>
+			<div class="app-footer-meta">Inventaris Aset SMAN Ambulu</div>
+		</div>
+	</div>
+</footer>
+				<!-- Page Footer Ends -->
+				<div class="flash-msg-container"></div>
+				<!-- Modal page for displaying ajax page -->
+				<div id="main-page-modal" class="modal fade" role="dialog">
+					<div class="modal-dialog modal-lg">
+						<div class="modal-content">
+							<div class="modal-body p-0 reset-grids inline-page">
+							</div>
+							<div style="top: 5px; right:5px; z-index: 999;" class="position-absolute">
+								<button type="button" class="btn btn-sm btn-danger" data-dismiss="modal">&times;</button>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Modal page for displaying record delete prompt -->
+				<div class="modal fade" id="delete-record-modal-confirm" tabindex="-1" role="dialog" aria-labelledby="delete-record-modal-confirm" aria-hidden="true">
+					<div class="modal-dialog modal-dialog-centered" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="modal-title"><i class="fa fa-trash text-danger"></i> Hapus data</h5>
+								<button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							<div id="delete-record-modal-msg" class="modal-body"></div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+								<a href="" id="delete-record-modal-btn" class="btn btn-danger">Ya, hapus</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Image Preview Component [Start] -->
+				<div id="blueimp-gallery" class="blueimp-gallery blueimp-gallery-controls">
+					<div class="slides"></div>
+					<h3 class="title"></h3>
+					<a class="prev">‹</a>
+					<a class="next">›</a>
+					<a class="close">×</a>
+					<a class="play-pause"></a>
+					<ol class="indicator"></ol>
+				</div>
+				<!-- Image Preview Component [End] -->
+				<template id="page-loading-indicator">
+					<div class="p-2 text-center m-2 text-muted m-auto">
+						<div class="ajax-loader"></div>
+						<h4 class="p-3 mt-2 font-weight-light">Memuat...</h4>
+					</div>
+				</template>
+				<template id="page-saving-indicator">
+					<div class="p-2 text-center m-2 text-muted">
+						<div class="lds-dual-ring"></div>
+						<h4 class="p-3 mt-2 font-weight-light">Menyimpan...</h4>
+					</div>
+				</template>
+				<template id="inline-loading-indicator">
+					<div class="p-2 text-center d-flex justify-content-center">
+						<span class="loader mr-3"></span>
+						<span class="font-weight-bold">Memuat...</span>
+					</div>
+				</template>
+			</div>
+		</div>
+		<script>
+			var siteAddr = '/demo/inventaris/a/';
+			var defaultPageLimit = 20;
+			var csrfToken = 'b8a37ab2a1542c70d106b91ed2ae312b';
+		</script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/popper.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/bootstrap-4.3.1.min.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/bootstrap-editable.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/dropzone.min.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/plugins.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/plugins-init.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/page-scripts.js?v=1796249692"></script>
+				<script>
+(function(){
+	if(!('serviceWorker' in navigator)){ return; }
+	// service worker hanya jalan di https:// atau localhost
+	window.addEventListener('load', function(){
+		navigator.serviceWorker.register('/demo/inventaris/a/sw.js', { scope: '/demo/inventaris/a/' }).catch(function(){});
+	});
+	var deferred = null;
+	var btn = document.getElementById('pwa-install-btn');
+	window.addEventListener('beforeinstallprompt', function(e){
+		e.preventDefault();
+		deferred = e;
+		if(btn){ btn.hidden = false; }
+	});
+	if(btn){
+		btn.addEventListener('click', function(){
+			if(!deferred){ return; }
+			deferred.prompt();
+			deferred.userChoice.finally(function(){ deferred = null; btn.hidden = true; });
+		});
+	}
+	window.addEventListener('appinstalled', function(){ if(btn){ btn.hidden = true; } });
+})();
+</script>
+	</body>
+</html>

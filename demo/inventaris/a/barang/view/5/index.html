@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<title>Detail Barang</title>
+		<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" /><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+		<meta name="theme-color" content="#14532d" />
+<meta name="application-name" content="Inventaris SMAN" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Inventaris SMAN" />
+<link rel="manifest" href="/demo/inventaris/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="/demo/inventaris/assets/images/icon-192.png" />
+<link rel="shortcut icon" href="/demo/inventaris/assets/images/favicon.png" />
+<link rel="apple-touch-icon" href="/demo/inventaris/assets/images/apple-touch-icon.png" />
+				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/font-awesome.min.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/animate.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/blueimp-gallery.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/bootstrap-theme-default.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/custom-style.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/modern-theme.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/bootstrap-editable.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/dropzone.min.css?v=1796249692" />
+			<script type="text/javascript" src="/demo/inventaris/assets/js/jquery-3.3.1.min.js?v=1796249692"></script>
+			<script>window.DEMO={prefix:"/demo/inventaris",tree:"a"}</script><script src="/demo/inventaris/demo-shim.js?v=2"></script></head>
+		<body id="main" class="with-login barang-view">
+		<div id="page-wrapper">
+			<!-- Show progress bar when ajax upload-->
+			<div class="progress ajax-progress-bar">
+				<div class="progress-bar"></div>
+			</div>
+			<div id="topbar" class="navbar navbar-expand-md fixed-top navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/demo/inventaris/a/Home/">
+            <img class="img-responsive brand-logo" src="/demo/inventaris/assets/images/logo.png" alt="Logo SMAN Ambulu" />
+            <span class="brand-text"><strong>Inventaris Aset</strong><small>SMAN Ambulu</small></span>
+            </a>
+                        <button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
+            </button>
+            <button type="button" id="sidebarCollapse" class="btn btn-dark">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse navbar-responsive-collapse">
+                <ul class="navbar-nav ml-auto align-items-center">
+                    <li class="nav-item"><button type="button" id="pwa-install-btn" class="btn btn-sm btn-install" hidden title="Pasang aplikasi di perangkat ini"><i class="fa fa-download"></i> <span>Install Aplikasi</span></button></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+                            <span class="avatar-icon"><i class="fa fa-user"></i></span> 
+                            <span>Hi Admin !</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <a class="dropdown-item" href="/demo/inventaris/a/account/"><i class="fa fa-user"></i> My Account</a>
+                            <a class="dropdown-item" href="/demo/inventaris/a/index/logout/"><i class="fa fa-sign-out"></i> Logout</a>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+                    </div>
+    </div>
+        <nav id="sidebar" class="navbar-dark bg-dark">
+        <ul class="nav navbar-nav w-100 flex-column align-self-start">
+            <li class="menu-profile text-center nav-item">
+                <a class="avatar" href="/demo/inventaris/a/account/">
+                    <span class="avatar-icon"><i class="fa fa-user"></i></span>
+                </a>
+                <h5 class="user-name">Hi 
+                    Admin                    <small class="user-role">Administrator</small>
+                </h5>
+            </li>
+        </ul>
+        			<ul id="menu-47efsjd1a3iu" class="nav navbar-nav w-100 flex-column align-self-start">
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/home/">
+									<i class="fa fa-home "></i>									<span class="menu-label">Home</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link active" href="/demo/inventaris/a/barang/">
+									<i class="fa fa-cubes "></i>									<span class="menu-label">Barang</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/kategori/">
+									<i class="fa fa-tags "></i>									<span class="menu-label">Kategori</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/kondisi/">
+									<i class="fa fa-check-circle "></i>									<span class="menu-label">Kondisi</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/ruang/">
+									<i class="fa fa-building "></i>									<span class="menu-label">Ruang</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/user/">
+									<i class="fa fa-users "></i>									<span class="menu-label">User</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/roles/">
+									<i class="fa fa-shield "></i>									<span class="menu-label">Peran</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/role_permissions/">
+									<i class="fa fa-key "></i>									<span class="menu-label">Akses</span>
+								</a>
+							</li>
+							</ul>
+		        <div class="sidebar-mobile-extra">
+            <a class="nav-link" href="/demo/inventaris/a/account/"><i class="fa fa-user-circle"></i><span class="menu-label">Akun Saya</span></a>
+            <a class="nav-link nav-link-logout" href="/demo/inventaris/a/index/logout/"><i class="fa fa-sign-out"></i><span class="menu-label">Keluar</span></a>
+        </div>
+    </nav>
+    <div id="sidebar-backdrop"></div>
+    			<div id="main-content">
+				<!-- Page Main Content Start -->
+					<div id="page-content">
+						<section class="page page-barang-view" id="view-page-givru93sc571" data-page-type="view" data-display-type="table" data-page-url="/demo/inventaris/a/barang/view/5">
+        <div class="page-head">
+        <div class="container">
+            <div class="page-head-row">
+                <div class="page-head-title">
+                    <a class="back-link" href="/demo/inventaris/a/barang/" title="Kembali ke daftar"><i class="fa fa-arrow-left"></i></a>
+                    <div>
+                        <h4 class="record-title">Detail Barang</h4>
+                        <p class="page-head-sub">Informasi lengkap aset sesuai Kartu Inventaris Barang</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="page-body">
+        <div class="container">
+                        <div class="animated fadeIn page-content">
+                                <div id="page-report-body">
+                    <!-- Kartu utama -->
+                    <div class="detail-hero">
+                        <div class="detail-photo">				<a data-gallery="" href="/demo/inventaris/assets/images/no-image-available.png">
+					<img class="page-img" src="/demo/inventaris/assets/images/no-image-available.png" loading="lazy" alt="" onerror="this.onerror=null;this.src='/demo/inventaris/assets/images/no-image-available.png';" />
+				</a>
+		</div>
+                        <div class="detail-summary">
+                            <div class="detail-chips">
+                                <span class="chip chip-id">#5</span>
+                                <span class="chip chip-kib">KIB B</span>
+                                <span class="chip chip-cat"><i class="fa fa-tag"></i> Barang Elektronik</span>
+                                <span class="badge badge-success badge-condition">Baik</span>
+                            </div>
+                            <h3 class="detail-title">Tablet Komputer</h3>
+                            <p class="detail-sub">
+                                -                                 &middot; -                            </p>
+                            <div class="stat-row">
+                                <div class="stat"><span class="stat-label">Jumlah</span><span class="stat-value">1 <small>unit</small></span></div>
+                                <div class="stat"><span class="stat-label">Harga Satuan</span><span class="stat-value">Rp 8.000.000</span></div>
+                                <div class="stat"><span class="stat-label">PPN</span><span class="stat-value">Rp 0</span></div>
+                                <div class="stat stat-accent"><span class="stat-label">Harga Total</span><span class="stat-value">Rp 8.000.000</span></div>
+                            </div>
+                            <div class="detail-actions">
+                                                                <a class="btn btn-primary" href="/demo/inventaris/a/barang/edit/5/"><i class="fa fa-edit"></i> Edit</a>
+                                                                                                <a class="btn btn-soft-danger record-delete-btn" href="/demo/inventaris/a/barang/delete/5/q/redirect~3Dbarang/" data-prompt-msg="Yakin ingin menghapus data barang ini?" data-display-style="modal"><i class="fa fa-trash"></i> Hapus</a>
+                                                                <div class="dropdown export-btn-holder d-inline-block">
+                                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-download"></i> Export</button>
+                                    <div class="dropdown-menu">
+                                                                                <a class="dropdown-item export-link-btn" data-format="print" href="/demo/inventaris/a/barang/view/5/q/format~3Dprint/" target="_blank"><img src="/demo/inventaris/assets/images/print.png" class="mr-2" /> PRINT</a>
+                                                                                <a class="dropdown-item export-link-btn" data-format="pdf" href="/demo/inventaris/a/barang/view/5/q/format~3Dpdf/" target="_blank"><img src="/demo/inventaris/assets/images/pdf.png" class="mr-2" /> PDF</a>
+                                                                                <a class="dropdown-item export-link-btn" data-format="word" href="/demo/inventaris/a/barang/view/5/q/format~3Dword/" target="_blank"><img src="/demo/inventaris/assets/images/doc.png" class="mr-2" /> WORD</a>
+                                                                                <a class="dropdown-item export-link-btn" data-format="csv" href="/demo/inventaris/a/barang/view/5/q/format~3Dcsv/" target="_blank"><img src="/demo/inventaris/assets/images/csv.png" class="mr-2" /> CSV</a>
+                                                                                <a class="dropdown-item export-link-btn" data-format="excel" href="/demo/inventaris/a/barang/view/5/q/format~3Dexcel/" target="_blank"><img src="/demo/inventaris/assets/images/xsl.png" class="mr-2" /> EXCEL</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Identitas barang -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="info-card">
+                                <div class="info-card-head"><i class="fa fa-cube"></i> Identitas Barang</div>
+                                <div class="info-grid">
+                                    <div class="info-item"><div class="info-label">Kode Barang 108</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">Nama Barang 108</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">Nama Barang</div><div class="info-value">Tablet Komputer</div></div><div class="info-item"><div class="info-label">Kategori</div><div class="info-value">Barang Elektronik</div></div><div class="info-item"><div class="info-label">Merk</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">Type</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">Ukuran</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">Bahan</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">Warna</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">Kondisi</div><div class="info-value"><span class="badge badge-success">Baik</span></div></div><div class="info-item info-item-full"><div class="info-label">Deskripsi Barang</div><div class="info-value">-</div></div>                                </div>
+                            </div>
+                        </div>
+                        <!-- Pengadaan -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="info-card">
+                                <div class="info-card-head"><i class="fa fa-file-text-o"></i> Pengadaan &amp; Dokumen</div>
+                                <div class="info-grid">
+                                    <div class="info-item info-item-full"><div class="info-label">No. Dokumen</div><div class="info-value">BLI-Siplah-5100080066</div></div><div class="info-item"><div class="info-label">Tgl. Dokumen</div><div class="info-value">09 Februari 2026</div></div><div class="info-item"><div class="info-label">Tgl. Perolehan</div><div class="info-value">09 Februari 2026</div></div><div class="info-item info-item-full"><div class="info-label">Nama Penyedia</div><div class="info-value">ERA BARU DIGITAMA</div></div><div class="info-item"><div class="info-label">Asal Anggaran</div><div class="info-value">BOS</div></div><div class="info-item"><div class="info-label">Asal Perolehan</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">Tahun Perolehan</div><div class="info-value">2026</div></div><div class="info-item"><div class="info-label">Simas</div><div class="info-value">-</div></div>                                </div>
+                            </div>
+                        </div>
+                        <!-- Nilai -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="info-card">
+                                <div class="info-card-head"><i class="fa fa-money"></i> Nilai Aset</div>
+                                <div class="info-grid">
+                                    <div class="info-item"><div class="info-label">Jumlah</div><div class="info-value">1</div></div><div class="info-item"><div class="info-label">Harga Satuan</div><div class="info-value">Rp 8.000.000</div></div><div class="info-item"><div class="info-label">Subtotal (Jumlah × Harga)</div><div class="info-value">Rp 8.000.000</div></div><div class="info-item"><div class="info-label">PPN</div><div class="info-value">Rp 0</div></div><div class="info-item info-item-full"><div class="info-label">Harga Total</div><div class="info-value"><strong>Rp 8.000.000</strong></div></div>                                </div>
+                            </div>
+                        </div>
+                        <!-- Lokasi -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="info-card">
+                                <div class="info-card-head"><i class="fa fa-map-marker"></i> Lokasi</div>
+                                <div class="info-grid">
+                                    <div class="info-item"><div class="info-label">Kab/Kota</div><div class="info-value">Kab. Jember</div></div><div class="info-item"><div class="info-label">KIB</div><div class="info-value">KIB B - Peralatan dan Mesin</div></div><div class="info-item"><div class="info-label">Kode Lokasi</div><div class="info-value">101.010.000.411.109</div></div><div class="info-item"><div class="info-label">Nama Lokasi</div><div class="info-value">SMA Negeri Ambulu Jember</div></div><div class="info-item info-item-full"><div class="info-label">Ruangan</div><div class="info-value">Ruang TU</div></div>                                </div>
+                            </div>
+                        </div>
+                                                <!-- Kendaraan -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="info-card">
+                                <div class="info-card-head"><i class="fa fa-car"></i> Data Kendaraan</div>
+                                <div class="info-grid">
+                                    <div class="info-item"><div class="info-label">No. Rangka</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">No. Mesin</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">No. Polisi</div><div class="info-value">-</div></div><div class="info-item"><div class="info-label">No. BPKB</div><div class="info-value">-</div></div>                                </div>
+                            </div>
+                        </div>
+                                                <!-- Keterangan -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="info-card">
+                                <div class="info-card-head"><i class="fa fa-sticky-note-o"></i> Keterangan</div>
+                                <div class="info-note">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            </div>
+        </div>
+    </div>
+</section>
+					</div>
+				<!-- Page Main Content [End] -->
+				<!-- Page Footer Start -->
+					<footer class="footer app-footer">
+	<div class="container-fluid">
+		<div class="app-footer-inner">
+			<div class="copyright">Hak Cipta &copy; PLP SMAN AMBULU 2026</div>
+			<div class="app-footer-meta">Inventaris Aset SMAN Ambulu</div>
+		</div>
+	</div>
+</footer>
+				<!-- Page Footer Ends -->
+				<div class="flash-msg-container"></div>
+				<!-- Modal page for displaying ajax page -->
+				<div id="main-page-modal" class="modal fade" role="dialog">
+					<div class="modal-dialog modal-lg">
+						<div class="modal-content">
+							<div class="modal-body p-0 reset-grids inline-page">
+							</div>
+							<div style="top: 5px; right:5px; z-index: 999;" class="position-absolute">
+								<button type="button" class="btn btn-sm btn-danger" data-dismiss="modal">&times;</button>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Modal page for displaying record delete prompt -->
+				<div class="modal fade" id="delete-record-modal-confirm" tabindex="-1" role="dialog" aria-labelledby="delete-record-modal-confirm" aria-hidden="true">
+					<div class="modal-dialog modal-dialog-centered" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="modal-title"><i class="fa fa-trash text-danger"></i> Hapus data</h5>
+								<button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							<div id="delete-record-modal-msg" class="modal-body"></div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+								<a href="" id="delete-record-modal-btn" class="btn btn-danger">Ya, hapus</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Image Preview Component [Start] -->
+				<div id="blueimp-gallery" class="blueimp-gallery blueimp-gallery-controls">
+					<div class="slides"></div>
+					<h3 class="title"></h3>
+					<a class="prev">‹</a>
+					<a class="next">›</a>
+					<a class="close">×</a>
+					<a class="play-pause"></a>
+					<ol class="indicator"></ol>
+				</div>
+				<!-- Image Preview Component [End] -->
+				<template id="page-loading-indicator">
+					<div class="p-2 text-center m-2 text-muted m-auto">
+						<div class="ajax-loader"></div>
+						<h4 class="p-3 mt-2 font-weight-light">Memuat...</h4>
+					</div>
+				</template>
+				<template id="page-saving-indicator">
+					<div class="p-2 text-center m-2 text-muted">
+						<div class="lds-dual-ring"></div>
+						<h4 class="p-3 mt-2 font-weight-light">Menyimpan...</h4>
+					</div>
+				</template>
+				<template id="inline-loading-indicator">
+					<div class="p-2 text-center d-flex justify-content-center">
+						<span class="loader mr-3"></span>
+						<span class="font-weight-bold">Memuat...</span>
+					</div>
+				</template>
+			</div>
+		</div>
+		<script>
+			var siteAddr = '/demo/inventaris/a/';
+			var defaultPageLimit = 20;
+			var csrfToken = 'b8a37ab2a1542c70d106b91ed2ae312b';
+		</script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/popper.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/bootstrap-4.3.1.min.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/bootstrap-editable.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/dropzone.min.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/plugins.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/plugins-init.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/page-scripts.js?v=1796249692"></script>
+				<script>
+(function(){
+	if(!('serviceWorker' in navigator)){ return; }
+	// service worker hanya jalan di https:// atau localhost
+	window.addEventListener('load', function(){
+		navigator.serviceWorker.register('/demo/inventaris/a/sw.js', { scope: '/demo/inventaris/a/' }).catch(function(){});
+	});
+	var deferred = null;
+	var btn = document.getElementById('pwa-install-btn');
+	window.addEventListener('beforeinstallprompt', function(e){
+		e.preventDefault();
+		deferred = e;
+		if(btn){ btn.hidden = false; }
+	});
+	if(btn){
+		btn.addEventListener('click', function(){
+			if(!deferred){ return; }
+			deferred.prompt();
+			deferred.userChoice.finally(function(){ deferred = null; btn.hidden = true; });
+		});
+	}
+	window.addEventListener('appinstalled', function(){ if(btn){ btn.hidden = true; } });
+})();
+</script>
+	</body>
+</html>

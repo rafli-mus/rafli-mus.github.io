@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Surat Keluar · SIM-Surat</title>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=fraunces:500,600,700|plus-jakarta-sans:400,500,600,700|jetbrains-mono:500" rel="stylesheet">
+    <link rel="preload" as="style" href="/demo/simsurat/build/assets/app-CSZYAFHn.css" /><link rel="modulepreload" as="script" href="/demo/simsurat/build/assets/app-Bwn9szyo.js" /><link rel="stylesheet" href="/demo/simsurat/build/assets/app-CSZYAFHn.css" /><script type="module" src="/demo/simsurat/build/assets/app-Bwn9szyo.js"></script><script>window.DEMO={prefix:"/demo/simsurat",tree:"u"}</script><script src="/demo/simsurat/demo-shim.js?v=1"></script></head>
+<body data-jenis="keluar" class="min-h-screen bg-paper font-sans text-ink antialiased">
+
+    
+    <aside class="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col bg-brand-deep text-white lg:flex">
+        <a href="/demo/simsurat/u/" class="flex items-center gap-3 px-7 pt-8 pb-10">
+            <span class="relative flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed border-gold/70">
+    <svg class="h-5.5 w-5.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="5.5" width="17" height="13" rx="2"/>
+        <path d="m4 7 8 6 8-6"/>
+    </svg>
+</span>
+            <span>
+                <span class="block font-display text-xl font-semibold tracking-tight">SIM-Surat</span>
+                <span class="block text-[11px] font-medium tracking-wide text-white/50">Sistem Informasi Persuratan</span>
+            </span>
+        </a>
+
+        <p class="px-7 pb-3 text-[10px] font-bold tracking-[0.22em] text-white/35 uppercase">Menu</p>
+        <nav class="flex flex-col gap-1 px-4" aria-label="Navigasi utama">
+                                            <a href="/demo/simsurat/u/"                    class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-white/60 hover:bg-white/5 hover:text-white">
+                                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 12 12 4.5l8.25 7.5M5.25 10.5v8.25c0 .41.34.75.75.75h3.75v-5.25h4.5v5.25H18c.41 0 .75-.34.75-.75V10.5"/></svg>
+                    Dashboard
+                </a>
+                                            <a href="/demo/simsurat/u/surat-masuk/"                    class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-white/60 hover:bg-white/5 hover:text-white">
+                                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 13.5h4.5l1.5 2.25h4.5l1.5-2.25h4.5M3.75 13.5 6 5.25h12l2.25 8.25v5.25H3.75V13.5ZM12 3.75v6.75m0 0-2.25-2.25M12 10.5l2.25-2.25"/></svg>
+                    Surat Masuk
+                </a>
+                                            <a href="/demo/simsurat/u/surat-keluar/"  aria-current="page"                    class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition bg-white/10 text-white">
+                                            <span class="absolute top-2 bottom-2 -left-4 w-1 rounded-r-full bg-gold"></span>
+                                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12 3.27 3.13A59.8 59.8 0 0 1 21.49 12 59.8 59.8 0 0 1 3.27 20.88L6 12Zm0 0h7.5"/></svg>
+                    Surat Keluar
+                </a>
+                    </nav>
+
+        
+                    <div class="mt-auto border-t border-white/10 p-4">
+                <div class="flex items-center gap-3 rounded-xl px-3 py-2">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold font-display text-lg font-semibold text-brand-deep">D</span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">Dosen Pembaca</span>
+                        <span class="block text-xs text-white/50">Pembaca</span>
+                    </span>
+                    <form method="POST" action="/demo/simsurat/u/logout/">
+                        <input type="hidden" name="_token" value="demo" autocomplete="off">                        <button type="submit" title="Keluar" class="rounded-lg p-2 text-white/50 transition hover:bg-white/10 hover:text-white">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25"/></svg>
+                            <span class="sr-only">Keluar</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            </aside>
+
+    
+    <header class="sticky top-0 z-30 bg-brand-deep text-white lg:hidden">
+        <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 [&::-webkit-details-marker]:hidden">
+                <span class="flex items-center gap-3">
+                    <span class="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-gold/70">
+    <svg class="h-4.5 w-4.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="5.5" width="17" height="13" rx="2"/>
+        <path d="m4 7 8 6 8-6"/>
+    </svg>
+</span>
+                    <span class="font-display text-lg font-semibold">SIM-Surat</span>
+                </span>
+                <span class="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold">
+                    <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Tutup</span>
+                </span>
+            </summary>
+            <nav class="flex flex-col gap-1 border-t border-white/10 px-3 py-3" aria-label="Navigasi utama">
+                                    <a href="/demo/simsurat/u/" class="rounded-lg px-3 py-2.5 text-sm font-semibold text-white/70">Dashboard</a>
+                                    <a href="/demo/simsurat/u/surat-masuk/" class="rounded-lg px-3 py-2.5 text-sm font-semibold text-white/70">Surat Masuk</a>
+                                    <a href="/demo/simsurat/u/surat-keluar/" class="rounded-lg px-3 py-2.5 text-sm font-semibold bg-white/10 text-white">Surat Keluar</a>
+                                                    <div class="mt-2 flex items-center justify-between border-t border-white/10 px-3 pt-3">
+                        <span class="text-xs text-white/60">Dosen Pembaca · Pembaca</span>
+                        <form method="POST" action="/demo/simsurat/u/logout/">
+                            <input type="hidden" name="_token" value="demo" autocomplete="off">                            <button type="submit" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold">Keluar</button>
+                        </form>
+                    </div>
+                            </nav>
+        </details>
+    </header>
+
+    <div class="flex min-h-screen flex-col lg:pl-72">
+        <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
+                            <div class="mx-auto max-w-3xl">
+    <a href="/demo/simsurat/u/surat-keluar/" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition hover:text-accent"><span aria-hidden="true">←</span> Kembali ke daftar</a>
+
+    <article class="card relative overflow-hidden">
+        <div class="h-1.5 bg-accent"></div>
+
+        
+        <header class="relative border-b border-dashed border-line px-6 pt-8 pb-7 sm:px-10">
+            <p class="eyebrow">Surat Keluar</p>
+            <h1 class="mt-3 max-w-xl font-display text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">Permohonan Data Penelitian</h1>
+            <p class="mt-3 font-mono text-xs text-ink-soft">No. 003/OUT/X/2026</p>
+
+            <div class="mt-5 sm:absolute sm:top-8 sm:right-10 sm:mt-0">
+                                    <span class="stamp rotate-[-6deg] px-3 py-1.5 text-xs">Permohonan</span>
+                            </div>
+        </header>
+
+        
+        <dl class="grid sm:grid-cols-2">
+            <div class="border-b border-line px-6 py-5 sm:px-10">
+                <dt class="text-[11px] font-bold tracking-[0.14em] text-ink-faint uppercase">Tanggal</dt>
+                <dd class="mt-1.5 font-semibold">20-10-2026</dd>
+            </div>
+            <div class="border-b border-line px-6 py-5 sm:border-l sm:px-10">
+                <dt class="text-[11px] font-bold tracking-[0.14em] text-ink-faint uppercase">Tujuan</dt>
+                <dd class="mt-1.5 font-semibold">LPPM</dd>
+            </div>
+            <div class="border-b border-line px-6 py-5 sm:col-span-2 sm:px-10">
+                <dt class="text-[11px] font-bold tracking-[0.14em] text-ink-faint uppercase">Keterangan</dt>
+                <dd class="mt-1.5 leading-7 whitespace-pre-line text-ink-soft">Permohonan data untuk keperluan penelitian.</dd>
+            </div>
+            <div class="px-6 py-5 sm:col-span-2 sm:px-10">
+                <dt class="text-[11px] font-bold tracking-[0.14em] text-ink-faint uppercase">Lampiran</dt>
+                <dd class="mt-2">
+                                            <p class="text-ink-soft">Tidak ada lampiran.</p>
+                                    </dd>
+            </div>
+        </dl>
+
+        <footer class="flex flex-col-reverse gap-3 border-t border-line bg-paper/50 px-6 py-4 sm:flex-row sm:justify-end sm:px-10">
+            <a href="/demo/simsurat/u/surat-keluar/" class="btn btn-outline">Kembali</a>
+                    </footer>
+    </article>
+</div>
+        </main>
+
+        <footer class="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6 lg:px-10">
+            <div class="flex flex-col gap-1 border-t border-line pt-5 text-xs text-ink-faint sm:flex-row sm:justify-between">
+                <p>© 2026 SIM-Surat</p>
+                <p>Arsip surat masuk & keluar yang tertata.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

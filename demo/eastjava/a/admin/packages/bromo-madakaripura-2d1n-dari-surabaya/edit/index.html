@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Paket · Explore EastJava</title>
+    <link rel="icon" type="image/png" href="/demo/eastjava/favicon.png">
+    <link rel="apple-touch-icon" href="/demo/eastjava/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|outfit:500,600,700,800&amp;display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="/demo/eastjava/build/assets/app-DEMrb6mS.css" /><link rel="modulepreload" as="script" href="/demo/eastjava/build/assets/app-B5ltaMuq.js" /><link rel="stylesheet" href="/demo/eastjava/build/assets/app-DEMrb6mS.css" /><script type="module" src="/demo/eastjava/build/assets/app-B5ltaMuq.js"></script><script>window.DEMO={prefix:"/demo/eastjava",tree:"a"}</script><script src="/demo/eastjava/demo-shim.js?v=1"></script></head>
+<body class="min-h-screen bg-slate-100/70 font-sans text-slate-800 antialiased selection:bg-sun selection:text-brand-950">
+
+<div class="flex min-h-screen">
+    
+    <aside id="sidebar" class="no-print fixed inset-y-0 left-0 z-50 hidden w-72 overflow-y-auto bg-brand-950 lg:block">
+        <div class="bg-ocean absolute inset-0 opacity-50"></div>
+        <div class="relative flex min-h-full flex-col p-4">
+            <div class="flex items-center justify-between px-2 pt-2">
+                <a href="/demo/eastjava/a/" aria-label="Beranda Explore EastJava">
+                    <span class="flex items-center gap-2.5">
+    <span class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#f7f4ec] shadow-md ring-2 ring-white/30">
+    <img src="/demo/eastjava/images/logo-mark.png" alt="Logo Explore EastJava" class="size-full scale-110 object-contain">
+</span>
+    <span class="flex flex-col items-start leading-none">
+        <img src="/demo/eastjava/images/logo-word-white.png" alt="Explore EastJava" class="h-7 w-auto">
+        <span class="mt-0.5 text-[10px] font-bold tracking-[0.35em] uppercase text-white/70">East Java</span>
+    </span>
+</span>
+                </a>
+                <button type="button" data-toggle="#sidebar" class="rounded-lg p-1.5 text-brand-100 hover:bg-white/10 lg:hidden" aria-label="Tutup menu">
+                    <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10">
+                <span class="size-10 bg-sky-100 text-sky-800 grid shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white">AE</span>
+                <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold text-white">Admin EastJava</p>
+                    <p class="text-xs text-brand-100/60">Administrator</p>
+                </div>
+            </div>
+
+            <nav class="mt-2 flex-1">
+                                    <p class="nav-group">Utama</p>
+                    <div class="space-y-1">
+                                                    <a href="/demo/eastjava/a/dashboard/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10"/></svg>
+                                <span class="flex-1">Dashboard</span>
+                                                            </a>
+                                            </div>
+                                    <p class="nav-group">Transaksi</p>
+                    <div class="space-y-1">
+                                                    <a href="/demo/eastjava/a/pesanan/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4m8-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+                                <span class="flex-1">Semua Pesanan</span>
+                                                            </a>
+                                                    <a href="/demo/eastjava/a/admin/payments/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3zM3 10h18M7 14h3"/></svg>
+                                <span class="flex-1">Verifikasi Bayar</span>
+                                                            </a>
+                                            </div>
+                                    <p class="nav-group">Master Data</p>
+                    <div class="space-y-1">
+                                                    <a href="/demo/eastjava/a/admin/packages/" class="nav-link nav-link-active">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4zM9 7V5h6v2M4 12h16"/></svg>
+                                <span class="flex-1">Paket Wisata</span>
+                                                            </a>
+                                                    <a href="/demo/eastjava/a/admin/destinations/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
+                                <span class="flex-1">Destinasi</span>
+                                                            </a>
+                                                    <a href="/demo/eastjava/a/admin/categories/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+                                <span class="flex-1">Kategori</span>
+                                                            </a>
+                                                    <a href="/demo/eastjava/a/admin/accommodations/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/></svg>
+                                <span class="flex-1">Penginapan</span>
+                                                            </a>
+                                                    <a href="/demo/eastjava/a/admin/addons/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                                <span class="flex-1">Add-on</span>
+                                                            </a>
+                                                    <a href="/demo/eastjava/a/admin/users/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm13 9v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"/></svg>
+                                <span class="flex-1">Pengguna</span>
+                                                            </a>
+                                            </div>
+                                    <p class="nav-group">Laporan</p>
+                    <div class="space-y-1">
+                                                    <a href="/demo/eastjava/a/admin/laporan/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg>
+                                <span class="flex-1">Pendapatan</span>
+                                                            </a>
+                                                    <a href="/demo/eastjava/a/admin/reviews/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"/></svg>
+                                <span class="flex-1">Ulasan</span>
+                                                            </a>
+                                            </div>
+                                    <p class="nav-group">Konten</p>
+                    <div class="space-y-1">
+                                                    <a href="/demo/eastjava/a/admin/articles/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+                                <span class="flex-1">Artikel</span>
+                                                            </a>
+                                                    <a href="/demo/eastjava/a/admin/messages/" class="nav-link ">
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+                                <span class="flex-1">Pesan Masuk</span>
+                                                                    <span class="grid h-5 min-w-5 place-items-center rounded-full bg-sun px-1.5 text-[11px] font-bold text-brand-950">2</span>
+                                                            </a>
+                                            </div>
+                            </nav>
+
+            
+            <a href="/demo/eastjava/a/" class="nav-link mt-4">
+                <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="M14 4h6v6m0-6L10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                Lihat Website
+            </a>
+        </div>
+    </aside>
+
+    
+    <div class="flex min-w-0 flex-1 flex-col lg:pl-72">
+        <header class="no-print sticky top-0 z-40 flex h-16 items-center justify-between gap-4 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+            <div class="flex min-w-0 items-center gap-3">
+                <button type="button" data-toggle="#sidebar" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Buka menu">
+                    <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+                <div class="min-w-0">
+                    <p class="truncate text-xs text-slate-400">Panel Admin</p>
+                    <h1 class="truncate text-sm font-semibold text-slate-900">Edit Paket</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span class="hidden text-sm text-slate-500 md:block">Sabtu, 5 Desember 2026</span>
+
+                
+                <div class="relative">
+                    <button type="button" data-toggle="#panel-user-menu" class="flex items-center gap-2 rounded-full p-1 transition hover:bg-slate-100">
+                        <span class="size-9 bg-sky-100 text-sky-800 grid shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white">AE</span>
+                        <svg class="mr-1 hidden size-4 text-slate-400 sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div id="panel-user-menu" data-dropdown class="absolute right-0 mt-2 hidden w-60 animate-toast rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10">
+                        <div class="border-b border-slate-100 px-3 pt-1 pb-3">
+                            <p class="truncate text-sm font-semibold text-slate-900">Admin EastJava</p>
+                            <p class="truncate text-xs text-slate-500">admin@eastjava.test</p>
+                        </div>
+                        <a href="/demo/eastjava/a/profil/" class="mt-1 block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">Profil & password</a>
+                        <a href="/demo/eastjava/a/" class="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">Lihat website</a>
+                        <form method="POST" action="/demo/eastjava/a/logout/" class="mt-1 border-t border-slate-100 pt-1">
+                            <input type="hidden" name="_token" value="demo" autocomplete="off">                            <button class="w-full rounded-lg px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50">Keluar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+        <main class="flex-1 p-4 sm:p-6 lg:p-8">
+                
+    <form method="POST" action="/demo/eastjava/a/admin/packages/bromo-madakaripura-2d1n-dari-surabaya/" enctype="multipart/form-data"
+          class="mx-auto max-w-6xl space-y-6" data-package-form novalidate>
+        <input type="hidden" name="_token" value="demo" autocomplete="off">         <input type="hidden" name="_method" value="PUT"> 
+        <div class="grid gap-6 lg:grid-cols-[1fr_340px]">
+            
+            <div class="card space-y-5 p-6">
+                <h2 class="page-title">Edit Bromo &amp; Madakaripura 2D1N dari Surabaya</h2>
+                <div>
+                    <label for="name" class="label">Nama paket</label>
+                    <input id="name" name="name" value="Bromo &amp; Madakaripura 2D1N dari Surabaya" class="input ">
+                                    </div>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="trip_type" class="label">Jenis trip</label>
+                        <select id="trip_type" name="trip_type" class="input ">
+                                                            <option value="open" >Open Trip</option>
+                                                            <option value="private" selected>Private Trip</option>
+                                                    </select>
+                        <p class="mt-1 text-xs text-slate-400">Open trip = gabung peserta lain, harga flat. Private = rombongan sendiri.</p>
+                                            </div>
+                    <div>
+                        <label for="schedule" class="label">Jadwal berangkat (wajib untuk open trip)</label>
+                        <input id="schedule" name="schedule" value="" placeholder="mis. Setiap Sabtu & Minggu" class="input ">
+                                            </div>
+                </div>
+                <div>
+                    <label for="summary" class="label">Ringkasan (1 kalimat)</label>
+                    <input id="summary" name="summary" value="Menginap di bibir kaldera, sunrise Bromo, lalu air terjun tirai Madakaripura." class="input ">
+                                    </div>
+                <div class="grid gap-5 sm:grid-cols-4">
+                    <div>
+                        <label for="duration_days" class="label">Hari</label>
+                        <input id="duration_days" type="number" min="1" max="7" name="duration_days" value="2" data-duration class="input ">
+                                            </div>
+                    <div>
+                        <label for="duration_nights" class="label">Malam</label>
+                        <input id="duration_nights" type="number" min="0" name="duration_nights" value="1" class="input ">
+                                            </div>
+                    <div>
+                        <label for="min_pax" class="label">Min. peserta</label>
+                        <input id="min_pax" type="number" name="min_pax" value="2" class="input ">
+                                            </div>
+                    <div>
+                        <label for="max_pax" class="label">Maks. peserta</label>
+                        <input id="max_pax" type="number" name="max_pax" value="15" class="input ">
+                                            </div>
+                </div>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="price" class="label">Harga per orang (Rp, otomatis = tier termurah jika diisi)</label>
+                        <input id="price" type="number" name="price" value="1035000" class="input ">
+                                            </div>
+                    <div>
+                        <label for="accommodation_id" class="label">Penginapan</label>
+                        <select id="accommodation_id" name="accommodation_id" class="input ">
+                            <option value="">— Tanpa menginap —</option>
+                                                            <option value="13" >Guesthouse Situbondo (Rp 300.000/malam)</option>
+                                                            <option value="8" >Homestay Kaki Ijen (Rp 225.000/malam)</option>
+                                                            <option value="6" >Homestay Pantai Pacitan (Rp 250.000/malam)</option>
+                                                            <option value="4" >Homestay Pronojiwo (Rp 225.000/malam)</option>
+                                                            <option value="10" >Homestay Pulau Merah (Rp 250.000/malam)</option>
+                                                            <option value="2" >Homestay Ranu Pani (Rp 200.000/malam)</option>
+                                                            <option value="9" >Hotel Kota Banyuwangi (Rp 400.000/malam)</option>
+                                                            <option value="1" selected>Penginapan Cemoro Lawang (Rp 550.000/malam)</option>
+                                                            <option value="7" >Penginapan Kota Sumenep (Rp 325.000/malam)</option>
+                                                            <option value="5" >Penginapan Sarangan (Rp 375.000/malam)</option>
+                                                            <option value="11" >Surf Camp Plengkung (Rp 1.100.000/malam)</option>
+                                                            <option value="3" >Villa Kota Batu (Rp 650.000/malam)</option>
+                                                            <option value="12" >Wisma Sukamade (Rp 300.000/malam)</option>
+                                                    </select>
+                                            </div>
+                    <div class="sm:col-span-2">
+                        <label for="meeting_point" class="label">Titik kumpul</label>
+                        <input id="meeting_point" name="meeting_point" value="Bandara Juanda / Stasiun Surabaya Gubeng" class="input ">
+                    </div>
+                </div>
+                <div>
+                    <label for="description" class="label">Deskripsi</label>
+                    <textarea id="description" name="description" rows="4" class="input ">Lebih santai daripada midnight trip: tiba sore di Cemoro Lawang dan tidur cukup, sunrise Bromo keesokan paginya, lalu mampir Air Terjun Madakaripura sebelum diantar kembali ke Surabaya.</textarea>
+                                    </div>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="includes" class="label">Sudah termasuk (1 baris = 1 item)</label>
+                        <textarea id="includes" name="includes" rows="6" class="input ">Transport AC selama tur
+Driver + BBM + parkir
+Tiket masuk semua destinasi
+Air mineral
+Jip 4x4 kawasan Bromo
+Pemandu lokal
+1 malam penginapan Cemoro Lawang
+Sarapan</textarea>
+                                            </div>
+                    <div>
+                        <label for="excludes" class="label">Belum termasuk</label>
+                        <textarea id="excludes" name="excludes" rows="6" class="input ">Ojek Madakaripura
+Makan siang &amp; malam</textarea>
+                                            </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="card space-y-4 p-6">
+                    <p class="label mb-0">Foto sampul (opsional)</p>
+                    <div class="relative overflow-hidden rounded-2xl">
+                        <div class="relative overflow-hidden bg-slate-200 h-44">
+            <img src="/demo/eastjava/storage/paket/bromo-madakaripura-2d1n-dari-surabaya.jpg" alt="Pakai foto destinasi pertama" loading="lazy" class="absolute inset-0 size-full object-cover">
+        
+</div>
+                        <img id="photo-preview" class="absolute inset-0 hidden size-full object-cover" alt="">
+                    </div>
+                    <input type="file" name="photo" accept="image/*" data-preview="#photo-preview" class="text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:font-semibold file:text-brand-700">
+                                    </div>
+                <div class="card p-6">
+                    <p class="label">Harga bertingkat (opsional)</p>
+                    <p class="text-xs text-slate-400">Harga per orang berlaku mulai jumlah peserta tsb. Kosongkan untuk harga flat.</p>
+                                                            <div class="mt-3 space-y-2">
+                                                    <div class="grid grid-cols-[80px_1fr] gap-2">
+                                <input type="number" name="tier_pax[]" value="2" placeholder="≥ pax" class="input px-2 py-1.5 text-xs">
+                                <input type="number" name="tier_price[]" value="1553000" placeholder="Rp / orang" class="input px-2 py-1.5 text-xs">
+                            </div>
+                                                    <div class="grid grid-cols-[80px_1fr] gap-2">
+                                <input type="number" name="tier_pax[]" value="4" placeholder="≥ pax" class="input px-2 py-1.5 text-xs">
+                                <input type="number" name="tier_price[]" value="1288000" placeholder="Rp / orang" class="input px-2 py-1.5 text-xs">
+                            </div>
+                                                    <div class="grid grid-cols-[80px_1fr] gap-2">
+                                <input type="number" name="tier_pax[]" value="6" placeholder="≥ pax" class="input px-2 py-1.5 text-xs">
+                                <input type="number" name="tier_price[]" value="1150000" placeholder="Rp / orang" class="input px-2 py-1.5 text-xs">
+                            </div>
+                                                    <div class="grid grid-cols-[80px_1fr] gap-2">
+                                <input type="number" name="tier_pax[]" value="10" placeholder="≥ pax" class="input px-2 py-1.5 text-xs">
+                                <input type="number" name="tier_price[]" value="1035000" placeholder="Rp / orang" class="input px-2 py-1.5 text-xs">
+                            </div>
+                                                    <div class="grid grid-cols-[80px_1fr] gap-2">
+                                <input type="number" name="tier_pax[]" value="" placeholder="≥ pax" class="input px-2 py-1.5 text-xs">
+                                <input type="number" name="tier_price[]" value="" placeholder="Rp / orang" class="input px-2 py-1.5 text-xs">
+                            </div>
+                                                    <div class="grid grid-cols-[80px_1fr] gap-2">
+                                <input type="number" name="tier_pax[]" value="" placeholder="≥ pax" class="input px-2 py-1.5 text-xs">
+                                <input type="number" name="tier_price[]" value="" placeholder="Rp / orang" class="input px-2 py-1.5 text-xs">
+                            </div>
+                                            </div>
+                </div>
+                <div class="card space-y-3 p-6 text-sm">
+                    <label class="flex items-center gap-2"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" checked class="size-4 accent-brand-600"> Aktif (bisa dipesan)</label>
+                    <label class="flex items-center gap-2"><input type="hidden" name="is_featured" value="0"><input type="checkbox" name="is_featured" value="1"  class="size-4 accent-brand-600"> Tampilkan sebagai favorit</label>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="card p-6">
+            <h3 class="font-display text-xl font-semibold text-slate-900">Destinasi & hari kunjungan</h3>
+            <p class="mt-1 text-sm text-slate-500">Pilih hari ke berapa destinasi dikunjungi. Biarkan "—" untuk destinasi yang tidak termasuk.</p>
+                        <input type="search" placeholder="Saring destinasi…" data-filter-list="#dest-list" class="input mt-4 max-w-sm">
+            <div id="dest-list" class="mt-4 grid max-h-[28rem] gap-2 overflow-y-auto pr-1 sm:grid-cols-2 xl:grid-cols-3">
+                                                        <label data-filter-item="air terjun jagir glagah air terjun" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[17]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Air Terjun Jagir</span>
+                            <span class="block text-xs text-slate-400">Air Terjun · Glagah</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="air terjun kapas biru pronojiwo air terjun" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[12]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Air Terjun Kapas Biru</span>
+                            <span class="block text-xs text-slate-400">Air Terjun · Pronojiwo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="air terjun madakaripura lumbang air terjun" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-brand-400 bg-brand-50/60">
+                        <select name="days[13]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" selected>H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Air Terjun Madakaripura</span>
+                            <span class="block text-xs text-slate-400">Air Terjun · Lumbang</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="air terjun sedudo sawahan air terjun" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[16]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Air Terjun Sedudo</span>
+                            <span class="block text-xs text-slate-400">Air Terjun · Sawahan</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="air terjun telunjuk raung songgon air terjun" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[18]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Air Terjun Telunjuk Raung</span>
+                            <span class="block text-xs text-slate-400">Air Terjun · Songgon</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="air terjun tumpak sewu pronojiwo air terjun" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[10]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Air Terjun Tumpak Sewu</span>
+                            <span class="block text-xs text-slate-400">Air Terjun · Pronojiwo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="bangsring underwater wongsorejo pulau &amp; snorkeling" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[39]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Bangsring Underwater</span>
+                            <span class="block text-xs text-slate-400">Pulau &amp; Snorkeling · Wongsorejo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="bukit teletubbies bromo sukapura savana &amp; taman nasional" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-brand-400 bg-brand-50/60">
+                        <select name="days[45]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" selected>H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Bukit Teletubbies Bromo</span>
+                            <span class="block text-xs text-slate-400">Savana &amp; Taman Nasional · Sukapura</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="coban pelangi poncokusumo air terjun" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[15]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Coban Pelangi</span>
+                            <span class="block text-xs text-slate-400">Air Terjun · Poncokusumo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="coban rondo pujon air terjun" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[14]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Coban Rondo</span>
+                            <span class="block text-xs text-slate-400">Air Terjun · Pujon</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="de djawatan cluring savana &amp; taman nasional" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[44]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">De Djawatan</span>
+                            <span class="block text-xs text-slate-400">Savana &amp; Taman Nasional · Cluring</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="gili ketapang sumberasih pulau &amp; snorkeling" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[38]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Gili Ketapang</span>
+                            <span class="block text-xs text-slate-400">Pulau &amp; Snorkeling · Sumberasih</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="gili labak talango pulau &amp; snorkeling" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[37]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Gili Labak</span>
+                            <span class="block text-xs text-slate-400">Pulau &amp; Snorkeling · Talango</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="goa tetes pronojiwo air terjun" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[11]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Goa Tetes</span>
+                            <span class="block text-xs text-slate-400">Air Terjun · Pronojiwo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="gua tabuhan punung goa" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[47]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Gua Tabuhan</span>
+                            <span class="block text-xs text-slate-400">Goa · Punung</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="gunung bromo &amp; lautan pasir sukapura gunung &amp; kawah" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-brand-400 bg-brand-50/60">
+                        <select name="days[1]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" selected>H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Gunung Bromo &amp; Lautan Pasir</span>
+                            <span class="block text-xs text-slate-400">Gunung &amp; Kawah · Sukapura</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="kawah ijen licin gunung &amp; kawah" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[3]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Kawah Ijen</span>
+                            <span class="block text-xs text-slate-400">Gunung &amp; Kawah · Licin</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="kawah wurung sempol gunung &amp; kawah" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[4]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Kawah Wurung</span>
+                            <span class="block text-xs text-slate-400">Gunung &amp; Kawah · Sempol</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai balekambang bantur pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[31]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Balekambang</span>
+                            <span class="block text-xs text-slate-400">Pantai · Bantur</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai bama banyuputih pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[28]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Bama</span>
+                            <span class="block text-xs text-slate-400">Pantai · Banyuputih</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai goa cina sumbermanjing wetan pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[33]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Goa Cina</span>
+                            <span class="block text-xs text-slate-400">Pantai · Sumbermanjing Wetan</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai klayar donorojo pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[34]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Klayar</span>
+                            <span class="block text-xs text-slate-400">Pantai · Donorojo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai lombang batang-batang pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[36]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Lombang</span>
+                            <span class="block text-xs text-slate-400">Pantai · Batang-Batang</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai ngagelan tegaldlimo pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[26]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Ngagelan</span>
+                            <span class="block text-xs text-slate-400">Pantai · Tegaldlimo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai papuma wuluhan pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[30]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Papuma</span>
+                            <span class="block text-xs text-slate-400">Pantai · Wuluhan</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai pasir putih situbondo bungatan pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[29]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Pasir Putih Situbondo</span>
+                            <span class="block text-xs text-slate-400">Pantai · Bungatan</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai plengkung (g-land) tegaldlimo pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[24]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Plengkung (G-Land)</span>
+                            <span class="block text-xs text-slate-400">Pantai · Tegaldlimo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai pulau merah pesanggaran pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[19]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Pulau Merah</span>
+                            <span class="block text-xs text-slate-400">Pantai · Pesanggaran</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai rajegwesi pesanggaran pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[22]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Rajegwesi</span>
+                            <span class="block text-xs text-slate-400">Pantai · Pesanggaran</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai srau pringkuku pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[35]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Srau</span>
+                            <span class="block text-xs text-slate-400">Pantai · Pringkuku</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai sukamade (konservasi penyu) pesanggaran pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[23]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Sukamade (Konservasi Penyu)</span>
+                            <span class="block text-xs text-slate-400">Pantai · Pesanggaran</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai tiga warna sumbermanjing wetan pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[32]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Tiga Warna</span>
+                            <span class="block text-xs text-slate-400">Pantai · Sumbermanjing Wetan</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai trianggulasi tegaldlimo pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[25]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Trianggulasi</span>
+                            <span class="block text-xs text-slate-400">Pantai · Tegaldlimo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai watu dodol kalipuro pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[27]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Watu Dodol</span>
+                            <span class="block text-xs text-slate-400">Pantai · Kalipuro</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pantai wedi ireng pesanggaran pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[21]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pantai Wedi Ireng</span>
+                            <span class="block text-xs text-slate-400">Pantai · Pesanggaran</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pasir berbisik sukapura savana &amp; taman nasional" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[46]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pasir Berbisik</span>
+                            <span class="block text-xs text-slate-400">Savana &amp; Taman Nasional · Sukapura</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="penanjakan 1 (sunrise point) tosari gunung &amp; kawah" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-brand-400 bg-brand-50/60">
+                        <select name="days[2]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" selected>H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Penanjakan 1 (Sunrise Point)</span>
+                            <span class="block text-xs text-slate-400">Gunung &amp; Kawah · Tosari</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pendakian gunung raung kalibaru gunung &amp; kawah" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[5]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pendakian Gunung Raung</span>
+                            <span class="block text-xs text-slate-400">Gunung &amp; Kawah · Kalibaru</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="pulau tabuhan wongsorejo pulau &amp; snorkeling" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[40]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Pulau Tabuhan</span>
+                            <span class="block text-xs text-slate-400">Pulau &amp; Snorkeling · Wongsorejo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="ranu kumbolo senduro danau &amp; telaga" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[6]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Ranu Kumbolo</span>
+                            <span class="block text-xs text-slate-400">Danau &amp; Telaga · Senduro</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="ranu pani senduro danau &amp; telaga" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[7]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Ranu Pani</span>
+                            <span class="block text-xs text-slate-400">Danau &amp; Telaga · Senduro</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="savana sadengan tegaldlimo savana &amp; taman nasional" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[42]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Savana Sadengan</span>
+                            <span class="block text-xs text-slate-400">Savana &amp; Taman Nasional · Tegaldlimo</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="taman nasional baluran (savana bekol) banyuputih savana &amp; taman nasional" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[41]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Taman Nasional Baluran (Savana Bekol)</span>
+                            <span class="block text-xs text-slate-400">Savana &amp; Taman Nasional · Banyuputih</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="taman nasional meru betiri pesanggaran savana &amp; taman nasional" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[43]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Taman Nasional Meru Betiri</span>
+                            <span class="block text-xs text-slate-400">Savana &amp; Taman Nasional · Pesanggaran</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="telaga ngebel ngebel danau &amp; telaga" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[9]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Telaga Ngebel</span>
+                            <span class="block text-xs text-slate-400">Danau &amp; Telaga · Ngebel</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="telaga sarangan plaosan danau &amp; telaga" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[8]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Telaga Sarangan</span>
+                            <span class="block text-xs text-slate-400">Danau &amp; Telaga · Plaosan</span>
+                        </span>
+                    </label>
+                                                        <label data-filter-item="teluk hijau (green bay) pesanggaran pantai" class="flex items-center gap-3 rounded-xl border p-2.5 text-sm border-slate-200">
+                        <select name="days[20]" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="">—</option>
+                                                            <option value="1" >H1</option>
+                                                            <option value="2" >H2</option>
+                                                            <option value="3" >H3</option>
+                                                            <option value="4" >H4</option>
+                                                            <option value="5" >H5</option>
+                                                            <option value="6" >H6</option>
+                                                            <option value="7" >H7</option>
+                                                    </select>
+                        <span class="min-w-0">
+                            <span class="block truncate font-medium text-slate-800">Teluk Hijau (Green Bay)</span>
+                            <span class="block text-xs text-slate-400">Pantai · Pesanggaran</span>
+                        </span>
+                    </label>
+                            </div>
+        </div>
+
+        
+        <div class="card p-6">
+            <h3 class="font-display text-xl font-semibold text-slate-900">Itinerary per hari</h3>
+            <p class="mt-1 text-sm text-slate-500">Satu baris = satu kegiatan. Hari di luar durasi paket otomatis disembunyikan.</p>
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+                                    <div data-day-row="1" class="rounded-2xl border border-slate-200 p-4">
+                        <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Hari 1</p>
+                        <input name="itinerary_title[1]" value="Surabaya – Bromo" placeholder="Judul hari ini" class="input mt-2">
+                        <textarea name="itinerary_activities[1]" rows="4" placeholder="Kegiatan…" class="input mt-2">Penjemputan di Surabaya
+Air Terjun Madakaripura
+Check-in Cemoro Lawang</textarea>
+                    </div>
+                                    <div data-day-row="2" class="rounded-2xl border border-slate-200 p-4">
+                        <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Hari 2</p>
+                        <input name="itinerary_title[2]" value="Sunrise Bromo" placeholder="Judul hari ini" class="input mt-2">
+                        <textarea name="itinerary_activities[2]" rows="4" placeholder="Kegiatan…" class="input mt-2">03.30 Jip ke Penanjakan
+Kawah Bromo
+Bukit Teletubbies
+Antar ke Surabaya</textarea>
+                    </div>
+                                    <div data-day-row="3" class="rounded-2xl border border-slate-200 p-4">
+                        <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Hari 3</p>
+                        <input name="itinerary_title[3]" value="" placeholder="Judul hari ini" class="input mt-2">
+                        <textarea name="itinerary_activities[3]" rows="4" placeholder="Kegiatan…" class="input mt-2"></textarea>
+                    </div>
+                                    <div data-day-row="4" class="rounded-2xl border border-slate-200 p-4">
+                        <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Hari 4</p>
+                        <input name="itinerary_title[4]" value="" placeholder="Judul hari ini" class="input mt-2">
+                        <textarea name="itinerary_activities[4]" rows="4" placeholder="Kegiatan…" class="input mt-2"></textarea>
+                    </div>
+                                    <div data-day-row="5" class="rounded-2xl border border-slate-200 p-4">
+                        <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Hari 5</p>
+                        <input name="itinerary_title[5]" value="" placeholder="Judul hari ini" class="input mt-2">
+                        <textarea name="itinerary_activities[5]" rows="4" placeholder="Kegiatan…" class="input mt-2"></textarea>
+                    </div>
+                                    <div data-day-row="6" class="rounded-2xl border border-slate-200 p-4">
+                        <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Hari 6</p>
+                        <input name="itinerary_title[6]" value="" placeholder="Judul hari ini" class="input mt-2">
+                        <textarea name="itinerary_activities[6]" rows="4" placeholder="Kegiatan…" class="input mt-2"></textarea>
+                    </div>
+                                    <div data-day-row="7" class="rounded-2xl border border-slate-200 p-4">
+                        <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Hari 7</p>
+                        <input name="itinerary_title[7]" value="" placeholder="Judul hari ini" class="input mt-2">
+                        <textarea name="itinerary_activities[7]" rows="4" placeholder="Kegiatan…" class="input mt-2"></textarea>
+                    </div>
+                            </div>
+        </div>
+
+        <div class="flex justify-end gap-2 border-t border-slate-100 pt-5">
+    <a href="/demo/eastjava/a/admin/packages/" class="btn btn-secondary">Batal</a>
+    <button class="btn btn-primary">Simpan paket</button>
+</div>
+    </form>
+        </main>
+    </div>
+</div>
+</body>
+</html>

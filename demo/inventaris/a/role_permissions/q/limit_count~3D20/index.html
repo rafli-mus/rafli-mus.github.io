@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<title>Role Permissions</title>
+		<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" /><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+		<meta name="theme-color" content="#14532d" />
+<meta name="application-name" content="Inventaris SMAN" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Inventaris SMAN" />
+<link rel="manifest" href="/demo/inventaris/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="/demo/inventaris/assets/images/icon-192.png" />
+<link rel="shortcut icon" href="/demo/inventaris/assets/images/favicon.png" />
+<link rel="apple-touch-icon" href="/demo/inventaris/assets/images/apple-touch-icon.png" />
+				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/font-awesome.min.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/animate.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/blueimp-gallery.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/bootstrap-theme-default.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/custom-style.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/modern-theme.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/bootstrap-editable.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/dropzone.min.css?v=1796249692" />
+			<script type="text/javascript" src="/demo/inventaris/assets/js/jquery-3.3.1.min.js?v=1796249692"></script>
+			<script>window.DEMO={prefix:"/demo/inventaris",tree:"a"}</script><script src="/demo/inventaris/demo-shim.js?v=2"></script></head>
+		<body id="main" class="with-login role_permissions-index">
+		<div id="page-wrapper">
+			<!-- Show progress bar when ajax upload-->
+			<div class="progress ajax-progress-bar">
+				<div class="progress-bar"></div>
+			</div>
+			<div id="topbar" class="navbar navbar-expand-md fixed-top navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/demo/inventaris/a/Home/">
+            <img class="img-responsive brand-logo" src="/demo/inventaris/assets/images/logo.png" alt="Logo SMAN Ambulu" />
+            <span class="brand-text"><strong>Inventaris Aset</strong><small>SMAN Ambulu</small></span>
+            </a>
+                        <button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
+            </button>
+            <button type="button" id="sidebarCollapse" class="btn btn-dark">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse navbar-responsive-collapse">
+                <ul class="navbar-nav ml-auto align-items-center">
+                    <li class="nav-item"><button type="button" id="pwa-install-btn" class="btn btn-sm btn-install" hidden title="Pasang aplikasi di perangkat ini"><i class="fa fa-download"></i> <span>Install Aplikasi</span></button></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+                            <span class="avatar-icon"><i class="fa fa-user"></i></span> 
+                            <span>Hi Admin !</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <a class="dropdown-item" href="/demo/inventaris/a/account/"><i class="fa fa-user"></i> My Account</a>
+                            <a class="dropdown-item" href="/demo/inventaris/a/index/logout/"><i class="fa fa-sign-out"></i> Logout</a>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+                    </div>
+    </div>
+        <nav id="sidebar" class="navbar-dark bg-dark">
+        <ul class="nav navbar-nav w-100 flex-column align-self-start">
+            <li class="menu-profile text-center nav-item">
+                <a class="avatar" href="/demo/inventaris/a/account/">
+                    <span class="avatar-icon"><i class="fa fa-user"></i></span>
+                </a>
+                <h5 class="user-name">Hi 
+                    Admin                    <small class="user-role">Administrator</small>
+                </h5>
+            </li>
+        </ul>
+        			<ul id="menu-8f7tpbg4ro0q" class="nav navbar-nav w-100 flex-column align-self-start">
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/home/">
+									<i class="fa fa-home "></i>									<span class="menu-label">Home</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/barang/">
+									<i class="fa fa-cubes "></i>									<span class="menu-label">Barang</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/kategori/">
+									<i class="fa fa-tags "></i>									<span class="menu-label">Kategori</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/kondisi/">
+									<i class="fa fa-check-circle "></i>									<span class="menu-label">Kondisi</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/ruang/">
+									<i class="fa fa-building "></i>									<span class="menu-label">Ruang</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/user/">
+									<i class="fa fa-users "></i>									<span class="menu-label">User</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/roles/">
+									<i class="fa fa-shield "></i>									<span class="menu-label">Peran</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link active" href="/demo/inventaris/a/role_permissions/">
+									<i class="fa fa-key "></i>									<span class="menu-label">Akses</span>
+								</a>
+							</li>
+							</ul>
+		        <div class="sidebar-mobile-extra">
+            <a class="nav-link" href="/demo/inventaris/a/account/"><i class="fa fa-user-circle"></i><span class="menu-label">Akun Saya</span></a>
+            <a class="nav-link nav-link-logout" href="/demo/inventaris/a/index/logout/"><i class="fa fa-sign-out"></i><span class="menu-label">Keluar</span></a>
+        </div>
+    </nav>
+    <div id="sidebar-backdrop"></div>
+    			<div id="main-content">
+				<!-- Page Main Content Start -->
+					<div id="page-content">
+						<section class="page" id="list-page-sc1pub9yomel" data-page-type="list"  data-display-type="table" data-page-url="/demo/inventaris/a/role_permissions?limit_count=20">
+        <div  class="bg-light p-3 mb-3">
+        <div class="container-fluid">
+            <div class="row ">
+                <div class="col ">
+                    <h4 class="record-title">Hak Akses</h4>
+                </div>
+                <div class="col-sm-3 ">
+                                        <a  class="btn btn btn-primary my-1" href="/demo/inventaris/a/role_permissions/add/">
+                        <i class="fa fa-plus"></i>                              
+                        Add New Role Permissions 
+                    </a>
+                                    </div>
+                <div class="col-sm-4 ">
+                    <form  class="search" action="/demo/inventaris/a/role_permissions/" method="get">
+                        <div class="input-group">
+                            <input value="" class="form-control" type="text" name="search"  placeholder="Cari..." />
+                                <div class="input-group-append">
+                                    <button class="btn btn-primary"><i class="fa fa-search"></i></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-12 comp-grid">
+                        <div class="">
+                            <!-- Page bread crumbs components-->
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                <div  class="">
+            <div class="container-fluid">
+                <div class="row ">
+                    <div class="col-md-12 comp-grid">
+                                                <div  class=" animated fadeIn page-content">
+                            <div id="role_permissions-list-records">
+                                <div id="page-report-body" class="table-responsive">
+                                    <table class="table  table-striped table-sm text-left">
+                                        <thead class="table-header bg-light">
+                                            <tr>
+                                                                                                <th class="td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="toggle-check-all custom-control-input" type="checkbox" />
+                                                        <span class="custom-control-label"></span>
+                                                    </label>
+                                                </th>
+                                                                                                <th class="td-sno">#</th>
+                                                <th  class="td-permission_id"> Permission Id</th>
+                                                <th  class="td-role_id"> Role Id</th>
+                                                <th  class="td-page_name"> Page Name</th>
+                                                <th  class="td-action_name"> Action Name</th>
+                                                <th class="td-btn"></th>
+                                            </tr>
+                                        </thead>
+                                                                                <tbody class="page-data" id="page-data-list-page-sc1pub9yomel">
+                                            <!--record-->
+                                                                                        <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="81" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">1</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/81/">81</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="81" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/81/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="user" 
+                                                            data-pk="81" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/81/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            user 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="accountview" 
+                                                            data-pk="81" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/81/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            accountview 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/81/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/81/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/81/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="80" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">2</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/80/">80</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="80" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/80/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="user" 
+                                                            data-pk="80" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/80/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            user 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="accountedit" 
+                                                            data-pk="80" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/80/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            accountedit 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/80/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/80/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/80/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="79" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">3</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/79/">79</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="79" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/79/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="user" 
+                                                            data-pk="79" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/79/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            user 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="userregister" 
+                                                            data-pk="79" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/79/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            userregister 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/79/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/79/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/79/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="78" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">4</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/78/">78</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="78" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/78/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="ruang" 
+                                                            data-pk="78" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/78/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            ruang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="import_data" 
+                                                            data-pk="78" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/78/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            import_data 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/78/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/78/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/78/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="77" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">5</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/77/">77</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="77" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/77/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="ruang" 
+                                                            data-pk="77" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/77/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            ruang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="delete" 
+                                                            data-pk="77" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/77/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            delete 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/77/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/77/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/77/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="76" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">6</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/76/">76</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="76" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/76/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="ruang" 
+                                                            data-pk="76" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/76/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            ruang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="editfield" 
+                                                            data-pk="76" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/76/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            editfield 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/76/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/76/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/76/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="75" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">7</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/75/">75</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="75" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/75/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="ruang" 
+                                                            data-pk="75" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/75/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            ruang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="edit" 
+                                                            data-pk="75" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/75/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            edit 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/75/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/75/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/75/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="74" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">8</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/74/">74</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="74" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/74/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="ruang" 
+                                                            data-pk="74" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/74/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            ruang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="add" 
+                                                            data-pk="74" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/74/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            add 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/74/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/74/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/74/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="73" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">9</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/73/">73</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="73" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/73/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="ruang" 
+                                                            data-pk="73" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/73/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            ruang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="view" 
+                                                            data-pk="73" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/73/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            view 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/73/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/73/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/73/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="72" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">10</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/72/">72</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="72" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/72/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="ruang" 
+                                                            data-pk="72" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/72/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            ruang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="list" 
+                                                            data-pk="72" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/72/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            list 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/72/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/72/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/72/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="71" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">11</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/71/">71</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="71" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/71/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kondisi" 
+                                                            data-pk="71" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/71/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kondisi 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="import_data" 
+                                                            data-pk="71" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/71/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            import_data 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/71/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/71/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/71/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="70" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">12</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/70/">70</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="70" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/70/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kondisi" 
+                                                            data-pk="70" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/70/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kondisi 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="delete" 
+                                                            data-pk="70" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/70/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            delete 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/70/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/70/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/70/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="69" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">13</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/69/">69</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="69" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/69/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kondisi" 
+                                                            data-pk="69" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/69/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kondisi 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="editfield" 
+                                                            data-pk="69" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/69/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            editfield 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/69/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/69/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/69/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="68" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">14</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/68/">68</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="68" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/68/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kondisi" 
+                                                            data-pk="68" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/68/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kondisi 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="edit" 
+                                                            data-pk="68" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/68/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            edit 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/68/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/68/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/68/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="67" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">15</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/67/">67</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="67" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/67/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kondisi" 
+                                                            data-pk="67" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/67/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kondisi 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="add" 
+                                                            data-pk="67" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/67/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            add 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/67/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/67/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/67/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="66" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">16</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/66/">66</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="66" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/66/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kondisi" 
+                                                            data-pk="66" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/66/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kondisi 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="view" 
+                                                            data-pk="66" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/66/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            view 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/66/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/66/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/66/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="65" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">17</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/65/">65</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="65" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/65/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kondisi" 
+                                                            data-pk="65" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/65/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kondisi 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="list" 
+                                                            data-pk="65" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/65/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            list 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/65/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/65/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/65/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="64" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">18</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/64/">64</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="64" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/64/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kategori" 
+                                                            data-pk="64" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/64/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kategori 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="import_data" 
+                                                            data-pk="64" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/64/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            import_data 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/64/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/64/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/64/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="63" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">19</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/63/">63</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="63" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/63/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kategori" 
+                                                            data-pk="63" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/63/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kategori 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="delete" 
+                                                            data-pk="63" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/63/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            delete 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/63/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/63/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/63/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                            <tr>
+                                                                                                <th class=" td-checkbox">
+                                                    <label class="custom-control custom-checkbox custom-control-inline">
+                                                        <input class="optioncheck custom-control-input" name="optioncheck[]" value="62" type="checkbox" />
+                                                            <span class="custom-control-label"></span>
+                                                        </label>
+                                                    </th>
+                                                                                                        <th class="td-sno">20</th>
+                                                    <td class="td-permission_id"><a href="/demo/inventaris/a/role_permissions/view/62/">62</a></td>
+                                                    <td class="td-role_id">
+                                                        <span  data-value="2" 
+                                                            data-pk="62" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/62/" 
+                                                            data-name="role_id" 
+                                                            data-title="Enter Role Id" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="number" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span  data-value="kategori" 
+                                                            data-pk="62" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/62/" 
+                                                            data-name="page_name" 
+                                                            data-title="Enter Page Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            kategori 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span  data-value="editfield" 
+                                                            data-pk="62" 
+                                                            data-url="/demo/inventaris/a/role_permissions/editfield/62/" 
+                                                            data-name="action_name" 
+                                                            data-title="Enter Action Name" 
+                                                            data-placement="left" 
+                                                            data-toggle="click" 
+                                                            data-type="text" 
+                                                            data-mode="popover" 
+                                                            data-showbuttons="left" 
+                                                            class="is-editable" >
+                                                            editfield 
+                                                        </span>
+                                                    </td>
+                                                    <th class="td-btn">
+                                                                                                                <a class="btn btn-sm btn-success has-tooltip" title="View Record" href="/demo/inventaris/a/role_permissions/view/62/">
+                                                            <i class="fa fa-eye"></i> Lihat
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-info has-tooltip" title="Edit This Record" href="/demo/inventaris/a/role_permissions/edit/62/">
+                                                            <i class="fa fa-pencil"></i> Ubah
+                                                        </a>
+                                                                                                                                                                        <a class="btn btn-sm btn-danger has-tooltip record-delete-btn" title="Delete this record" href="/demo/inventaris/a/role_permissions/delete/62/q/redirect~3Drole_permissions~253Flimit_count~253D20/" data-prompt-msg="Are you sure you want to delete this record?" data-display-style="modal">
+                                                            <i class="fa fa-times"></i>
+                                                            Hapus
+                                                        </a>
+                                                                                                            </th>
+                                                </tr>
+                                                                                                <!--endrecord-->
+                                            </tbody>
+                                            <tbody class="search-data" id="search-data-list-page-sc1pub9yomel"></tbody>
+                                                                                    </table>
+                                                                            </div>
+                                                                        <div class=" border-top mt-2">
+                                        <div class="row justify-content-center">    
+                                            <div class="col-md-auto justify-content-center">    
+                                                <div class="p-3 d-flex justify-content-between">    
+                                                                                                        <button data-prompt-msg="Are you sure you want to delete these records?" data-display-style="modal" data-url="/demo/inventaris/a/role_permissions/delete/{sel_ids}/q/redirect~3Drole_permissions~253Flimit_count~253D20/" class="btn btn-sm btn-danger btn-delete-selected d-none">
+                                                        <i class="fa fa-trash"></i> Hapus Selected
+                                                    </button>
+                                                                                                        <div class="dropup export-btn-holder mx-1">
+                                                        <button class="btn btn-sm btn-primary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                            <i class="fa fa-save"></i> Export
+                                                        </button>
+                                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                                                                                        <a class="dropdown-item export-link-btn" data-format="print" href="/demo/inventaris/a/role_permissions/q/format~3Dprint~26limit_count~3D20/" target="_blank">
+                                                                <img src="/demo/inventaris/assets/images/print.png" class="mr-2" /> PRINT
+                                                                </a>
+                                                                                                                                <a class="dropdown-item export-link-btn" data-format="pdf" href="/demo/inventaris/a/role_permissions/q/format~3Dpdf~26limit_count~3D20/" target="_blank">
+                                                                    <img src="/demo/inventaris/assets/images/pdf.png" class="mr-2" /> PDF
+                                                                    </a>
+                                                                                                                                        <a class="dropdown-item export-link-btn" data-format="word" href="/demo/inventaris/a/role_permissions/q/format~3Dword~26limit_count~3D20/" target="_blank">
+                                                                        <img src="/demo/inventaris/assets/images/doc.png" class="mr-2" /> WORD
+                                                                        </a>
+                                                                                                                                                <a class="dropdown-item export-link-btn" data-format="csv" href="/demo/inventaris/a/role_permissions/q/format~3Dcsv~26limit_count~3D20/" target="_blank">
+                                                                            <img src="/demo/inventaris/assets/images/csv.png" class="mr-2" /> CSV
+                                                                            </a>
+                                                                                                                                                        <a class="dropdown-item export-link-btn" data-format="excel" href="/demo/inventaris/a/role_permissions/q/format~3Dexcel~26limit_count~3D20/" target="_blank">
+                                                                                <img src="/demo/inventaris/assets/images/xsl.png" class="mr-2" /> EXCEL
+                                                                                </a>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col">   
+                                                                    
+		<form class="mt-3 pagination-form" id="forms3txbnymkr9a" action="/demo/inventaris/a/role_permissions/q/limit_count~3D20/" method="get">
+			<div class="row justify-content-center">
+									<div class="col">
+													<small class="text-primary"> 
+								Records : 
+								<span class="record-position font-weight-bold">20</span> 
+								of
+								<span class="total-records font-weight-bold">81</span> 
+								
+						</small>
+													| <small class="text-primary">Page :
+								<select style="display:inline-block;width:70px" id="formselects3txbnymkr9a" onchange="$('#forms3txbnymkr9a').submit()" name="limit_start" class="custom form-control form-control-sm page-num">
+																			<option selected>1</option>
+																			<option >2</option>
+																			<option >3</option>
+																			<option >4</option>
+																			<option >5</option>
+																	</select>
+								of 
+								<span class="total-page font-weight-bold">5</span>
+							</small>
+						 |
+							<small class="text-muted">
+								Limit
+								<input style="display:inline-block;width:60px" onchange="$('#formselects3txbnymkr9a').val(1);$('#forms3txbnymkr9a').submit()" type="number" step="1" min="1" value="20" name="limit_count" class="form-control form-control-sm" />
+							</small>
+											</div>
+
+					<hr class="d-none d-block-sm" />
+											<div class="col-md-5">
+							<ul class="pagination pagination-sm">
+																	<li class="page-item">
+										<a class="page-link" title="First Page"><i class="fa fa-angle-double-left"></i></a>
+									</li>
+																	<li class="page-item">
+										<a class="page-link" title="Previous Page"><i class="fa fa-angle-left"></i></a>
+									</li>
+																				<li class="page-item active">
+												<a class="page-link" title="Page 1">1</a>
+											</li>
+																					<li class="page-item">
+												<a class="page-link" title="Go to Page 2" href="/demo/inventaris/a/role_permissions/q/limit_count~3D20~26limit_start~3D2/">
+													2												</a>
+											</li>
+																				<li class="page-item">
+												<a class="page-link" title="Go to Page 3" href="/demo/inventaris/a/role_permissions/q/limit_count~3D20~26limit_start~3D3/">
+													3												</a>
+											</li>
+																				<li class="page-item">
+												<a class="page-link" title="Go to Page 4" href="/demo/inventaris/a/role_permissions/q/limit_count~3D20~26limit_start~3D4/">
+													4												</a>
+											</li>
+																				<li class="page-item">
+												<a class="page-link" title="Go to Page 5" href="/demo/inventaris/a/role_permissions/q/limit_count~3D20~26limit_start~3D5/">
+													5												</a>
+											</li>
+																		<li class="page-item">
+										<a class="page-link" title="Go to Next Page" href="/demo/inventaris/a/role_permissions/q/limit_count~3D20~26limit_start~3D2/">
+											<i class="fa fa-angle-right"></i>
+										</a>
+									</li>
+
+																	<li class="page-item">
+										<a class="page-link" title="Go to Last Page" href="/demo/inventaris/a/role_permissions/q/limit_count~3D20~26limit_start~3D5/">
+											<i class="fa fa-angle-double-right"></i>
+										</a>
+									</li>
+															</ul>
+						</div>
+							</div>
+		</form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                                                                            </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+					</div>
+				<!-- Page Main Content [End] -->
+				<!-- Page Footer Start -->
+					<footer class="footer app-footer">
+	<div class="container-fluid">
+		<div class="app-footer-inner">
+			<div class="copyright">Hak Cipta &copy; PLP SMAN AMBULU 2026</div>
+			<div class="app-footer-meta">Inventaris Aset SMAN Ambulu</div>
+		</div>
+	</div>
+</footer>
+				<!-- Page Footer Ends -->
+				<div class="flash-msg-container"></div>
+				<!-- Modal page for displaying ajax page -->
+				<div id="main-page-modal" class="modal fade" role="dialog">
+					<div class="modal-dialog modal-lg">
+						<div class="modal-content">
+							<div class="modal-body p-0 reset-grids inline-page">
+							</div>
+							<div style="top: 5px; right:5px; z-index: 999;" class="position-absolute">
+								<button type="button" class="btn btn-sm btn-danger" data-dismiss="modal">&times;</button>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Modal page for displaying record delete prompt -->
+				<div class="modal fade" id="delete-record-modal-confirm" tabindex="-1" role="dialog" aria-labelledby="delete-record-modal-confirm" aria-hidden="true">
+					<div class="modal-dialog modal-dialog-centered" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="modal-title"><i class="fa fa-trash text-danger"></i> Hapus data</h5>
+								<button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							<div id="delete-record-modal-msg" class="modal-body"></div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+								<a href="" id="delete-record-modal-btn" class="btn btn-danger">Ya, hapus</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Image Preview Component [Start] -->
+				<div id="blueimp-gallery" class="blueimp-gallery blueimp-gallery-controls">
+					<div class="slides"></div>
+					<h3 class="title"></h3>
+					<a class="prev">‹</a>
+					<a class="next">›</a>
+					<a class="close">×</a>
+					<a class="play-pause"></a>
+					<ol class="indicator"></ol>
+				</div>
+				<!-- Image Preview Component [End] -->
+				<template id="page-loading-indicator">
+					<div class="p-2 text-center m-2 text-muted m-auto">
+						<div class="ajax-loader"></div>
+						<h4 class="p-3 mt-2 font-weight-light">Memuat...</h4>
+					</div>
+				</template>
+				<template id="page-saving-indicator">
+					<div class="p-2 text-center m-2 text-muted">
+						<div class="lds-dual-ring"></div>
+						<h4 class="p-3 mt-2 font-weight-light">Menyimpan...</h4>
+					</div>
+				</template>
+				<template id="inline-loading-indicator">
+					<div class="p-2 text-center d-flex justify-content-center">
+						<span class="loader mr-3"></span>
+						<span class="font-weight-bold">Memuat...</span>
+					</div>
+				</template>
+			</div>
+		</div>
+		<script>
+			var siteAddr = '/demo/inventaris/a/';
+			var defaultPageLimit = 20;
+			var csrfToken = 'b8a37ab2a1542c70d106b91ed2ae312b';
+		</script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/popper.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/bootstrap-4.3.1.min.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/bootstrap-editable.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/dropzone.min.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/plugins.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/plugins-init.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/page-scripts.js?v=1796249692"></script>
+				<script>
+(function(){
+	if(!('serviceWorker' in navigator)){ return; }
+	// service worker hanya jalan di https:// atau localhost
+	window.addEventListener('load', function(){
+		navigator.serviceWorker.register('/demo/inventaris/a/sw.js', { scope: '/demo/inventaris/a/' }).catch(function(){});
+	});
+	var deferred = null;
+	var btn = document.getElementById('pwa-install-btn');
+	window.addEventListener('beforeinstallprompt', function(e){
+		e.preventDefault();
+		deferred = e;
+		if(btn){ btn.hidden = false; }
+	});
+	if(btn){
+		btn.addEventListener('click', function(){
+			if(!deferred){ return; }
+			deferred.prompt();
+			deferred.userChoice.finally(function(){ deferred = null; btn.hidden = true; });
+		});
+	}
+	window.addEventListener('appinstalled', function(){ if(btn){ btn.hidden = true; } });
+})();
+</script>
+	</body>
+</html>

@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<title>Ruang</title>
+		<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" /><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+		<meta name="theme-color" content="#14532d" />
+<meta name="application-name" content="Inventaris SMAN" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Inventaris SMAN" />
+<link rel="manifest" href="/demo/inventaris/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="/demo/inventaris/assets/images/icon-192.png" />
+<link rel="shortcut icon" href="/demo/inventaris/assets/images/favicon.png" />
+<link rel="apple-touch-icon" href="/demo/inventaris/assets/images/apple-touch-icon.png" />
+				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/font-awesome.min.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/animate.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/blueimp-gallery.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/bootstrap-theme-default.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/custom-style.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/modern-theme.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/bootstrap-editable.css?v=1796249692" />
+			<link rel="stylesheet" href="/demo/inventaris/assets/css/dropzone.min.css?v=1796249692" />
+			<script type="text/javascript" src="/demo/inventaris/assets/js/jquery-3.3.1.min.js?v=1796249692"></script>
+			<script>window.DEMO={prefix:"/demo/inventaris",tree:"a"}</script><script src="/demo/inventaris/demo-shim.js?v=2"></script></head>
+		<body id="main" class="with-login ruang-index">
+		<div id="page-wrapper">
+			<!-- Show progress bar when ajax upload-->
+			<div class="progress ajax-progress-bar">
+				<div class="progress-bar"></div>
+			</div>
+			<div id="topbar" class="navbar navbar-expand-md fixed-top navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/demo/inventaris/a/Home/">
+            <img class="img-responsive brand-logo" src="/demo/inventaris/assets/images/logo.png" alt="Logo SMAN Ambulu" />
+            <span class="brand-text"><strong>Inventaris Aset</strong><small>SMAN Ambulu</small></span>
+            </a>
+                        <button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
+            </button>
+            <button type="button" id="sidebarCollapse" class="btn btn-dark">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse navbar-responsive-collapse">
+                <ul class="navbar-nav ml-auto align-items-center">
+                    <li class="nav-item"><button type="button" id="pwa-install-btn" class="btn btn-sm btn-install" hidden title="Pasang aplikasi di perangkat ini"><i class="fa fa-download"></i> <span>Install Aplikasi</span></button></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+                            <span class="avatar-icon"><i class="fa fa-user"></i></span> 
+                            <span>Hi Admin !</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <a class="dropdown-item" href="/demo/inventaris/a/account/"><i class="fa fa-user"></i> My Account</a>
+                            <a class="dropdown-item" href="/demo/inventaris/a/index/logout/"><i class="fa fa-sign-out"></i> Logout</a>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+                    </div>
+    </div>
+        <nav id="sidebar" class="navbar-dark bg-dark">
+        <ul class="nav navbar-nav w-100 flex-column align-self-start">
+            <li class="menu-profile text-center nav-item">
+                <a class="avatar" href="/demo/inventaris/a/account/">
+                    <span class="avatar-icon"><i class="fa fa-user"></i></span>
+                </a>
+                <h5 class="user-name">Hi 
+                    Admin                    <small class="user-role">Administrator</small>
+                </h5>
+            </li>
+        </ul>
+        			<ul id="menu-kcp3l1t920h8" class="nav navbar-nav w-100 flex-column align-self-start">
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/home/">
+									<i class="fa fa-home "></i>									<span class="menu-label">Home</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/barang/">
+									<i class="fa fa-cubes "></i>									<span class="menu-label">Barang</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/kategori/">
+									<i class="fa fa-tags "></i>									<span class="menu-label">Kategori</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/kondisi/">
+									<i class="fa fa-check-circle "></i>									<span class="menu-label">Kondisi</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link active" href="/demo/inventaris/a/ruang/">
+									<i class="fa fa-building "></i>									<span class="menu-label">Ruang</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/user/">
+									<i class="fa fa-users "></i>									<span class="menu-label">User</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/roles/">
+									<i class="fa fa-shield "></i>									<span class="menu-label">Peran</span>
+								</a>
+							</li>
+											<li class="nav-item">
+								<a class="nav-link " href="/demo/inventaris/a/role_permissions/">
+									<i class="fa fa-key "></i>									<span class="menu-label">Akses</span>
+								</a>
+							</li>
+							</ul>
+		        <div class="sidebar-mobile-extra">
+            <a class="nav-link" href="/demo/inventaris/a/account/"><i class="fa fa-user-circle"></i><span class="menu-label">Akun Saya</span></a>
+            <a class="nav-link nav-link-logout" href="/demo/inventaris/a/index/logout/"><i class="fa fa-sign-out"></i><span class="menu-label">Keluar</span></a>
+        </div>
+    </nav>
+    <div id="sidebar-backdrop"></div>
+    			<div id="main-content">
+				<!-- Page Main Content Start -->
+					<div id="page-content">
+						<section class="page page-ruang-list" id="list-page-t20874ixsr3d" data-page-type="list" data-display-type="table" data-page-url="/demo/inventaris/a/ruang">
+        <div class="page-head">
+        <div class="container-fluid">
+            <div class="page-head-row">
+                <div class="page-head-title">
+                    <span class="page-head-icon"><i class="fa fa-building"></i></span>
+                    <div>
+                        <h4 class="record-title">Ruang</h4>
+                        <p class="page-head-sub">19 data terdaftar</p>
+                    </div>
+                </div>
+                <div class="page-head-tools">
+                    <form class="search" action="/demo/inventaris/a/ruang/" method="get">
+                        <div class="input-group search-box">
+                            <div class="input-group-prepend"><span class="input-group-text"><i class="fa fa-search"></i></span></div>
+                            <input value="" class="form-control" type="text" name="search" placeholder="Cari ruangan..." />
+                        </div>
+                    </form>
+                                        <a class="btn btn-primary btn-add" href="/demo/inventaris/a/ruang/add/">
+                        <i class="fa fa-plus"></i> Tambah Ruang
+                    </a>
+                                    </div>
+            </div>
+                    </div>
+    </div>
+        <div class="page-body">
+
+        <div class="container-fluid">
+                        <div class="data-card animated fadeIn page-content">
+                <div id="ruang-list-records">
+                    <div id="page-report-body" class="table-responsive">
+                        <table class="table data-table ruang-table simple-table">
+                            <thead>
+                                <tr>
+                                                                        <th class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="toggle-check-all custom-control-input" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </th>
+                                                                        <th class="td-sno">No</th>
+                                    <th class="td-Id_Ruangan">Id Ruangan</th>
+                                    <th class="td-Ruangan">Ruang</th>
+                                    <th class="td-jumlah text-center">Jumlah Barang</th>
+                                    <th class="td-btn text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                                                        <tbody class="page-data" id="page-data-list-page-t20874ixsr3d">
+                                <!--record-->
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="19" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">1</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/19/">#19</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Aula"
+                                                data-pk="19"
+                                                data-url="/demo/inventaris/a/ruang/editfield/19/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Aula</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/19/q/label~3DAula~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/19/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/19/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/19/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="18" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">2</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/18/">#18</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Lapangan Basket"
+                                                data-pk="18"
+                                                data-url="/demo/inventaris/a/ruang/editfield/18/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Lapangan Basket</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/18/q/label~3DLapangan~2BBasket~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/18/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/18/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/18/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="17" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">3</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/17/">#17</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Lapangan Tenis"
+                                                data-pk="17"
+                                                data-url="/demo/inventaris/a/ruang/editfield/17/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Lapangan Tenis</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/17/q/label~3DLapangan~2BTenis~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/17/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/17/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/17/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="16" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">4</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/16/">#16</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Lapangan Futsal"
+                                                data-pk="16"
+                                                data-url="/demo/inventaris/a/ruang/editfield/16/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Lapangan Futsal</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/16/q/label~3DLapangan~2BFutsal~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/16/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/16/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/16/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="15" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">5</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/15/">#15</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Masjid"
+                                                data-pk="15"
+                                                data-url="/demo/inventaris/a/ruang/editfield/15/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Masjid</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/15/q/label~3DMasjid~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/15/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/15/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/15/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="14" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">6</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/14/">#14</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Halaman "
+                                                data-pk="14"
+                                                data-url="/demo/inventaris/a/ruang/editfield/14/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Halaman </span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/14/q/label~3DHalaman~2B~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/14/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/14/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/14/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="13" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">7</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/13/">#13</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Ruang Guru"
+                                                data-pk="13"
+                                                data-url="/demo/inventaris/a/ruang/editfield/13/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Ruang Guru</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/13/q/label~3DRuang~2BGuru~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 2</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/13/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/13/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/13/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="12" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">8</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/12/">#12</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Ruang Kurikulum"
+                                                data-pk="12"
+                                                data-url="/demo/inventaris/a/ruang/editfield/12/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Ruang Kurikulum</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/12/q/label~3DRuang~2BKurikulum~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 3</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/12/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/12/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/12/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="11" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">9</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/11/">#11</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="UKS"
+                                                data-pk="11"
+                                                data-url="/demo/inventaris/a/ruang/editfield/11/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >UKS</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/11/q/label~3DUKS~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 1</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/11/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/11/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/11/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="10" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">10</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/10/">#10</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Ruang Kepala Sekolah"
+                                                data-pk="10"
+                                                data-url="/demo/inventaris/a/ruang/editfield/10/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Ruang Kepala Sekolah</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/10/q/label~3DRuang~2BKepala~2BSekolah~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/10/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/10/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/10/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="9" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">11</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/9/">#9</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Perpustakaan"
+                                                data-pk="9"
+                                                data-url="/demo/inventaris/a/ruang/editfield/9/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Perpustakaan</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/9/q/label~3DPerpustakaan~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 12</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/9/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/9/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/9/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="8" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">12</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/8/">#8</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Laboratorium Bahasa"
+                                                data-pk="8"
+                                                data-url="/demo/inventaris/a/ruang/editfield/8/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Laboratorium Bahasa</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/8/q/label~3DLaboratorium~2BBahasa~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/8/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/8/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/8/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="7" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">13</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/7/">#7</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Laboratorium IPA"
+                                                data-pk="7"
+                                                data-url="/demo/inventaris/a/ruang/editfield/7/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Laboratorium IPA</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/7/q/label~3DLaboratorium~2BIPA~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/7/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/7/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/7/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="6" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">14</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/6/">#6</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Ruang Kelas"
+                                                data-pk="6"
+                                                data-url="/demo/inventaris/a/ruang/editfield/6/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Ruang Kelas</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill count-pill-empty" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/6/q/label~3DRuang~2BKelas~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 0</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/6/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/6/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/6/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="5" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">15</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/5/">#5</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Ruang Lab Komputer"
+                                                data-pk="5"
+                                                data-url="/demo/inventaris/a/ruang/editfield/5/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Ruang Lab Komputer</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/5/q/label~3DRuang~2BLab~2BKomputer~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 2</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/5/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/5/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/5/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="4" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">16</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/4/">#4</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Ruang TU"
+                                                data-pk="4"
+                                                data-url="/demo/inventaris/a/ruang/editfield/4/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Ruang TU</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/4/q/label~3DRuang~2BTU~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 13</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/4/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/4/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/4/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="3" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">17</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/3/">#3</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Ruang Tamu"
+                                                data-pk="3"
+                                                data-url="/demo/inventaris/a/ruang/editfield/3/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Ruang Tamu</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/3/q/label~3DRuang~2BTamu~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 2</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/3/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/3/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/3/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="2" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">18</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/2/">#2</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Ruang Marketing"
+                                                data-pk="2"
+                                                data-url="/demo/inventaris/a/ruang/editfield/2/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Ruang Marketing</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/2/q/label~3DRuang~2BMarketing~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 1</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/2/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/2/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/2/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <tr>
+                                                                        <td class="td-checkbox">
+                                        <label class="custom-control custom-checkbox custom-control-inline">
+                                            <input class="optioncheck custom-control-input" name="optioncheck[]" value="1" type="checkbox" />
+                                            <span class="custom-control-label"></span>
+                                        </label>
+                                    </td>
+                                                                        <td class="td-sno">19</td>
+                                    <td class="td-ident td-Id_Ruangan">
+                                        <a class="id-chip" href="/demo/inventaris/a/ruang/view/1/">#1</a>
+                                    </td>
+                                    <td class="td-main td-Ruangan">
+                                        <span class="bubble bubble-name"><i class="fa fa-building"></i>
+                                            <span                                                 data-value="Ruang Manager Umum"
+                                                data-pk="1"
+                                                data-url="/demo/inventaris/a/ruang/editfield/1/"
+                                                data-name="Ruangan"
+                                                data-title="Ubah Ruang"
+                                                data-placement="left"
+                                                data-toggle="click"
+                                                data-type="text"
+                                                data-mode="popover"
+                                                data-showbuttons="left"
+                                                class="is-editable" >Ruang Manager Umum</span>
+                                        </span>
+                                    </td>
+                                    <td class="td-jumlah text-center">
+                                        <a class="count-pill" title="Lihat barang" href="/demo/inventaris/a/barang/index/Id_Ruangan/1/q/label~3DRuang~2BManager~2BUmum~26tag~3DRuangan/"><i class="fa fa-cubes"></i> 1</a>
+                                    </td>
+                                    <td class="td-btn text-right">
+                                                                                <a class="btn btn-sm btn-soft-success has-tooltip" title="Lihat detail" href="/demo/inventaris/a/ruang/view/1/">
+                                            <i class="fa fa-eye"></i><span class="btn-label"> Lihat</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-info has-tooltip" title="Ubah data" href="/demo/inventaris/a/ruang/edit/1/">
+                                            <i class="fa fa-pencil"></i><span class="btn-label"> Ubah</span>
+                                        </a>
+                                                                                                                        <a class="btn btn-sm btn-soft-danger has-tooltip record-delete-btn" title="Hapus data ini" href="/demo/inventaris/a/ruang/delete/1/q/redirect~3Druang/" data-prompt-msg="Yakin ingin menghapus data ruang ini?" data-display-style="modal">
+                                            <i class="fa fa-trash"></i><span class="btn-label"> Hapus</span>
+                                        </a>
+                                                                            </td>
+                                </tr>
+                                                                <!--endrecord-->
+                            </tbody>
+                            <tbody class="search-data" id="search-data-list-page-t20874ixsr3d"></tbody>
+                                                    </table>
+                                            </div>
+                                        <div class="data-card-footer">
+                        <div class="footer-tools">
+                                                        <button data-prompt-msg="Yakin ingin menghapus data yang dipilih?" data-display-style="modal" data-url="/demo/inventaris/a/ruang/delete/{sel_ids}/q/redirect~3Druang/" class="btn btn-sm btn-danger btn-delete-selected d-none">
+                                <i class="fa fa-trash"></i> Hapus Terpilih
+                            </button>
+                                                        <div class="dropup export-btn-holder">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="fa fa-download"></i> Export
+                                </button>
+                                <div class="dropdown-menu">
+                                                                        <a class="dropdown-item export-link-btn" data-format="print" href="/demo/inventaris/a/ruang/q/format~3Dprint/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/print.png" class="mr-2" /> PRINT
+                                    </a>
+                                                                        <a class="dropdown-item export-link-btn" data-format="pdf" href="/demo/inventaris/a/ruang/q/format~3Dpdf/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/pdf.png" class="mr-2" /> PDF
+                                    </a>
+                                                                        <a class="dropdown-item export-link-btn" data-format="word" href="/demo/inventaris/a/ruang/q/format~3Dword/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/doc.png" class="mr-2" /> WORD
+                                    </a>
+                                                                        <a class="dropdown-item export-link-btn" data-format="csv" href="/demo/inventaris/a/ruang/q/format~3Dcsv/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/csv.png" class="mr-2" /> CSV
+                                    </a>
+                                                                        <a class="dropdown-item export-link-btn" data-format="excel" href="/demo/inventaris/a/ruang/q/format~3Dexcel/" target="_blank">
+                                        <img src="/demo/inventaris/assets/images/xsl.png" class="mr-2" /> EXCEL
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-pager">
+                            
+		<form class="mt-3 pagination-form" id="formymqcpl8bu69v" action="/demo/inventaris/a/ruang/" method="get">
+			<div class="row justify-content-center">
+									<div class="col">
+													<small class="text-primary"> 
+								Records : 
+								<span class="record-position font-weight-bold">19</span> 
+								of
+								<span class="total-records font-weight-bold">19</span> 
+								
+						</small>
+											</div>
+
+					<hr class="d-none d-block-sm" />
+								</div>
+		</form>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</section>
+					</div>
+				<!-- Page Main Content [End] -->
+				<!-- Page Footer Start -->
+					<footer class="footer app-footer">
+	<div class="container-fluid">
+		<div class="app-footer-inner">
+			<div class="copyright">Hak Cipta &copy; PLP SMAN AMBULU 2026</div>
+			<div class="app-footer-meta">Inventaris Aset SMAN Ambulu</div>
+		</div>
+	</div>
+</footer>
+				<!-- Page Footer Ends -->
+				<div class="flash-msg-container"></div>
+				<!-- Modal page for displaying ajax page -->
+				<div id="main-page-modal" class="modal fade" role="dialog">
+					<div class="modal-dialog modal-lg">
+						<div class="modal-content">
+							<div class="modal-body p-0 reset-grids inline-page">
+							</div>
+							<div style="top: 5px; right:5px; z-index: 999;" class="position-absolute">
+								<button type="button" class="btn btn-sm btn-danger" data-dismiss="modal">&times;</button>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Modal page for displaying record delete prompt -->
+				<div class="modal fade" id="delete-record-modal-confirm" tabindex="-1" role="dialog" aria-labelledby="delete-record-modal-confirm" aria-hidden="true">
+					<div class="modal-dialog modal-dialog-centered" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="modal-title"><i class="fa fa-trash text-danger"></i> Hapus data</h5>
+								<button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							<div id="delete-record-modal-msg" class="modal-body"></div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+								<a href="" id="delete-record-modal-btn" class="btn btn-danger">Ya, hapus</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Image Preview Component [Start] -->
+				<div id="blueimp-gallery" class="blueimp-gallery blueimp-gallery-controls">
+					<div class="slides"></div>
+					<h3 class="title"></h3>
+					<a class="prev">‹</a>
+					<a class="next">›</a>
+					<a class="close">×</a>
+					<a class="play-pause"></a>
+					<ol class="indicator"></ol>
+				</div>
+				<!-- Image Preview Component [End] -->
+				<template id="page-loading-indicator">
+					<div class="p-2 text-center m-2 text-muted m-auto">
+						<div class="ajax-loader"></div>
+						<h4 class="p-3 mt-2 font-weight-light">Memuat...</h4>
+					</div>
+				</template>
+				<template id="page-saving-indicator">
+					<div class="p-2 text-center m-2 text-muted">
+						<div class="lds-dual-ring"></div>
+						<h4 class="p-3 mt-2 font-weight-light">Menyimpan...</h4>
+					</div>
+				</template>
+				<template id="inline-loading-indicator">
+					<div class="p-2 text-center d-flex justify-content-center">
+						<span class="loader mr-3"></span>
+						<span class="font-weight-bold">Memuat...</span>
+					</div>
+				</template>
+			</div>
+		</div>
+		<script>
+			var siteAddr = '/demo/inventaris/a/';
+			var defaultPageLimit = 20;
+			var csrfToken = 'b8a37ab2a1542c70d106b91ed2ae312b';
+		</script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/popper.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/bootstrap-4.3.1.min.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/bootstrap-editable.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/dropzone.min.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/plugins.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/plugins-init.js?v=1796249692"></script>
+				<script type="text/javascript" src="/demo/inventaris/assets/js/page-scripts.js?v=1796249692"></script>
+				<script>
+(function(){
+	if(!('serviceWorker' in navigator)){ return; }
+	// service worker hanya jalan di https:// atau localhost
+	window.addEventListener('load', function(){
+		navigator.serviceWorker.register('/demo/inventaris/a/sw.js', { scope: '/demo/inventaris/a/' }).catch(function(){});
+	});
+	var deferred = null;
+	var btn = document.getElementById('pwa-install-btn');
+	window.addEventListener('beforeinstallprompt', function(e){
+		e.preventDefault();
+		deferred = e;
+		if(btn){ btn.hidden = false; }
+	});
+	if(btn){
+		btn.addEventListener('click', function(){
+			if(!deferred){ return; }
+			deferred.prompt();
+			deferred.userChoice.finally(function(){ deferred = null; btn.hidden = true; });
+		});
+	}
+	window.addEventListener('appinstalled', function(){ if(btn){ btn.hidden = true; } });
+})();
+</script>
+	</body>
+</html>

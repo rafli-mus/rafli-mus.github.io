@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Role Permissions</title>
+	<style>
+		@page {
+			margin: 0px;
+			font-family: Arial, Helvetica, sans-serif;
+		}
+
+		body,
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			margin: 0px;
+			padding: 0px;
+			font-family: Arial, Helvetica, sans-serif;
+		}
+
+		small {
+			font-size: 12px;
+			color: #888;
+		}
+
+		.ajax-page-load-indicator {
+			display: none;
+			visibility: hidden;
+		}
+
+		#report-header {
+			position: relative;
+			border-top: 2px solid #0066cc;
+			border-bottom: 5px solid #0066cc;
+			background: #fafafa;
+			padding: 10px;
+		}
+		
+		#report-header table{
+			margin:0;
+		}
+		
+		#report-header .sub-title {
+			font-size: small;
+			color: #888;
+		}
+
+		#report-header img {
+			height: 50px;
+			width: 50px;
+		}
+
+		#report-title {
+			background: #fafafa;
+			margin-top: 20px;
+			margin-bottom: 20px;
+			padding: 10px 20px;
+			font-size: 24px;
+		}
+		#report-body{
+			padding: 20px;
+		}
+
+		#report-footer {
+			padding: 10px;
+			background: #fafafa;
+			border-top: 2px solid #0066cc;
+			position: absolute;
+			bottom: 0;
+			left:0;
+			width: 98%;
+			overflow: hidden;
+			margin: 0 auto;
+		}
+		
+		#report-footer table{
+			margin: 0;
+			overflow: hidden;
+		}
+
+		table,
+		.table {
+			width: 100%;
+			max-width: 100%;
+			margin-bottom: 1rem;
+			border-collapse: collapse;
+		}
+
+		.table th,
+		.table td {
+			padding: 0.75rem;
+			vertical-align: top;
+			border-top: 1px solid #eceeef;
+		}
+
+		.table thead th {
+			vertical-align: bottom;
+			border-bottom: 2px solid #eceeef;
+		}
+
+		.table tbody+tbody {
+			border-top: 2px solid #eceeef;
+		}
+
+		.table .table {
+			background-color: #fff;
+		}
+
+		.table-sm th,
+		.table-sm td {
+			padding: 0.3rem;
+		}
+
+		.table-bordered {
+			border: 1px solid #eceeef;
+		}
+
+		.table-bordered th,
+		.table-bordered td {
+			border: 1px solid #eceeef;
+		}
+
+		.table-bordered thead th,
+		.table-bordered thead td {
+			border-bottom-width: 2px;
+		}
+
+		.table-striped tbody tr:nth-of-type(odd) {
+			background-color: rgba(0, 0, 0, 0.05);
+		}
+
+		.table-hover tbody tr:hover {
+			background-color: rgba(0, 0, 0, 0.075);
+		}
+
+		.table-active,
+		.table-active>th,
+		.table-active>td {
+			background-color: rgba(0, 0, 0, 0.075);
+		}
+
+		.table-hover .table-active:hover {
+			background-color: rgba(0, 0, 0, 0.075);
+		}
+
+		.table-hover .table-active:hover>td,
+		.table-hover .table-active:hover>th {
+			background-color: rgba(0, 0, 0, 0.075);
+		}
+
+		.table-success,
+		.table-success>th,
+		.table-success>td {
+			background-color: #dff0d8;
+		}
+
+		.table-hover .table-success:hover {
+			background-color: #d0e9c6;
+		}
+
+		.table-hover .table-success:hover>td,
+		.table-hover .table-success:hover>th {
+			background-color: #d0e9c6;
+		}
+
+		.table-info,
+		.table-info>th,
+		.table-info>td {
+			background-color: #d9edf7;
+		}
+
+		.table-hover .table-info:hover {
+			background-color: #c4e3f3;
+		}
+
+		.table-hover .table-info:hover>td,
+		.table-hover .table-info:hover>th {
+			background-color: #c4e3f3;
+		}
+
+		.table-warning,
+		.table-warning>th,
+		.table-warning>td {
+			background-color: #fcf8e3;
+		}
+
+		.table-hover .table-warning:hover {
+			background-color: #faf2cc;
+		}
+
+		.table-hover .table-warning:hover>td,
+		.table-hover .table-warning:hover>th {
+			background-color: #faf2cc;
+		}
+
+		.table-danger,
+		.table-danger>th,
+		.table-danger>td {
+			background-color: #f2dede;
+		}
+
+		.table-hover .table-danger:hover {
+			background-color: #ebcccc;
+		}
+
+		.table-hover .table-danger:hover>td,
+		.table-hover .table-danger:hover>th {
+			background-color: #ebcccc;
+		}
+
+		.thead-inverse th {
+			color: #fff;
+			background-color: #292b2c;
+		}
+
+		.thead-default th {
+			color: #464a4c;
+			background-color: #eceeef;
+		}
+
+		.table-inverse {
+			color: #fff;
+			background-color: #292b2c;
+		}
+
+		.table-inverse th,
+		.table-inverse td,
+		.table-inverse thead th {
+			border-color: #fff;
+		}
+
+		.table-inverse.table-bordered {
+			border: 0;
+		}
+
+		.table-responsive {
+			display: block;
+			width: 100%;
+			overflow-x: auto;
+			-ms-overflow-style: -ms-autohiding-scrollbar;
+		}
+
+		.table-responsive.table-bordered {
+			border: 0;
+		}
+	</style>
+<script>window.DEMO={prefix:"/demo/inventaris",tree:"a"}</script><script src="/demo/inventaris/demo-shim.js?v=2"></script></head>
+
+<body>
+	<div id="report-header">
+		<table class="table table-sm">
+			<tr>
+				<th align="left" valign="middle" width="60">
+					<img width="50" height="50" src="/demo/inventaris/assets/images/logo.png">
+				</th>
+				<th align="left" valign="middle">
+					<h3 class="company-name">Inventaris Aset SMAN Ambulu</h3>
+					<small class="sub-title">The Amazing and Awesome</small>
+				</th>
+				<th align="right" valign="middle">
+					<div class="company-info">
+						<div>Phone: <span class="sub-title">+2335400000000</span></div>
+						<div>Email: <span class="sub-title">info@Inventaris Aset SMAN Ambulu</span></div>
+						<div>Web: <span class="sub-title">/demo/inventaris/a/</span></div>
+					</div>
+					
+				</th>
+			</tr>
+		</table>
+	</div>
+
+	<div id="report-title">Role Permissions</div>
+	<div id="report-body">
+                                    <table class="table  table-striped table-sm text-left">
+                                        <thead class="table-header bg-light">
+                                            <tr>
+                                                                                                
+                                                                                                <th class="td-sno">#</th>
+                                                <th class="td-permission_id"> Permission Id</th>
+                                                <th class="td-role_id"> Role Id</th>
+                                                <th class="td-page_name"> Page Name</th>
+                                                <th class="td-action_name"> Action Name</th>
+                                                
+                                            </tr>
+                                        </thead>
+                                                                                <tbody class="page-data" id="page-data-list-page-c9fretv84xn2">
+                                            <!--record-->
+                                                                                        <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">1</th>
+                                                    <td class="td-permission_id"><a>61</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="61" data-url="/demo/inventaris/a/role_permissions/editfield/61/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="kategori" data-pk="61" data-url="/demo/inventaris/a/role_permissions/editfield/61/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            kategori 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="edit" data-pk="61" data-url="/demo/inventaris/a/role_permissions/editfield/61/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            edit 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">2</th>
+                                                    <td class="td-permission_id"><a>60</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="60" data-url="/demo/inventaris/a/role_permissions/editfield/60/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="kategori" data-pk="60" data-url="/demo/inventaris/a/role_permissions/editfield/60/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            kategori 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="add" data-pk="60" data-url="/demo/inventaris/a/role_permissions/editfield/60/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            add 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">3</th>
+                                                    <td class="td-permission_id"><a>59</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="59" data-url="/demo/inventaris/a/role_permissions/editfield/59/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="kategori" data-pk="59" data-url="/demo/inventaris/a/role_permissions/editfield/59/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            kategori 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="view" data-pk="59" data-url="/demo/inventaris/a/role_permissions/editfield/59/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            view 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">4</th>
+                                                    <td class="td-permission_id"><a>58</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="58" data-url="/demo/inventaris/a/role_permissions/editfield/58/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="kategori" data-pk="58" data-url="/demo/inventaris/a/role_permissions/editfield/58/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            kategori 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="list" data-pk="58" data-url="/demo/inventaris/a/role_permissions/editfield/58/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            list 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">5</th>
+                                                    <td class="td-permission_id"><a>57</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="57" data-url="/demo/inventaris/a/role_permissions/editfield/57/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="barang" data-pk="57" data-url="/demo/inventaris/a/role_permissions/editfield/57/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            barang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="import_data" data-pk="57" data-url="/demo/inventaris/a/role_permissions/editfield/57/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            import_data 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">6</th>
+                                                    <td class="td-permission_id"><a>56</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="56" data-url="/demo/inventaris/a/role_permissions/editfield/56/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="barang" data-pk="56" data-url="/demo/inventaris/a/role_permissions/editfield/56/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            barang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="delete" data-pk="56" data-url="/demo/inventaris/a/role_permissions/editfield/56/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            delete 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">7</th>
+                                                    <td class="td-permission_id"><a>55</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="55" data-url="/demo/inventaris/a/role_permissions/editfield/55/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="barang" data-pk="55" data-url="/demo/inventaris/a/role_permissions/editfield/55/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            barang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="editfield" data-pk="55" data-url="/demo/inventaris/a/role_permissions/editfield/55/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            editfield 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">8</th>
+                                                    <td class="td-permission_id"><a>54</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="54" data-url="/demo/inventaris/a/role_permissions/editfield/54/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="barang" data-pk="54" data-url="/demo/inventaris/a/role_permissions/editfield/54/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            barang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="edit" data-pk="54" data-url="/demo/inventaris/a/role_permissions/editfield/54/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            edit 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">9</th>
+                                                    <td class="td-permission_id"><a>53</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="53" data-url="/demo/inventaris/a/role_permissions/editfield/53/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="barang" data-pk="53" data-url="/demo/inventaris/a/role_permissions/editfield/53/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            barang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="add" data-pk="53" data-url="/demo/inventaris/a/role_permissions/editfield/53/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            add 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">10</th>
+                                                    <td class="td-permission_id"><a>52</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="52" data-url="/demo/inventaris/a/role_permissions/editfield/52/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="barang" data-pk="52" data-url="/demo/inventaris/a/role_permissions/editfield/52/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            barang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="view" data-pk="52" data-url="/demo/inventaris/a/role_permissions/editfield/52/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            view 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">11</th>
+                                                    <td class="td-permission_id"><a>51</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="2" data-pk="51" data-url="/demo/inventaris/a/role_permissions/editfield/51/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            2 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="barang" data-pk="51" data-url="/demo/inventaris/a/role_permissions/editfield/51/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            barang 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="list" data-pk="51" data-url="/demo/inventaris/a/role_permissions/editfield/51/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            list 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">12</th>
+                                                    <td class="td-permission_id"><a>50</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="1" data-pk="50" data-url="/demo/inventaris/a/role_permissions/editfield/50/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            1 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="roles" data-pk="50" data-url="/demo/inventaris/a/role_permissions/editfield/50/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            roles 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="delete" data-pk="50" data-url="/demo/inventaris/a/role_permissions/editfield/50/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            delete 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">13</th>
+                                                    <td class="td-permission_id"><a>49</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="1" data-pk="49" data-url="/demo/inventaris/a/role_permissions/editfield/49/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            1 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="roles" data-pk="49" data-url="/demo/inventaris/a/role_permissions/editfield/49/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            roles 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="editfield" data-pk="49" data-url="/demo/inventaris/a/role_permissions/editfield/49/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            editfield 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">14</th>
+                                                    <td class="td-permission_id"><a>48</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="1" data-pk="48" data-url="/demo/inventaris/a/role_permissions/editfield/48/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            1 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="roles" data-pk="48" data-url="/demo/inventaris/a/role_permissions/editfield/48/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            roles 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="edit" data-pk="48" data-url="/demo/inventaris/a/role_permissions/editfield/48/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            edit 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">15</th>
+                                                    <td class="td-permission_id"><a>47</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="1" data-pk="47" data-url="/demo/inventaris/a/role_permissions/editfield/47/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            1 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="roles" data-pk="47" data-url="/demo/inventaris/a/role_permissions/editfield/47/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            roles 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="add" data-pk="47" data-url="/demo/inventaris/a/role_permissions/editfield/47/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            add 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">16</th>
+                                                    <td class="td-permission_id"><a>46</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="1" data-pk="46" data-url="/demo/inventaris/a/role_permissions/editfield/46/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            1 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="roles" data-pk="46" data-url="/demo/inventaris/a/role_permissions/editfield/46/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            roles 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="view" data-pk="46" data-url="/demo/inventaris/a/role_permissions/editfield/46/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            view 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">17</th>
+                                                    <td class="td-permission_id"><a>45</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="1" data-pk="45" data-url="/demo/inventaris/a/role_permissions/editfield/45/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            1 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="roles" data-pk="45" data-url="/demo/inventaris/a/role_permissions/editfield/45/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            roles 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="list" data-pk="45" data-url="/demo/inventaris/a/role_permissions/editfield/45/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            list 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">18</th>
+                                                    <td class="td-permission_id"><a>44</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="1" data-pk="44" data-url="/demo/inventaris/a/role_permissions/editfield/44/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            1 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="role_permissions" data-pk="44" data-url="/demo/inventaris/a/role_permissions/editfield/44/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            role_permissions 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="delete" data-pk="44" data-url="/demo/inventaris/a/role_permissions/editfield/44/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            delete 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">19</th>
+                                                    <td class="td-permission_id"><a>43</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="1" data-pk="43" data-url="/demo/inventaris/a/role_permissions/editfield/43/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            1 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="role_permissions" data-pk="43" data-url="/demo/inventaris/a/role_permissions/editfield/43/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            role_permissions 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="editfield" data-pk="43" data-url="/demo/inventaris/a/role_permissions/editfield/43/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            editfield 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                            <tr>
+                                                                                                
+                                                                                                        <th class="td-sno">20</th>
+                                                    <td class="td-permission_id"><a>42</a></td>
+                                                    <td class="td-role_id">
+                                                        <span data-value="1" data-pk="42" data-url="/demo/inventaris/a/role_permissions/editfield/42/" data-name="role_id" data-title="Enter Role Id" data-placement="left" data-toggle="click" data-type="number" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            1 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-page_name">
+                                                        <span data-value="role_permissions" data-pk="42" data-url="/demo/inventaris/a/role_permissions/editfield/42/" data-name="page_name" data-title="Enter Page Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            role_permissions 
+                                                        </span>
+                                                    </td>
+                                                    <td class="td-action_name">
+                                                        <span data-value="edit" data-pk="42" data-url="/demo/inventaris/a/role_permissions/editfield/42/" data-name="action_name" data-title="Enter Action Name" data-placement="left" data-toggle="click" data-type="text" data-mode="popover" data-showbuttons="left" class="is-editable">
+                                                            edit 
+                                                        </span>
+                                                    </td>
+                                                    
+                                                </tr>
+                                                                                                <!--endrecord-->
+                                            </tbody>
+                                            <tbody class="search-data" id="search-data-list-page-c9fretv84xn2"></tbody>
+                                                                                    </table>
+                                                                            </div>
+	<div id="report-footer">
+		<table class="table table-sm">
+			<tr>
+				<td align="left" valign="middle" width="30">
+					<img width="30" height="30" src="/demo/inventaris/assets/images/logo.png">
+				</td>
+				<td align="left" valign="middle">
+					Footer content goes here.
+				</td>
+				<td align="right" valign="middle">
+					5th December, 2026 08:48				</td>
+			</tr>
+		</table>
+	</div>
+
+
+				<script>
+				window.print();
+			</script>
+			</body>
+
+</html>
