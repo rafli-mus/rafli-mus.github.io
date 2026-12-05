@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portfolio</title>
 <meta name="theme-color" content="#050507">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=4">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=5">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <!-- font disimpan di situs sendiri: tanpa mampir ke 2 server Google dulu, intro bisa mulai lebih cepat -->
 <link rel="preload" href="fonts/bricolagegrotesque-latin-4efd1a.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plusjakartasans-latin-be2572.woff2" as="font" type="font/woff2" crossorigin>
@@ -1367,7 +1367,9 @@ function restoreScroll(){
         const baseline = ir.top + (lh - (fa + fd)) / 2 + fa;
         barTop = baseline - m.actualBoundingBoxAscent; barBottom = baseline + (m.actualBoundingBoxDescent || 0);
         barH = barBottom - barTop; stem = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
-        barX = ir.left + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+        // Canvas tidak memakai font-variation "opsz" seperti di halaman, jadi lebar hurufnya beda.
+        // Huruf I simetris: pusat tintanya = pusat lebar huruf di halaman (tanpa letter-spacing).
+        barX = ir.left + (ir.width - (parseFloat(getComputedStyle(txt).letterSpacing) || 0)) / 2;
         ballD = Math.max(8, stem * 1.05);
       }
     } catch (e) {}
