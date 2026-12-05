@@ -688,10 +688,6 @@ const CONFIG = {
       url:"sigriya.test", pages:[
         ["Beranda","img/griya-1beranda.webp"],["Panel Dokter","img/griya-4panel-dokter.webp"],["Pendaftaran","img/griya-3pendaftaran.webp?v=2"],
         ["Kasir","img/griya-5kasir.webp"],["Editor Situs","img/griya-6editor.webp?v=2"],["Daftar Dokter","img/griya-2dokter.webp"]] },
-    { type:"live", group:"web", meta:"PWA · WEB APP", status:"Live", title:"SAMPAH", italic:"Kampus UIMSYA",
-      tagline:"Tempat sampah penuh? Pindai QR-nya, laporan langsung masuk.",
-      desc:"Aplikasi pendataan sampah untuk kampus UIMSYA. Mahasiswa cukup memindai QR di tempat sampah untuk melapor kalau penuh, rusak, berserakan, atau salah pilah. Petugas mencatat inspeksi, timbulan sampah per kategori, dan survei lokasi, sedangkan pengelola memantau semuanya lewat dashboard berisi grafik, peta kondisi, dan ekspor CSV. Aplikasinya bisa dipasang di HP dan tetap jalan saat offline, lalu datanya terkirim sendiri begitu online lagi. Coba langsung di HP sebelah: itu aplikasi aslinya dalam mode demo dengan data contoh.",
-      tags:["React","Vite","Supabase","PWA","Leaflet"], demo:"demo/sampah/index.html?v=1", link:"https://sampah-kampus.vercel.app", code:"https://github.com/rafli-mus/sampah-kampus", linkText:"Kunjungi website", color:"#2e7d32" },
     { type:"web", meta:"TOUR & TRAVEL", status:"Live", icon:"img/fav/javaheritage.png", title:"JAVA HERITAGE", italic:"Path",
       tagline:"Trusted travel for your dream vacation — wisata Pulau Jawa.",
       desc:"Website agen tour & travel: paket wisata Bromo, Kawah Ijen (Blue Fire), Borobudur dan Prambanan, peta region interaktif, paket pribadi, guide berbahasa Inggris, dan konsultasi gratis via WhatsApp.",
@@ -728,6 +724,10 @@ const CONFIG = {
       tagline:"Usaha lokal, gampang ditemukan.",
       desc:"Aplikasi untuk mendaftarkan dan mencari UMKM di sekitar, mulai dari batik, kuliner, kopi, sampai kerajinan. Pemilik usaha mengisi profil dan katalog produk lewat formulir 4 langkah, sedangkan pembeli bisa mencari per kategori atau kecamatan lalu langsung menghubungi penjual lewat WhatsApp. Yang di HP sebelah adalah aplikasi aslinya (build Flutter Web), dan data UMKM di dalamnya hanya contoh.",
       tags:["Flutter","Dart","Material 3","SharedPreferences","url_launcher"], flutter:true, demo:"demo/lokalin/index.html?v=2", link:"https://github.com/rafli-mus/lokalin", linkText:"Lihat kode di GitHub", hint:"Coba langsung — buka tab “Usahaku” lalu daftarkan usaha", color:"#b4532a" },
+    { type:"live", group:"app", meta:"PWA · APLIKASI MOBILE", status:"Live", title:"SAMPAH", italic:"Kampus UIMSYA",
+      tagline:"Tempat sampah penuh? Pindai QR-nya, laporan langsung masuk.",
+      desc:"Aplikasi pendataan sampah untuk kampus UIMSYA. Mahasiswa cukup memindai QR di tempat sampah untuk melapor kalau penuh, rusak, berserakan, atau salah pilah. Petugas mencatat inspeksi, timbulan sampah per kategori, dan survei lokasi, sedangkan pengelola memantau semuanya lewat dashboard berisi grafik, peta kondisi, dan ekspor CSV. Aplikasinya bisa dipasang di HP dan tetap jalan saat offline, lalu datanya terkirim sendiri begitu online lagi. Coba langsung di HP sebelah: itu aplikasi aslinya dalam mode demo dengan data contoh.",
+      tags:["React","Vite","Supabase","PWA","Leaflet"], demo:"demo/sampah/index.html?v=1", link:"https://sampah-kampus.vercel.app", code:"https://github.com/rafli-mus/sampah-kampus", linkText:"Kunjungi website", color:"#2e7d32" },
   ],
 
   game: ["CODE THAT", "SHIPS"],   // tulisan yang dihancurkan di game (A-Z, spasi, !)
@@ -1066,7 +1066,7 @@ function projMedia(p){
 const isApp = p => p.group ? p.group === 'app' : (p.type === 'island' || p.type === 'live');
 const GROUPS = [
   { title:"Website", italic:"& Web App", items: CONFIG.projects.filter(p => !isApp(p)) },
-  { title:"Aplikasi", italic:"Android", items: CONFIG.projects.filter(isApp) },
+  { title:"Aplikasi", italic:"Mobile", items: CONFIG.projects.filter(isApp) },
 ];
 let projNo = 0;
 $('#projList').innerHTML = GROUPS.filter(g => g.items.length).map(g => `
