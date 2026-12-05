@@ -23,7 +23,7 @@ window.GRIYA_FX={"guest":{"GET /config":{"s":200,"b":"{\"SV\":[{\"id\":1,\"n\":\
     if (m === 'POST' && p === '/login') {
       let b = {}; try { b = JSON.parse(o.body || '{}') } catch (e) {}
       const r = ACC[String(b.email || '').trim().toLowerCase()];
-      if (!r) return res(401, { error: 'Di demo ini, pakai salah satu akun demo yang tertulis di bawah form.' });
+      if (!r) return res(401, { error: 'Pakai salah satu akun demo di bawah, ya.' });
       setRole(r); return res(200, { ok: true });
     }
     if (m === 'POST' && p === '/logout') { setRole('guest'); return res(200, { ok: true }) }
@@ -51,7 +51,7 @@ window.GRIYA_FX={"guest":{"GET /config":{"s":200,"b":"{\"SV\":[{\"id\":1,\"n\":\
     if (!le.value) { le.value = LIST[0][1]; lp.value = LIST[0][2] }
     const box = document.createElement('div');
     box.style.cssText = 'margin-top:16px;padding:12px 14px;border-radius:10px;background:#eef2ff;color:#1b2a6b;font-size:13px;line-height:1.5';
-    box.innerHTML = '<b>Akun demo</b> (pilih peran, lalu tekan Masuk):<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' +
+    box.innerHTML = '<b>Akun demo</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' +
       LIST.map((a, i) => `<button type="button" onclick="__griyaPick(${i})" style="border:1px solid #c7d2fe;background:#fff;color:#1b2a6b;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer">${a[0]}</button>`).join('') + '</div>';
     const btn = document.querySelector('[onclick*="doLogin"]');
     if (btn) btn.insertAdjacentElement('afterend', box); else lp.parentElement.insertAdjacentElement('afterend', box);

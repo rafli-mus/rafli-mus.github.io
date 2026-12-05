@@ -302,7 +302,7 @@ body.ready .hero-photo{opacity:1}
 .proj-link span{color:var(--red);transition:transform .25s}
 .proj-apk{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0b0b0b;background:var(--pc);padding:9px 14px;border-radius:999px}
 .proj-apk:hover{filter:brightness(1.1)}.proj-apk small{font-weight:500;opacity:.7;letter-spacing:.02em;text-transform:none}
-.proj-link + .proj-apk{margin-left:18px}.proj-link:hover span{transform:translate(3px,-3px)}
+.proj-link + .proj-apk{margin-left:18px}.proj-link + .proj-code{margin-left:22px;color:var(--text);border-bottom-color:rgba(255,255,255,.28)}.proj-link:hover span{transform:translate(3px,-3px)}
 .proj .tags span{font-family:var(--mono);font-size:10.5px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:#c6c6d0}
 .proj{position:relative}
 .proj>*{min-width:0}
@@ -662,40 +662,40 @@ const CONFIG = {
     { type:"web", meta:"WEB APP · LARAVEL", status:"Proyek UAS", icon:"img/fav/eastjava.png", title:"EXPLORE", italic:"EastJava",
       tagline:"Dari Bromo sampai Gili Labak, tinggal pilih paket.",
       desc:"Website paket wisata alam Jawa Timur yang saya buat untuk UAS Pemrograman Web Lanjut. Isinya 47 destinasi di 13 kabupaten/kota, mulai dari Bromo, Kawah Ijen, dan Ranu Kumbolo sampai pantai di Malang, Pacitan, dan Madura, lengkap dengan peta satelit dan cuaca langsung. Pengunjung bisa memilih open trip atau private trip dengan harga bertingkat, memesan online dengan add-on, mengunggah bukti transfer DP atau lunas, mencetak e-voucher, dan memberi ulasan. Di sisi admin ada dashboard dengan grafik pendapatan, verifikasi pembayaran, laporan yang bisa diekspor ke CSV, serta pengelolaan paket, destinasi, dan penginapan. Tampilan di samping adalah halaman beranda aslinya.",
-      tags:["Laravel 12","MySQL","Tailwind CSS","Leaflet","Chart.js"], image:"img/eastjava-full.webp?v=2", url:"explore-eastjava.test", link:"demo/eastjava/", linkText:"Kunjungi website", color:"#0f7a6c" },
+      tags:["Laravel 12","MySQL","Tailwind CSS","Leaflet","Chart.js"], image:"img/eastjava-full.webp?v=2", url:"explore-eastjava.test", link:"demo/eastjava/", code:"https://github.com/rafli-mus/explore-eastjava", linkText:"Kunjungi website", color:"#0f7a6c" },
     { type:"web", meta:"TOKO ONLINE · LARAVEL", status:"Live", icon:"img/fav/soramask.png", title:"SORA MASK", italic:"by Pama",
       tagline:"Masker beras dan kopi, dari kuis kulit sampai paket diterima.",
       desc:"Toko online untuk SoRa Mask by Pama, masker bubuk alami dari beras dan kopi. Pembeli bisa mencari dan menyaring produk, mengikuti kuis jenis kulit yang memberi rekomendasi produk dan rutinitas maskeran, lalu belanja dengan keranjang yang langsung menghitung promo beli 2 gratis 1 dan voucher. Total dihitung ulang di server dan stok dikunci saat checkout, kemudian pembeli mengunggah bukti transfer, melacak pesanan, dan memberi ulasan. Admin punya dashboard pendapatan, verifikasi pembayaran, laporan penjualan yang bisa diekspor ke CSV, dan pengelolaan produk, voucher, serta artikel. Harga dan pesanan di dalamnya masih data contoh. Tampilan di samping adalah halaman beranda aslinya.",
-      tags:["Laravel 12","MySQL","Tailwind CSS","Chart.js","Blade"], image:"img/soramask-full.webp", url:"soramask.test", link:"demo/sora/", linkText:"Kunjungi website", color:"#6b3f35" },
+      tags:["Laravel 12","MySQL","Tailwind CSS","Chart.js","Blade"], image:"img/soramask-full.webp", url:"soramask.test", link:"demo/sora/", code:"https://github.com/rafli-mus/soramask", linkText:"Kunjungi website", color:"#6b3f35" },
     { type:"dash", meta:"WEB APP · LARAVEL", status:"Live", icon:"img/fav/simsurat.svg", title:"SIM-SURAT", italic:"Sistem Informasi Persuratan",
       tagline:"Setiap surat tercatat, setiap arsip mudah ditemukan.",
       desc:"Aplikasi arsip surat masuk & surat keluar berbasis Laravel 12: login, peran petugas/pembaca, kategori surat, unggah lampiran, pencarian & filter, serta dashboard ringkasan. Tampilan di samping adalah layar asli aplikasinya.",
-      tags:["Laravel 12","PHP","Blade","SQLite","Vite"], link:"demo/simsurat/", linkText:"Kunjungi website", color:"#2f6f57",
+      tags:["Laravel 12","PHP","Blade","SQLite","Vite"], link:"demo/simsurat/", code:"https://github.com/rafli-mus/Projek_laravel", linkText:"Kunjungi website", color:"#2f6f57",
       url:"sim-surat.test", pages:[
         ["Dashboard","img/simsurat-2dash.webp"],["Surat Masuk","img/simsurat-3masuk.webp"],["Detail Surat","img/simsurat-4show.webp"],
         ["Tambah Surat","img/simsurat-5create.webp"],["Surat Keluar","img/simsurat-6keluar.webp"],["Login","img/simsurat-1login.webp"]] },
     { type:"dash", meta:"WEB APP · PHP NATIVE", status:"Siap Hosting", icon:"img/fav/inventaris.png", title:"INVENTARIS", italic:"Aset SMAN Ambulu",
       tagline:"Semua aset sekolah tercatat, terlacak, dan mudah dicari.",
       desc:"Sistem inventaris aset sekolah untuk SMAN Ambulu: data barang sesuai Kartu Inventaris Barang (KIB), kondisi barang, lokasi per ruangan, nilai aset otomatis, foto barang, ekspor laporan, serta pengguna dengan peran & hak akses. Bisa di-install di HP/laptop seperti aplikasi (PWA). Tampilan di samping adalah layar asli aplikasinya.",
-      tags:["PHP","MySQL","MVC","PWA","Bootstrap"], link:"demo/inventaris/", linkText:"Kunjungi website", color:"#1f7a3a",
+      tags:["PHP","MySQL","MVC","PWA","Bootstrap"], link:"demo/inventaris/", code:"https://github.com/rafli-mus/inventarisbarang", linkText:"Kunjungi website", color:"#1f7a3a",
       url:"localhost/inventarisbarang", pages:[
         ["Beranda","img/inventaris-2home.webp"],["Data Barang","img/inventaris-3barang.webp"],["Detail Barang","img/inventaris-4detail.webp"],
         ["Tambah Barang","img/inventaris-5tambah.webp"],["Ruang","img/inventaris-6ruang.webp"],["Login","img/inventaris-1login.webp"]] },
     { type:"dash", meta:"WEB APP · NODE.JS", status:"Dalam Pengembangan", icon:"img/fav/sigriya.png", title:"SIGRIYA", italic:"Sistem Informasi Klinik",
       tagline:"Dari daftar online sampai bayar di kasir, semuanya tercatat.",
       desc:"Sistem informasi untuk Klinik Griya Sehat: website profil klinik, janji temu online, antrean per poli, rekam medis, resep dan stok obat, kasir, sampai pengaduan pasien. Ada 8 peran pengguna (pasien, dokter, perawat, pendaftaran, farmasi, kasir, admin, super admin) dengan hak akses yang dicek di server, dan admin bisa menyusun ulang halaman publik lewat editor. Tampilan di samping adalah layar asli aplikasinya. Proyek ini masih terus saya kerjakan.",
-      tags:["Node.js","SQLite","JavaScript","RBAC","CMS"], link:"demo/griya/", linkText:"Kunjungi website", color:"#1b2a6b",
+      tags:["Node.js","SQLite","JavaScript","RBAC","CMS"], link:"demo/griya/", code:"https://github.com/rafli-mus/griya", linkText:"Kunjungi website", color:"#1b2a6b",
       url:"sigriya.test", pages:[
         ["Beranda","img/griya-1beranda.webp"],["Panel Dokter","img/griya-4panel-dokter.webp"],["Pendaftaran","img/griya-3pendaftaran.webp?v=2"],
         ["Kasir","img/griya-5kasir.webp"],["Editor Situs","img/griya-6editor.webp?v=2"],["Daftar Dokter","img/griya-2dokter.webp"]] },
     { type:"web", meta:"TOUR & TRAVEL", status:"Live", icon:"img/fav/javaheritage.png", title:"JAVA HERITAGE", italic:"Path",
       tagline:"Trusted travel for your dream vacation — wisata Pulau Jawa.",
       desc:"Website agen tour & travel: paket wisata Bromo, Kawah Ijen (Blue Fire), Borobudur dan Prambanan, peta region interaktif, paket pribadi, guide berbahasa Inggris, dan konsultasi gratis via WhatsApp.",
-      tags:["Travel","Multi-language","Tour Packages","WhatsApp"], image:"img/javaheritage-full.webp", link:"https://javaheritagepath.com", color:"#18a5a7" },
+      tags:["Travel","Multi-language","Tour Packages","WhatsApp"], image:"img/javaheritage-full.webp", link:"https://javaheritagepath.com", code:"https://github.com/rafli-mus/javaheritagepath", color:"#18a5a7" },
     { type:"web", meta:"WEBSITE LAYANAN JASA", status:"Live", icon:"img/fav/jekpin.png", title:"JEKPIN", italic:"Si Pintar",
       tagline:"Cepat, pintar, dan bisa diandalkan.",
       desc:"Website platform jasa serba bisa: ojek, angkut barang, bersih-bersih, laundry, jastip, teknisi, IT, editing, joki tugas, sampai spa — tiap layanan punya halamannya sendiri, dilengkapi testimoni dengan rating bintang dan tombol WhatsApp.",
-      tags:["HTML","CSS","JavaScript","Responsive","GitHub Pages"], image:"img/jekpin-full.webp", link:"https://rafli-mus.github.io/JekPinSiPintar/", color:"#1f8a4c" },
+      tags:["HTML","CSS","JavaScript","Responsive","GitHub Pages"], image:"img/jekpin-full.webp", link:"https://rafli-mus.github.io/JekPinSiPintar/", code:"https://github.com/rafli-mus/JekPinSiPintar", color:"#1f8a4c" },
     { type:"island", meta:"ANDROID SYSTEM UI", status:"Android App", title:"DYNAMIC", italic:"Island",
       tagline:"Dynamic Island ala Hyper Island untuk Poco F7.",
       desc:"Pil hitam di sekitar kamera yang melebar saat notifikasi masuk dan bisa ditekan, melebur dengan pulau bawaan saat cas, musik, telepon, timer & navigasi, sembunyi otomatis saat game/video, dan menyusut jadi titik saat panel notifikasi ditarik.",
@@ -711,7 +711,7 @@ const CONFIG = {
     { type:"web", meta:"WEBSITE WISATA", status:"Live", icon:"img/fav/trooper.png", title:"TROOPER", italic:"Wisata Banyuwangi",
       tagline:"Jelajahi alam Banyuwangi dengan jeep petualang.",
       desc:"Website usaha tur jeep Trooper: tentang kami, alasan memilih, galeri perjalanan, lokasi, rekomendasi wisata (Kawah Ijen, Pulau Merah, Baluran, Kawah Wurung, Sukamade, Telunjuk Raung) dan tombol pesan.",
-      tags:["HTML","CSS","Responsive","Pariwisata","GitHub Pages"], image:"img/trooper-full.webp", link:"https://rafli-mus.github.io/wisata-banyuwangi/", color:"#1e5bb8" },
+      tags:["HTML","CSS","Responsive","Pariwisata","GitHub Pages"], image:"img/trooper-full.webp", link:"https://rafli-mus.github.io/wisata-banyuwangi/", code:"https://github.com/rafli-mus/wisata-banyuwangi", color:"#1e5bb8" },
     { type:"live", meta:"FLUTTER APP", status:"Android App", title:"FINORA", italic:"Personal Finance Tracker",
       tagline:"Take control of your money.",
       desc:"Aplikasi pencatat keuangan pribadi berbahasa Indonesia: catat pemasukan & pengeluaran, anggaran per kategori dengan peringatan, statistik arus kas & grafik donat, mode terang/gelap — offline dengan SQLite. Yang di HP sebelah adalah aplikasi aslinya (build Flutter Web); ketuk “Coba dengan Akun Demo”.",
@@ -1077,6 +1077,7 @@ $('#projList').innerHTML = GROUPS.filter(g => g.items.length).map(g => `
       <p class="desc">${p.desc}</p>
       <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
       ${p.link ? `<a class="proj-link" href="${p.link}" target="_blank" rel="noopener">${p.linkText || 'Kunjungi website'} <span>↗</span></a>` : ''}
+      ${p.code ? `<a class="proj-link proj-code" href="${p.code}" target="_blank" rel="noopener">Lihat kode <span>↗</span></a>` : ''}
       ${p.apk ? `<a class="proj-apk" href="${p.apk}" download>⬇ Download APK${p.apkInfo ? ` <small>${p.apkInfo}</small>` : ''}</a>` : ''}
     </div>
     <${p.link?'a':'div'} class="proj-media rv d1"${p.link?` href="${p.link}" target="_blank" rel="noopener" aria-label="Buka ${p.title}"`:''}>${projMedia(p)}</${p.link?'a':'div'}>
