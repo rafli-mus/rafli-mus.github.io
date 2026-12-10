@@ -159,7 +159,7 @@
                         <a href="/demo/eastjava/a/profil/" class="mt-1 block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">Profil & password</a>
                         <a href="/demo/eastjava/g/" class="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">Lihat website</a>
                         <form method="POST" action="/demo/eastjava/a/logout/" class="mt-1 border-t border-slate-100 pt-1">
-                            <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off">                            <button class="w-full rounded-lg px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50">Keluar</button>
+                            <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off">                            <button class="w-full rounded-lg px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50">Keluar</button>
                         </form>
                     </div>
                 </div>
@@ -190,6 +190,51 @@
             <thead><tr><th>Pengguna</th><th>No. HP</th><th>Role</th><th>Pesanan</th><th class="text-right">Total belanja</th><th></th></tr></thead>
             <tbody class="divide-y divide-slate-100">
                                     <tr>
+                        <td><div class="flex items-center gap-3"><span class="size-9 bg-brand-100 text-brand-800 grid shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white">HP</span>
+<div><p class="font-semibold text-slate-900">Homestay Pulau Merah</p><p class="text-xs text-slate-500">mitra-homestay-pulau-merah@eastjava.test</p></div></div></td>
+                        <td>085232780393</td>
+                        <td><span class="chip bg-violet-100 text-violet-800">Mitra</span></td>
+                        <td>0</td>
+                        <td class="text-right font-semibold">Rp 0</td>
+                        <td><div class="flex justify-end gap-2">
+    <a href="/demo/eastjava/a/admin/users/30/edit/" class="btn btn-secondary btn-sm">Edit</a>
+    <form method="POST" action="/demo/eastjava/a/admin/users/30/" data-confirm="Hapus akun Homestay Pulau Merah?">
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+    </form>
+</div>
+</td>
+                    </tr>
+                                    <tr>
+                        <td><div class="flex items-center gap-3"><span class="size-9 bg-amber-100 text-amber-800 grid shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white">GI</span>
+<div><p class="font-semibold text-slate-900">Guide Ijen Banyuwangi</p><p class="text-xs text-slate-500">mitra-guide@eastjava.test</p></div></div></td>
+                        <td>085231733103</td>
+                        <td><span class="chip bg-violet-100 text-violet-800">Mitra</span></td>
+                        <td>0</td>
+                        <td class="text-right font-semibold">Rp 0</td>
+                        <td><div class="flex justify-end gap-2">
+    <a href="/demo/eastjava/a/admin/users/20/edit/" class="btn btn-secondary btn-sm">Edit</a>
+    <form method="POST" action="/demo/eastjava/a/admin/users/20/" data-confirm="Hapus akun Guide Ijen Banyuwangi?">
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+    </form>
+</div>
+</td>
+                    </tr>
+                                    <tr>
+                        <td><div class="flex items-center gap-3"><span class="size-9 bg-violet-100 text-violet-800 grid shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white">GM</span>
+<div><p class="font-semibold text-slate-900">Guide Malang Raya</p><p class="text-xs text-slate-500">mitra-guide-malang@eastjava.test</p></div></div></td>
+                        <td>085231837832</td>
+                        <td><span class="chip bg-violet-100 text-violet-800">Mitra</span></td>
+                        <td>0</td>
+                        <td class="text-right font-semibold">Rp 0</td>
+                        <td><div class="flex justify-end gap-2">
+    <a href="/demo/eastjava/a/admin/users/21/edit/" class="btn btn-secondary btn-sm">Edit</a>
+    <form method="POST" action="/demo/eastjava/a/admin/users/21/" data-confirm="Hapus akun Guide Malang Raya?">
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+    </form>
+</div>
+</td>
+                    </tr>
+                                    <tr>
                         <td><div class="flex items-center gap-3"><span class="size-9 bg-rose-100 text-rose-800 grid shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white">GJ</span>
 <div><p class="font-semibold text-slate-900">Guide Jelajah Jawa Timur</p><p class="text-xs text-slate-500">mitra-guide-jatim@eastjava.test</p></div></div></td>
                         <td>085231942561</td>
@@ -199,7 +244,7 @@
                         <td><div class="flex justify-end gap-2">
     <a href="/demo/eastjava/a/admin/users/22/edit/" class="btn btn-secondary btn-sm">Edit</a>
     <form method="POST" action="/demo/eastjava/a/admin/users/22/" data-confirm="Hapus akun Guide Jelajah Jawa Timur?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
     </form>
 </div>
 </td>
@@ -214,7 +259,7 @@
                         <td><div class="flex justify-end gap-2">
     <a href="/demo/eastjava/a/admin/users/23/edit/" class="btn btn-secondary btn-sm">Edit</a>
     <form method="POST" action="/demo/eastjava/a/admin/users/23/" data-confirm="Hapus akun Penginapan Cemoro Lawang?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
     </form>
 </div>
 </td>
@@ -229,7 +274,7 @@
                         <td><div class="flex justify-end gap-2">
     <a href="/demo/eastjava/a/admin/users/24/edit/" class="btn btn-secondary btn-sm">Edit</a>
     <form method="POST" action="/demo/eastjava/a/admin/users/24/" data-confirm="Hapus akun Villa Kota Batu?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
     </form>
 </div>
 </td>
@@ -244,7 +289,7 @@
                         <td><div class="flex justify-end gap-2">
     <a href="/demo/eastjava/a/admin/users/14/edit/" class="btn btn-secondary btn-sm">Edit</a>
     <form method="POST" action="/demo/eastjava/a/admin/users/14/" data-confirm="Hapus akun Jip Bromo Tengger?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
     </form>
 </div>
 </td>
@@ -259,7 +304,7 @@
                         <td><div class="flex justify-end gap-2">
     <a href="/demo/eastjava/a/admin/users/15/edit/" class="btn btn-secondary btn-sm">Edit</a>
     <form method="POST" action="/demo/eastjava/a/admin/users/15/" data-confirm="Hapus akun Armada Wisata Malang Raya?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
     </form>
 </div>
 </td>
@@ -274,7 +319,7 @@
                         <td><div class="flex justify-end gap-2">
     <a href="/demo/eastjava/a/admin/users/16/edit/" class="btn btn-secondary btn-sm">Edit</a>
     <form method="POST" action="/demo/eastjava/a/admin/users/16/" data-confirm="Hapus akun Armada Wisata Surabaya?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
     </form>
 </div>
 </td>
@@ -289,52 +334,7 @@
                         <td><div class="flex justify-end gap-2">
     <a href="/demo/eastjava/a/admin/users/17/edit/" class="btn btn-secondary btn-sm">Edit</a>
     <form method="POST" action="/demo/eastjava/a/admin/users/17/" data-confirm="Hapus akun Armada Wisata Banyuwangi?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
-    </form>
-</div>
-</td>
-                    </tr>
-                                    <tr>
-                        <td><div class="flex items-center gap-3"><span class="size-9 bg-brand-100 text-brand-800 grid shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white">AW</span>
-<div><p class="font-semibold text-slate-900">Armada Wisata Madiun</p><p class="text-xs text-slate-500">mitra-mobil-mataraman@eastjava.test</p></div></div></td>
-                        <td>085231523645</td>
-                        <td><span class="chip bg-violet-100 text-violet-800">Mitra</span></td>
-                        <td>0</td>
-                        <td class="text-right font-semibold">Rp 0</td>
-                        <td><div class="flex justify-end gap-2">
-    <a href="/demo/eastjava/a/admin/users/18/edit/" class="btn btn-secondary btn-sm">Edit</a>
-    <form method="POST" action="/demo/eastjava/a/admin/users/18/" data-confirm="Hapus akun Armada Wisata Madiun?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
-    </form>
-</div>
-</td>
-                    </tr>
-                                    <tr>
-                        <td><div class="flex items-center gap-3"><span class="size-9 bg-sky-100 text-sky-800 grid shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white">GB</span>
-<div><p class="font-semibold text-slate-900">Guide Bromo Tengger</p><p class="text-xs text-slate-500">mitra-guide-bromo@eastjava.test</p></div></div></td>
-                        <td>085231628374</td>
-                        <td><span class="chip bg-violet-100 text-violet-800">Mitra</span></td>
-                        <td>0</td>
-                        <td class="text-right font-semibold">Rp 0</td>
-                        <td><div class="flex justify-end gap-2">
-    <a href="/demo/eastjava/a/admin/users/19/edit/" class="btn btn-secondary btn-sm">Edit</a>
-    <form method="POST" action="/demo/eastjava/a/admin/users/19/" data-confirm="Hapus akun Guide Bromo Tengger?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
-    </form>
-</div>
-</td>
-                    </tr>
-                                    <tr>
-                        <td><div class="flex items-center gap-3"><span class="size-9 bg-rose-100 text-rose-800 grid shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white">YF</span>
-<div><p class="font-semibold text-slate-900">Yoga Firmansyah</p><p class="text-xs text-slate-500">yoga@eastjava.test</p></div></div></td>
-                        <td>081318888888</td>
-                        <td><span class="chip bg-sky-100 text-sky-800">Wisatawan</span></td>
-                        <td>7</td>
-                        <td class="text-right font-semibold">Rp 7.720.000</td>
-                        <td><div class="flex justify-end gap-2">
-    <a href="/demo/eastjava/a/admin/users/10/edit/" class="btn btn-secondary btn-sm">Edit</a>
-    <form method="POST" action="/demo/eastjava/a/admin/users/10/" data-confirm="Hapus akun Yoga Firmansyah?">
-        <input type="hidden" name="_token" value="tnck2HSPCSKn5FMolud2vmVfotrSkSdjv2plFYlx" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
+        <input type="hidden" name="_token" value="suWiwBt794WzNDUREOPPAfV8W18PV58dJg0aHmEJ" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">        <button class="btn btn-sm border border-rose-200 text-rose-600 hover:bg-rose-50">Hapus</button>
     </form>
 </div>
 </td>
@@ -365,7 +365,7 @@
                         to
                         <span class="font-medium">20</span>
                                         of
-                    <span class="font-medium">32</span>
+                    <span class="font-medium">35</span>
                     results
                 </p>
             </div>
