@@ -10,10 +10,12 @@ function pwInput(name = 'password', label = 'Password', autocomplete = 'new-pass
   return h('label.field', label, h('div', { style: 'position:relative' }, inp, show), name === 'password' && autocomplete === 'new-password' ? [meter, txt] : null);
 }
 const card = (...kids) => h('div.card.auth-card.glow', brand(), ...kids);
+const safeNext = (next) => (next && next.startsWith('/') && !next.startsWith('//') ? next : '');
+const withNext = (path, next) => (safeNext(next) ? `${path}?next=${encodeURIComponent(next)}` : path);
 const afterLogin = (user, next) => {
   S.user = user; S.csrf = null;
   const relang = window.HoWhyI18n && user.locale ? window.HoWhyI18n.set(user.locale, { reload: false, source: 'account' }) : false;
-  const safe = next && next.startsWith('/') && !next.startsWith('//') ? next : '';
+  const safe = safeNext(next);
   if ((user.permissions || []).includes('dashboard.admin')) { // akun admin khusus panel admin
     sessionStorage.setItem('howhy.adminWelcome', '1');
     navigate(safe.startsWith('/admin') ? safe : '/admin', { replace: true }); return;
@@ -58,10 +60,11 @@ export async function login(ctx) {
   // /login?admin: jalan masuk admin dengan password (tidak ditampilkan ke pengguna)
   if (ctx.query.admin !== undefined) { setTimeout(() => form.email.focus(), 50); return card(h('h2', 'Masuk admin'), h('p.sub', 'Masuk dengan email dan password akun admin.'), form); }
   return card(h('h2', 'Selamat datang kembali'), h('p.sub', 'Masuk untuk melanjutkan ke HoWhy.'), oauthButtons(ctx.query.next), emailOn() ? emailToggle('Masuk dengan email', form) : null,
-    h('p.center.small.muted', { style: 'margin:18px 0 0' }, 'Belum punya akun? ', h('a', { href: '/register', 'data-link': '' }, 'Daftar gratis')));
+    h('p.center.small.muted', { style: 'margin:18px 0 0' }, 'Belum punya akun? ', h('a', { href: withNext('/register', ctx.query.next), 'data-link': '' }, 'Daftar gratis')));
 }
 
-export async function register() {
+export async function register(ctx = { query: {} }) {
+  const next = safeNext(ctx.query?.next);
   if (S.settings['security.registration_open'] === 'false') return card(h('h2', 'Pendaftaran ditutup'), h('p.sub', 'Pendaftaran akun baru sedang tidak dibuka. Silakan coba lagi nanti.'), h('a.btn.block', { href: '/login', 'data-link': '' }, 'Masuk'));
   const box = h('div');
   const form = h('form.col', { novalidate: true },
@@ -77,14 +80,14 @@ export async function register() {
         const r = await POST('/auth/login', { email: f.email, password: f.password });
         S.user = r.user; S.csrf = null;
         box.replaceChildren(h('div.center', h('div', { style: 'font-size:46px' }, '✉'), h('h2', 'Cek email Anda'), h('p.muted', `Kami mengirim tautan verifikasi ke ${f.email}. Verifikasi diperlukan untuk memakai fitur AI.`),
-          h('button.btn.primary.block', { onclick: () => navigate('/onboarding', { replace: true }) }, 'Lanjutkan'),
+          h('button.btn.primary.block', { onclick: () => navigate(withNext('/onboarding', next), { replace: true }) }, 'Lanjutkan'),
           h('button.btn.ghost.block', { style: 'margin-top:8px', onclick: async (ev) => { ev.target.disabled = true; try { await POST('/auth/resend-verification'); toast('Email verifikasi dikirim ulang.'); } catch (er) { fail(er); } setTimeout(() => { ev.target.disabled = false; }, 30000); } }, 'Kirim ulang email')));
       } catch (er) { formError(form, er); }
     }); });
-  box.append(h('h2', 'Buat akun gratis'), h('p.sub', 'Mulai dalam hitungan detik. Tanpa kartu kredit.'), oauthButtons(),
+  box.append(h('h2', 'Buat akun gratis'), h('p.sub', 'Mulai dalam hitungan detik. Tanpa kartu kredit.'), oauthButtons(next),
     h('p.xs.faint.center', { style: 'margin:10px 0 0' }, 'Dengan melanjutkan, kamu setuju dengan ', h('a', { href: '/terms', target: '_blank' }, 'Syarat & Ketentuan'), ' dan ', h('a', { href: '/privacy', target: '_blank' }, 'Kebijakan Privasi'), '.'),
     emailOn() ? emailToggle('Daftar dengan email', form) : null,
-    h('p.center.small.muted', { style: 'margin:18px 0 0' }, 'Sudah punya akun? ', h('a', { href: '/login', 'data-link': '' }, 'Masuk')));
+    h('p.center.small.muted', { style: 'margin:18px 0 0' }, 'Sudah punya akun? ', h('a', { href: withNext('/login', next), 'data-link': '' }, 'Masuk')));
   return card(box);
 }
 
@@ -118,11 +121,12 @@ export async function verify(ctx) {
   return card(box);
 }
 
-export async function onboarding() {
+export async function onboarding(ctx = { query: {} }) {
+  const next = safeNext(ctx.query?.next);
   const goals = ['Menulis & konten', 'Coding', 'Riset & belajar', 'Analisis dokumen', 'Terjemahan', 'Asisten suara'];
   const picked = new Set(); let step = 0;
   const box = h('div'); const draw = () => {
-    const finish = async (btn) => busy(btn, async () => { try { await PATCH('/account/profile', { bio: picked.size ? `Minat: ${[...picked].join(', ')}` : null }); await POST('/account/onboarding/complete'); S.user.onboardingCompleted = true; navigate('/app/chat', { replace: true }); } catch (er) { fail(er); } });
+    const finish = async (btn) => busy(btn, async () => { try { await PATCH('/account/profile', { bio: picked.size ? `Minat: ${[...picked].join(', ')}` : null }); await POST('/account/onboarding/complete'); S.user.onboardingCompleted = true; navigate(next || '/app/chat', { replace: true }); } catch (er) { fail(er); } });
     const steps = [
       [h('h2', `Halo, ${S.user.name.split(' ')[0]}! 👋`), h('p.sub', 'Selamat datang di HoWhy AI. Mari siapkan workspace Anda dalam 2 langkah singkat.'), h('button.btn.primary.block', { onclick: () => { step = 1; draw(); } }, 'Mulai')],
       [h('h2', 'Apa yang ingin Anda kerjakan?'), h('p.sub', 'Pilih satu atau lebih. Anda bisa mengubahnya kapan saja di Profile Settings.'),

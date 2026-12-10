@@ -1,7 +1,9 @@
 // AI Chat: conversation list, streaming replies (SSE), markdown, model/mode controls, attachments, stop/regenerate/edit/export.
-import { S, h, GET, POST, PATCH, DEL, api, stream, MODE_LABEL, toast, fail, modal, confirmDialog, promptDialog, navigate, onLeave, skeleton, errorState, debounce, copyText, download, bytes, initials, qs, menu, logout, canAdmin, toggleTheme, avatar, mustVerify, verifyBanner, verifyWarn } from '../core.js';
+import { S, h, GET, POST, PATCH, DEL, api, stream, MODE_LABEL, toast, fail, modal, confirmDialog, promptDialog, navigate, onLeave, skeleton, errorState, debounce, copyText, download, bytes, initials, qs, menu, logout, canAdmin, toggleTheme, avatar, mustVerify, verifyBanner, verifyWarn, productSwitcher } from '../core.js';
 import { mdEl, setMd } from '../md.js';
-import { } from './public.js';
+import { TOOLS } from './public.js';
+// Kartu AI Tools: id preset → judul & ikon untuk chip alat aktif (hologram dibuka di halamannya sendiri).
+const PRESETS = new Map(TOOLS.filter((x) => x[6] && x[0] !== 'voice').map((x) => [x[6], { icon: x[1], title: x[2] }]));
 
 const SUGGEST = [['Bagaimana cara kerja internet?', 'Bagaimana cara kerja internet? Jelaskan dengan analogi sederhana.'], ['Kenapa langit berwarna biru?', 'Kenapa langit berwarna biru? Jelaskan singkat.'], ['Bagaimana menulis email profesional?', 'Bagaimana cara menulis email profesional untuk minta perpanjangan deadline? Beri contoh.'], ['Kenapa kode saya error?', 'Kenapa async function saya mengembalikan Promise pending?']];
 
@@ -40,7 +42,7 @@ export async function chatPage(ctx) {
     h('div.side-brand', h('a', { href: S.user ? '/app/chat' : '/', 'data-link': '', class: 'brand' }, h('img', { src: logo, alt: '' }), h('span', (S.settings['platform.name'] || 'HoWhy AI').split(' ')[0]))),
     h('div.side-nav', h('button.side-link.new', { type: 'button', onclick: () => newChat() }, ico('edit'), 'Percakapan baru'),
       h('button.side-link', { type: 'button', onclick: () => { searchIn.hidden = !searchIn.hidden; if (!searchIn.hidden) searchIn.focus(); else if (st.listQ) { searchIn.value = ''; st.listQ = ''; loadList(); } } }, ico('search'), 'Cari'), searchIn,
-      link('/hologram', 'holo', 'Hologram', false), link('/app/projects', 'folder', 'Proyek'), link('/app/files', 'file', 'File')),
+      guest ? null : h('div.side-prod', productSwitcher({ current: 'chat', align: 'left' }), h('span.small.muted', 'Produk HoWhy')), link('/hologram', 'holo', 'Hologram', false), link('/app/scholar', 'edit', 'Scholar'), link('/app/projects', 'folder', 'Proyek'), link('/app/files', 'file', 'File')),
     h('div.side-label', 'Terbaru'), list, h('div.side-foot', userBtn));
   const scrim = h('div.scrim.hidden', { style: 'z-index:57', onclick: () => toggleSide(false) });
   const toggleSide = (o) => { side.classList.toggle('open', o); scrim.classList.toggle('hidden', !o); };
@@ -80,7 +82,7 @@ export async function chatPage(ctx) {
         h('button', { title: 'Arsipkan', onclick: async (e) => { e.stopPropagation(); await PATCH(`/chat/conversations/${c.id}`, { isArchived: true }).catch(fail); if (c.id === st.convId) newChat(); else loadList(); } }, '▣'),
         h('button', { title: 'Hapus', onclick: async (e) => { e.stopPropagation(); if (await confirmDialog({ title: 'Hapus percakapan?', message: `"${c.title}" akan dihapus permanen.`, danger: true, confirmLabel: 'Hapus' })) { await DEL(`/chat/conversations/${c.id}`).catch(fail); if (c.id === st.convId) newChat(); else loadList(); } } }, '🗑')))) : h('p.small.faint.center', { style: 'padding:20px' }, st.listQ ? 'Tidak ada hasil' : 'Belum ada percakapan'));
   }
-  const pushUrl = (id) => history.replaceState({}, '', id ? `/app/chat/${id}` : '/app/chat');
+  const pushUrl = (id) => HW.go(id ? `/app/chat/${id}` : '/app/chat', true);
 
   function drawHead() {
     head.replaceChildren(h('button.btn.ghost.icon.side-toggle', { 'aria-label': 'Daftar percakapan', onclick: () => toggleSide(true) }, '☰'), h('b.grow', { style: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:80px' }, st.convId ? (st.conv?.title || 'Percakapan baru') : ''),
@@ -111,8 +113,9 @@ export async function chatPage(ctx) {
     st.toolsDrawn = true;
     plusHost.replaceChildren(h('button.btn.ghost.icon.plus', { type: 'button', title: 'Lampirkan file', 'aria-label': 'Lampirkan file', onclick: () => (guest ? navigate(`/login?next=${encodeURIComponent('/app/chat')}`) : fileIn.click()) }, '+'), fileIn);
     tools.replaceChildren(guest ? '' : h('span.brain-pill', 'HoWhy Otomatis'), sendBtn);
+    const presetChip = st.preset && PRESETS.has(st.preset) ? h('button.chip.tog.on', { type: 'button', title: 'Alat aktif — klik untuk kembali ke HoWhy Otomatis', onclick: () => { st.preset = null; drawTools(); } }, `${PRESETS.get(st.preset).icon} ${PRESETS.get(st.preset).title} ✕`) : null;
     const modeChip = st.mode !== 'auto' ? h('button.chip.tog.on', { type: 'button', title: 'Klik untuk kembali ke mode otomatis', onclick: () => { st.mode = 'auto'; drawTools(); } }, `${MODE_LABEL[st.mode] || st.mode} ✕`) : null;
-    if (guest) subRow.replaceChildren(); else subRow.replaceChildren(...[...(S.caps?.search ? [tog('◎ Web', 'webSearch', ws, 'Cari di web dan sertakan sumber'), tog('◇ Riset', 'deepResearch', dr, 'Riset mendalam dengan sumber bernomor')] : []), S.caps?.image ? tog('▧ Gambar', 'imageGen', ent?.image_generation, 'Buat gambar dari tulisanmu') : null, modeChip].filter(Boolean));
+    if (guest) subRow.replaceChildren(); else subRow.replaceChildren(...[...(S.caps?.search ? [tog('◎ Web', 'webSearch', ws, 'Cari di web dan sertakan sumber'), tog('◇ Riset', 'deepResearch', dr, 'Riset mendalam dengan sumber bernomor')] : []), S.caps?.image ? tog('▧ Gambar', 'imageGen', ent?.image_generation, 'Buat gambar dari tulisanmu') : null, presetChip, modeChip].filter(Boolean));
     sendBtn.textContent = st.sending ? '■' : '➤'; sendBtn.title = st.sending ? 'Hentikan' : 'Kirim'; sendBtn.setAttribute('aria-label', sendBtn.title);
     chips.replaceChildren(...st.files.map((f, i) => h('span.chip', f.status === 'uploading' ? h('span.spinner') : '📄', ` ${f.name} `, h('span.faint', bytes(f.size || 0)), h('button', { 'aria-label': 'Hapus lampiran', onclick: () => { st.files.splice(i, 1); drawTools(); } }, '✕'))));
   }
@@ -138,9 +141,22 @@ export async function chatPage(ctx) {
     const meta = m.meta || {}; const shown = cleanVoice(m.content);
     const fileUrl = meta.image ? `/api/v1/workspace/files/${encodeURIComponent(meta.image.id)}/download` : null;
     const md = meta.image ? h('a', { href: `${fileUrl}?inline=1`, target: '_blank', rel: 'noopener' }, h('img.gen-img', { src: `${fileUrl}?inline=1`, alt: 'Gambar buatan AI', loading: 'lazy' })) : mdEl(shown);
+    const last = i === st.messages.length - 1; const real = typeof m.id === 'number';
+    // Penilaian jawaban: klik lagi untuk membatalkan.
+    const rate = (v) => async (e) => { const next = m.rating === v ? 0 : v; try { await POST(`/chat/messages/${m.id}/feedback`, { rating: next }); m.rating = next || undefined; e.target.closest('.tools').querySelectorAll('.rate').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === m.rating)); if (next) toast(next > 0 ? 'Terima kasih atas penilaiannya' : 'Terima kasih, masukanmu kami catat'); } catch (er) { fail(er); } };
+    const check = meta.verification?.selfCheck;
     return h('div.msg.assistant', { 'data-id': m.id }, h('div.av', 'A'), h('div.body', meta.tool ? toolTag(meta.tool) : null, md, m.status === 'stopped' ? h('div.xs.faint', '— dihentikan —') : null,
       meta.sources?.length ? h('div.sources', meta.sources.map((s, n) => h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer nofollow', title: s.title }, `[${n + 1}] ${s.title || s.url}`))) : null,
-      h('div.tools', meta.image ? h('a', { href: fileUrl, download: meta.image.name }, h('button', { type: 'button' }, 'Unduh')) : h('button', { onclick: () => copyText(shown) }, 'Salin'), meta.image ? null : h('button', { onclick: () => openCanvas(shown) }, 'Kanvas'), i === st.messages.length - 1 ? h('button', { disabled: st.sending, onclick: regenerate }, 'Buat ulang') : null),
+      check?.ok === false && check.issues?.length ? h('div.xs.faint.check-note', { role: 'note' }, 'Pemeriksaan otomatis menemukan kemungkinan masalah: ', check.issues.join('; ')) : null,
+      // Cek Fakta: vonis yang tidak didukung sumber bernomor ditandai jelas (teks jawaban tidak diubah).
+      meta.factCheck ? h('div.xs.check-note', { role: 'note' }, meta.factCheck.verdict ? `Vonis: ${meta.factCheck.verdict}` : 'Vonis tidak terbaca',
+        meta.factCheck.supported ? ` · didukung ${meta.factCheck.cited.length} sumber` : ' · ⚠ belum didukung sumber yang valid', meta.factCheck.searched ? '' : ' · tanpa pencarian web') : null,
+      // Usulan memori dari jawaban: tidak pernah disimpan tanpa persetujuan pengguna.
+      meta.memoryProposals?.length ? h('div.mem-proposals', meta.memoryProposals.map((p) => { const row = h('div.mem-prop', h('span.small', `Ingat: “${p}”?`), h('button.btn.ghost.sm', { type: 'button', onclick: async () => { try { await POST('/workspace/memories', { content: p, ...(st.convId ? { conversationId: st.convId } : {}) }); row.replaceChildren(h('span.small.muted', 'Disimpan ke memori ✓')); } catch (er) { fail(er); } } }, 'Simpan'), h('button.btn.ghost.sm', { type: 'button', onclick: () => row.remove() }, 'Abaikan')); return row; })) : null,
+      h('div.tools', meta.image ? h('a', { href: fileUrl, download: meta.image.name }, h('button', { type: 'button' }, 'Unduh')) : h('button', { onclick: () => copyText(shown) }, 'Salin'), meta.image ? null : h('button', { onclick: () => openCanvas(shown) }, 'Kanvas'), last ? h('button', { disabled: st.sending, onclick: regenerate }, 'Buat ulang') : null,
+        real ? h('button.rate', { type: 'button', class: m.rating === 1 ? 'rate on' : 'rate', 'data-v': '1', title: 'Jawaban membantu', 'aria-label': 'Jawaban membantu', onclick: rate(1) }, '👍') : null,
+        real ? h('button.rate', { type: 'button', class: m.rating === -1 ? 'rate on' : 'rate', 'data-v': '-1', title: 'Jawaban kurang membantu', 'aria-label': 'Jawaban kurang membantu', onclick: rate(-1) }, '👎') : null),
+      last && meta.suggestions?.length ? h('div.follow-ups', meta.suggestions.map((q) => h('button.chip', { type: 'button', disabled: st.sending, onclick: () => { ta.value = q; grow(); send(); } }, q))) : null,
       (m.tokensIn || m.tokensOut) ? h('div.meta', `HoWhy${LEVEL_LABEL[meta.brain?.level] ? ` · ${LEVEL_LABEL[meta.brain.level]}` : ''}`) : null));
   }
   function drawMessages() {
@@ -162,7 +178,7 @@ export async function chatPage(ctx) {
       drawHead(); drawTools(); drawMessages(); scroll(true);
     } catch (e) { msgsIn.replaceChildren(errorState(e, () => open(id))); if (e.status === 404) { st.convId = null; pushUrl(null); } }
   }
-  function newChat() { if (st.sending) { toast('Tunggu balasan selesai atau hentikan dulu.', 'warn'); return; } st.convId = null; st.conv = null; st.mode = 'auto'; st.messages = []; st.files = []; pushUrl(null); drawHead(); drawTools(); drawMessages(); drawList(); toggleSide(false); ta.focus(); }
+  function newChat() { if (st.sending) { toast('Tunggu balasan selesai atau hentikan dulu.', 'warn'); return; } st.convId = null; st.conv = null; st.mode = 'auto'; st.preset = null; st.messages = []; st.files = []; pushUrl(null); drawHead(); drawTools(); drawMessages(); drawList(); toggleSide(false); ta.focus(); }
 
   async function ensureConv() {
     if (st.convId) return st.convId;
@@ -175,7 +191,12 @@ export async function chatPage(ctx) {
   async function run(path, body, { userText, optimistic = true, replaceFrom } = {}) {
     st.sending = true; st.abort = new AbortController(); root.classList.add('thinking');
     let aNode; let aMd; let text = ''; let raf = 0; let status = null; let sources = null; let finished = false; let failure = null;
-    const showFail = (node) => { failure = node; aMd.replaceWith(node); };
+    const retryable = (code) => !['quota_exceeded', 'feature_unavailable', 'model_locked', 'email_unverified', 'validation', 'bad_request', 'not_found', 'busy'].includes(code);
+    // Galat 'network' = permintaan tidak sampai ke server, jadi pesannya belum tersimpan: Coba lagi mengirim ulang permintaan yang
+    // sama persis. Tanpa ini, regenerate menjawab ulang pesan SEBELUMNYA dan pertanyaan pengguna hilang (uji antarmuka S6, 12 Nov 2026).
+    const again = (code) => (code === 'network' ? () => run(path, body, { userText, optimistic: !st.messages.some((m) => m.id === 'tmp-u'), replaceFrom }) : retry);
+    const withRetry = (node, code) => (retryable(code) ? h('div', node, h('button.btn.ghost.sm', { type: 'button', style: 'margin-top:8px', onclick: (e) => { e.target.closest('.msg')?.remove(); again(code)(); } }, 'Coba lagi')) : node);
+    const showFail = (node, code) => { failure = withRetry(node, code); aMd.replaceWith(failure); };
     if (optimistic && userText != null) { if (!st.messages.length) { msgsIn.replaceChildren(); root.classList.remove('is-empty'); } st.messages.push({ id: 'tmp-u', role: 'user', content: userText, attachments: st.files.filter((f) => f.id).map((f) => ({ name: f.name })), meta: {} }); msgsIn.append(msgNode(st.messages.at(-1), st.messages.length - 1)); }
     aMd = mdEl(''); const stat = h('div.small.muted', h('span.typing', h('i'), h('i'), h('i')));
     aNode = h('div.msg.assistant', h('div.av', 'A'), h('div.body', stat, aMd)); msgsIn.append(aNode); scroll(true); setSending(true);
@@ -185,14 +206,16 @@ export async function chatPage(ctx) {
         start: (d) => { if (d.conversationId && !st.convId) st.convId = d.conversationId; if (d.tool) aNode.querySelector('.body').prepend(toolTag(d.tool)); },
         status: (d) => { status = d.text; stat.replaceChildren(h('span.typing', h('i'), h('i'), h('i')), ` ${status}`); },
         sources: (d) => { sources = d.sources; },
+        tool: (d) => { const label = { web_search: 'Mencari di web', read_url: 'Membaca link', calc: 'Menghitung', read_document: 'Membaca dokumen', table_stats: 'Menghitung tabel', remember: 'Mencatat usulan memori' }[d.name] || 'Memakai alat'; if (!text) stat.replaceChildren(h('span.typing', h('i'), h('i'), h('i')), ` ${label}${d.status === 'error' ? ' (gagal, lanjut)' : ''}…`); },
+        fallback: (d) => { if (!text) stat.replaceChildren(h('span.typing', h('i'), h('i'), h('i')), ` Beralih ke ${d.to}…`); },
         delta: (d) => { if (!text) stat.remove(); text += d.text; if (!raf) raf = requestAnimationFrame(paint); },
         done: () => { finished = true; }, stopped: () => { finished = true; },
-        error: (d) => { finished = true; stat.remove(); showFail(h('div.alert.bad', { role: 'alert' }, d.message || 'Terjadi kesalahan', d.details?.upgrade ? [' ', h('a', { href: '/app/subscription', 'data-link': '' }, 'Upgrade →')] : null)); },
+        error: (d) => { finished = true; stat.remove(); showFail(h('div.alert.bad', { role: 'alert' }, d.message || 'Terjadi kesalahan', d.details?.upgrade ? [' ', h('a', { href: '/app/subscription', 'data-link': '' }, 'Upgrade →')] : null), d.code); },
       }, st.abort.signal);
     } catch (e) {
       stat.remove();
       if (e.code === 'email_unverified') { if (S.user) S.user.mustVerify = true; verifyWarn(); }
-      if (e.name !== 'AbortError') { showFail(h('div.alert.bad', { role: 'alert' }, e.message, e.details?.upgrade || e.code === 'quota_exceeded' || e.code === 'feature_unavailable' ? [' ', h('a', { href: '/app/subscription', 'data-link': '' }, 'Upgrade paket →')] : null)); if (e.status === 401) return; }
+      if (e.name !== 'AbortError') { showFail(h('div.alert.bad', { role: 'alert' }, e.message, e.details?.upgrade || e.code === 'quota_exceeded' || e.code === 'feature_unavailable' ? [' ', h('a', { href: '/app/subscription', 'data-link': '' }, 'Upgrade paket →')] : null), e.code); if (e.status === 401) return; }
     } finally {
       if (raf) cancelAnimationFrame(raf); if (text) setMd(aMd, text); root.classList.remove('thinking');
       st.sending = false; st.abort = null; void finished; void sources; void replaceFrom;
@@ -213,12 +236,14 @@ export async function chatPage(ctx) {
     if (st.files.some((f) => f.status === 'uploading')) { toast('Tunggu upload selesai.', 'warn'); return; }
     if (!st.modelId) { toast('Belum ada model AI yang tersedia. Hubungi admin.', 'err'); return; }
     let id; try { id = await ensureConv(); } catch (e) { fail(e); return; }
-    const body = { content, temperature: st.temperature, mode: sendMode(), ...(st.imageGen ? { imageGen: true } : {}), ...(st.webSearch ? { webSearch: true } : {}), ...(st.deepResearch ? { deepResearch: true } : {}), ...(st.files.length ? { fileIds: st.files.filter((f) => f.id).map((f) => f.id) } : {}) };
+    const body = { content, temperature: st.temperature, mode: sendMode(), ...(st.imageGen ? { imageGen: true } : {}), ...(st.webSearch ? { webSearch: true } : {}), ...(st.deepResearch ? { deepResearch: true } : {}), ...(st.preset ? { preset: st.preset } : {}), ...(st.files.length ? { fileIds: st.files.filter((f) => f.id).map((f) => f.id) } : {}) };
     const files = st.files; st.files = []; st.imageGen = false; ta.value = ''; grow(); if (!st.conv?.title || st.conv.title === 'Percakapan baru') { /* title is generated server-side after first message */ }
     drawHead(); await run(`/chat/conversations/${id}/messages`, body, { userText: content || `(${files.length} file)` });
   }
   async function stop() { try { if (st.convId) await POST(`/chat/conversations/${st.convId}/stop`); } catch { /* ignore */ } setTimeout(() => st.abort?.abort(), 1500); }
-  async function regenerate() { if (st.sending) return; const last = st.messages.pop(); drawMessages(); await run(`/chat/conversations/${st.convId}/regenerate`, { temperature: st.temperature, mode: sendMode(), ...(last?.meta?.image ? { imageGen: true } : {}) }, { optimistic: false }); }
+  async function regenerate() { if (st.sending) return; const last = st.messages.pop(); drawMessages(); await run(`/chat/conversations/${st.convId}/regenerate`, { temperature: st.temperature, mode: sendMode(), ...(last?.meta?.image ? { imageGen: true } : {}), ...(st.preset ? { preset: st.preset } : {}) }, { optimistic: false }); }
+  // Coba lagi setelah gagal: pesan pengguna sudah tersimpan, jadi cukup minta jawaban ulang tanpa menghapus apa pun di layar.
+  async function retry() { if (st.sending || !st.convId) return; await run(`/chat/conversations/${st.convId}/regenerate`, { temperature: st.temperature, mode: sendMode(), ...(st.preset ? { preset: st.preset } : {}) }, { optimistic: false }); }
   async function editMsg(m) {
     const v = await promptDialog({ title: 'Edit pesan', label: 'Pesan akan dikirim ulang dan balasan sesudahnya diganti', value: m.content, multiline: true, confirmLabel: 'Kirim ulang' }); if (!v) return;
     const idx = st.messages.findIndex((x) => x.id === m.id); st.messages = st.messages.slice(0, idx); drawMessages();
@@ -245,7 +270,7 @@ export async function chatPage(ctx) {
   // ----- boot
   drawHead(); drawTools(); drawMessages(); if (guest) list.replaceChildren(h('p.small.faint', { style: 'padding:10px' }, 'Riwayat chat muncul setelah masuk.')); else loadList();
   if (st.convId) open(st.convId);
-  else if (ctx.query.prompt) { ta.value = ctx.query.prompt; grow(); applyTool(ctx.query.tool); }
+  else if (ctx.query.prompt) { ta.value = ctx.query.prompt; grow(); applyTool(ctx.query.tool); if (!guest && PRESETS.has(ctx.query.preset)) { st.preset = ctx.query.preset; drawTools(); } }
   setTimeout(() => { grow(); ta.focus(); }, 50); // tinggi baru bisa dihitung setelah halaman terpasang
   onLeave(() => { if (st.sending) st.abort?.abort(); });
   ctx.keepScroll = true;

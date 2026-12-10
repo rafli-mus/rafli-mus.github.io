@@ -58,6 +58,7 @@ export const PLAN_LABEL = { FREE: 'Free', PRO: 'Pro', PREMIUM: 'Premium', ULTRA:
 export const FEATURE_LABEL = {
   chat_messages: 'Pesan AI Chat', file_uploads: 'Upload file', memory_items: 'Memory', tts_chars: 'Suara hologram (karakter)', document_analysis: 'Analisis PDF/dokumen',
   deep_research: 'Deep Research', web_search: 'Pencarian web', priority_queue: 'Antrian prioritas', image_understanding: 'Analisis gambar', byok: 'API key sendiri (BYOK)', projects: 'Project Workspace', image_generation: 'Buat gambar', code_tokens: 'HoWhy Code (token)', smart_messages: 'Jawaban Pintar', deep_messages: 'Jawaban Mendalam',
+  scholar_ai: 'HoWhy Scholar (aksi AI)', reference_lookups: 'Cek & cari referensi', scholar_projects: 'Proyek Scholar', desktop_turns: 'Hologram Desktop (langkah AI)',
 };
 export const PERIOD_LABEL = { day: 'per hari', month: 'per bulan', total: 'total' };
 export const MODE_LABEL = { chat: 'AI Chat', writing: 'Writing Assistant', coding: 'Coding Assistant', translate: 'Translation', summarize: 'Summarizer', document: 'Document Analyzer', research: 'Deep Research' };
@@ -76,10 +77,16 @@ export class ApiError extends Error {
     super(msg); this.status = status; this.code = (e && e.code) || body?.code || 'error'; this.details = (e && e.details) || body?.details || null; this.fields = (e && e.fields) || null;
   }
 }
+// Galat jaringan (offline, server mati) → pesan yang bisa dibaca pengguna, bukan "Failed to fetch" mentah dari browser.
+// Ditemukan di uji antarmuka S6 (12 Nov 2026). Pembatalan (AbortError, tombol berhenti) tetap diteruskan apa adanya.
+// code 'network' = permintaan tidak pernah sampai ke server (pesan belum tersimpan); 'network_stream' = putus di tengah jawaban.
+const netError = (e, message = 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.', code = 'network') => (e?.name === 'AbortError' || e instanceof ApiError ? e : new ApiError(0, { error: { code, message } }));
 async function ensureCsrf(force) {
   if (S.csrf && !force) return S.csrf;
-  const r = await fetch('/api/v1/auth/csrf', { credentials: 'same-origin' });
-  S.csrf = (await r.json()).csrfToken; return S.csrf;
+  try {
+    const r = await fetch('/api/v1/auth/csrf', { credentials: 'same-origin' });
+    S.csrf = (await r.json()).csrfToken; return S.csrf;
+  } catch (e) { throw netError(e); }
 }
 export async function api(method, path, body, opts = {}) {
   const url = path.startsWith('/') ? `/api/v1${path}` : path;
@@ -111,8 +118,11 @@ export const qs = (o) => { const p = new URLSearchParams(); for (const [k, v] of
 // Streams a chat reply (Server-Sent Events over fetch POST). Calls on[event](data). Resolves when the stream ends.
 export async function stream(path, body, on, signal) {
   const token = await ensureCsrf();
-  const res = await fetch(`/api/v1${path}`, { method: 'POST', credentials: 'same-origin', signal,
-    headers: { 'content-type': 'application/json', accept: 'text/event-stream', 'x-csrf-token': token }, body: JSON.stringify(body) });
+  let res;
+  try {
+    res = await fetch(`/api/v1${path}`, { method: 'POST', credentials: 'same-origin', signal,
+      headers: { 'content-type': 'application/json', accept: 'text/event-stream', 'x-csrf-token': token }, body: JSON.stringify(body) });
+  } catch (e) { throw netError(e); }
   if (!res.ok || !(res.headers.get('content-type') || '').includes('text/event-stream')) {
     let data = null; try { data = await res.json(); } catch { /* empty */ }
     if (res.status === 401 && S.user) { S.user = null; navigate('/login', { replace: true }); }
@@ -120,7 +130,9 @@ export async function stream(path, body, on, signal) {
   }
   const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '';
   for (;;) {
-    const { done, value } = await reader.read(); if (done) break;
+    let rd;
+    try { rd = await reader.read(); } catch (e) { throw netError(e, 'Koneksi terputus saat menerima jawaban. Periksa internet Anda lalu coba lagi.', 'network_stream'); }
+    const { done, value } = rd; if (done) break;
     buf += dec.decode(value, { stream: true });
     let i;
     while ((i = buf.indexOf('\n\n')) >= 0) {
@@ -266,17 +278,20 @@ export async function renderRoute() {
   let hit = null;
   for (const r of routes) { const m = r.re.exec(path); if (m) { hit = { r, params: Object.fromEntries(r.keys.map((k, i) => [k, m[i + 1] ? decodeURIComponent(m[i + 1]) : undefined])) }; break; } }
   if (!hit) hit = { r: routes.find((x) => x.opts.notFound), params: {} };
-  const { r, params } = hit; const o = r.opts;
+  const { r, params } = hit; const o = { ...r.opts };
+  // layout boleh berupa fungsi (mis. Scholar: tamu → layout situs publik, pengguna login → layout aplikasi)
+  if (typeof o.layout === 'function') o.layout = o.layout();
   if (o.auth && !S.user) { navigate(`/login?next=${encodeURIComponent(path + HW.search())}`, { replace: true }); return; }
   // HoWhy Code boleh dipakai admin, halamannya ada di dalam panel admin
   if (S.user && can('dashboard.admin') && path === '/app/code') { navigate(`/admin/code${HW.search()}`, { replace: true }); return; }
+  if (S.user && can('dashboard.admin') && path === '/app/desktop') { navigate(`/admin/desktop${HW.search()}`, { replace: true }); return; }
   // Akun admin khusus panel admin: fitur pengguna (chat, dashboard, onboarding) dialihkan ke /admin
   if (S.user && can('dashboard.admin') && (path === '/app' || path.startsWith('/app/') || path === '/onboarding')) { navigate('/admin', { replace: true }); return; }
   // Pengguna yang sudah login tetap di dalam aplikasi; halaman publik baru bisa dibuka setelah keluar (kecuali halaman legal)
   if (S.user && !can('dashboard.admin') && (o.layout || 'site') === 'site' && !o.notFound && !/^\/(terms|privacy|p\/|hologram)/.test(path)) { navigate('/app/chat', { replace: true }); return; }
   if (o.guest && S.user) { navigate(query.next && query.next.startsWith('/') && !query.next.startsWith('//') ? query.next : '/app', { replace: true }); return; }
   if (o.perm && !(S.user?.permissions || []).includes(o.perm)) { toast('Anda tidak memiliki akses ke halaman itu.', 'err'); navigate('/app', { replace: true }); return; }
-  if (o.auth && S.user && !S.user.onboardingCompleted && !o.skipOnboarding && !path.startsWith('/admin')) { navigate('/onboarding', { replace: true }); return; }
+  if ((o.auth || o.guestOk) && S.user && !S.user.onboardingCompleted && !o.skipOnboarding && !path.startsWith('/admin')) { navigate('/onboarding', { replace: true }); return; }
   current.cleanups.forEach((f) => { try { f(); } catch { /* ignore */ } }); current.cleanups = [];
   const layoutName = o.layout || 'site';
   const ctx = { params, query, path, setTitle: (t) => { document.title = t ? `${t} — ${S.settings['platform.name'] || 'HoWhy AI'}` : (S.settings['platform.name'] || 'HoWhy AI'); layouts[layoutName]?.title?.(t); } };
@@ -320,4 +335,28 @@ export async function logout() {
   S.user = null; S.csrf = null;
   if (window.HoWhyI18n?.signedOut()) { HW.hard('/'); return; } // kembali ke bahasa tamu
   navigate('/'); toast('Anda telah keluar.');
+}
+
+// ---------------------------------------------------------------- Product Switcher (Phase 6 final)
+// Status produk diambil dari server (/me/products): aktif, terkunci paket, dinonaktifkan admin, atau belum tersedia.
+const PRODUCT_ICON = { chat: '✦', scholar: '✎', hologram: '◉', desktop: '▣', code: '⌘' };
+const PRODUCT_NOTE = { locked: 'Terkunci', disabled: 'Dinonaktifkan', unavailable: 'Belum tersedia' };
+export function productSwitcher({ current = '', align = 'right' } = {}) {
+  const pop = h(`div.prod-pop.hidden${align === 'left' ? '.left' : ''}`, { role: 'menu', 'aria-label': 'Produk HoWhy' });
+  const btn = h('button.btn.ghost.icon.prod-btn', { type: 'button', 'aria-label': 'Pindah produk', title: 'Produk HoWhy', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, '▦');
+  const wrap = h('div.prod-sw', btn, pop);
+  let loaded = false;
+  const render = (products) => { const cur = typeof current === 'function' ? current() : current; pop.replaceChildren(h('div.prod-h', 'Produk HoWhy'), ...products.map((p) => {
+    const usable = p.status === 'active' || p.status === 'locked';
+    const attrs = { role: 'menuitem', class: `prod-item${p.key === cur ? ' on' : ''}${usable ? '' : ' off'}`, ...(usable ? { href: p.href, ...(p.spa === false ? {} : { 'data-link': '' }) } : { 'aria-disabled': 'true', tabindex: '-1' }) };
+    return h(usable ? 'a' : 'div', attrs, h('b.prod-ic', PRODUCT_ICON[p.key] || '•'), h('span.prod-n', p.name, p.note ? h('small', p.note) : null),
+      p.status !== 'active' ? h('span.badge', PRODUCT_NOTE[p.status] || p.status) : p.key === cur ? h('span.badge.ok', 'Di sini') : null);
+  })); };
+  btn.addEventListener('click', async (e) => {
+    e.stopPropagation(); const open = pop.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', String(open));
+    if (open && loaded) render(loaded); if (open && !loaded) { pop.replaceChildren(h('div.prod-h', 'Memuat…')); try { loaded = (await GET('/me/products')).products; render(loaded); } catch (er) { pop.replaceChildren(h('div.prod-h', er.message)); } }
+  });
+  document.addEventListener('click', () => { pop.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); });
+  pop.addEventListener('click', () => pop.classList.add('hidden'));
+  return wrap;
 }

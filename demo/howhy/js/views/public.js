@@ -18,41 +18,41 @@ export const FEATURES = [
 ];
 // [mode, ikon, judul, deskripsi, contoh prompt, kategori] — gabungan kemampuan ChatGPT, Claude, Gemini & OpenRouter
 export const TOOLS = [
-  ["chat","✦","AI Chat","Tanya apa saja — jawaban jelas dengan Markdown, tabel, dan kode.","Jelaskan perbedaan REST dan GraphQL dengan contoh singkat.","Chat & Ide"],
-  ["chat","💡","Brainstorm Ide","Ide segar untuk bisnis, konten, tugas, atau proyek — lengkap dengan alasannya.","Beri 10 ide bisnis online modal kecil untuk mahasiswa, beserta kelebihannya.","Chat & Ide"],
-  ["chat","🎓","Tutor Belajar","Belajar langkah demi langkah: HoWhy menjelaskan, memberi contoh, lalu menguji pemahamanmu.","Ajari saya konsep turunan (kalkulus) dari nol, step by step, lalu beri 3 soal latihan.","Chat & Ide"],
-  ["chat","⚖","Debat & Sudut Pandang","Lihat argumen pro dan kontra sebuah topik secara seimbang.","Berikan argumen pro dan kontra tentang kerja remote vs kerja di kantor.","Chat & Ide"],
-  ["chat","🎤","Latihan Wawancara","HoWhy berperan sebagai pewawancara dan memberi masukan atas jawabanmu.","Jadilah pewawancara HRD untuk posisi Junior Web Developer. Tanyakan satu per satu dan beri feedback.","Chat & Ide"],
-  ["chat","🗓","Perencana & Jadwal","Susun rencana harian, jadwal belajar, itinerary, atau target mingguan.","Buatkan jadwal belajar 2 minggu untuk persiapan ujian Basis Data, 2 jam per hari.","Chat & Ide"],
-  ["writing","✎","Writing Assistant","Tulis dan sunting email, artikel, dan konten dengan nada yang kamu pilih.","Tulis email profesional untuk menunda rapat ke hari Jumat.","Menulis"],
-  ["writing","↻","Parafrase & Tulis Ulang","Ubah kalimat jadi lebih jelas, formal, santai, atau lebih singkat tanpa mengubah makna.","Parafrasekan paragraf ini agar lebih formal dan tidak terdeteksi plagiat: ","Menulis"],
-  ["writing","✓","Cek Tata Bahasa","Perbaiki ejaan, tanda baca, dan susunan kalimat sesuai EYD.","Perbaiki ejaan dan tata bahasa teks berikut sesuai EYD: ","Menulis"],
-  ["writing","📣","Konten Media Sosial","Caption Instagram, thread X, naskah TikTok, dan hashtag yang relevan.","Buat 3 caption Instagram untuk promosi kedai kopi baru, gaya santai, plus hashtag.","Menulis"],
-  ["writing","📰","Artikel & Blog SEO","Kerangka dan artikel lengkap dengan judul menarik dan kata kunci.","Buat artikel blog 600 kata tentang tips hemat listrik di rumah, ramah SEO.","Menulis"],
-  ["writing","📄","CV & Surat Lamaran","Susun CV dan surat lamaran yang rapi dan sesuai posisi yang dilamar.","Buatkan surat lamaran kerja untuk posisi Staff Admin, saya lulusan SMK jurusan Akuntansi.","Menulis"],
-  ["writing","📖","Cerita & Puisi","Tulis cerpen, puisi, lirik, atau naskah dengan gaya yang kamu mau.","Tulis puisi pendek tentang hujan di kota Jakarta.","Menulis"],
-  ["coding","⌘","Coding Assistant","Kode lengkap berlabel bahasa, penjelasan singkat, serta edge case.","Buat fungsi JavaScript debounce dengan penjelasan.","Coding"],
-  ["coding","🐞","Debug Error","Tempel pesan error dan kodemu — HoWhy cari penyebab dan solusinya.","Kode saya error \"Cannot read properties of undefined\". Ini kodenya: ","Coding"],
-  ["coding","🔍","Jelaskan Kode","Pahami kode orang lain baris demi baris dengan bahasa sederhana.","Jelaskan kode berikut baris per baris: ","Coding"],
-  ["coding","🧪","Review & Unit Test","Review kualitas kode dan buatkan unit test-nya.","Review kode berikut dan buatkan unit test-nya: ","Coding"],
-  ["coding","🗄","SQL & Database","Buat query SQL, desain tabel, dan optimasi database.","Buat query SQL untuk menampilkan 5 produk terlaris per bulan dari tabel orders dan order_items.","Coding"],
-  ["coding","⇄","Konversi Bahasa Kode","Ubah kode dari satu bahasa pemrograman ke bahasa lain.","Ubah kode Python berikut ke JavaScript: ","Coding"],
-  ["coding",".*","Regex & Formula","Buat regex, formula Excel/Google Sheets, atau rumus lainnya.","Buat formula Excel untuk menghitung grade A-E dari nilai di kolom B.","Coding"],
-  ["summarize","≡","Ringkas Teks & PDF","Ringkas teks panjang atau PDF menjadi inti dan poin penting.","Ringkas teks berikut menjadi 5 poin: ","Dokumen & Data"],
-  ["document","▦","Analisis Dokumen","Tanya isi PDF, Word, PowerPoint, atau ZIP terlampir dan dapatkan jawaban berdasarkan isinya.","Apa kewajiban utama pihak kedua dalam dokumen ini?","Dokumen & Data"],
-  ["document","📊","Analisis Data & Tabel","Unggah Excel, CSV, atau tabel — temukan tren, rangkuman, dan insight.","Analisis data penjualan terlampir: tren bulanan dan produk terlaris.","Dokumen & Data"],
-  ["summarize","🗒","Notulen Rapat","Ubah catatan atau transkrip rapat jadi notulen rapi dengan tugas & keputusan.","Rapikan catatan rapat berikut menjadi notulen dengan daftar keputusan dan tugas: ","Dokumen & Data"],
-  ["chat","🃏","Kuis & Flashcard","Buat soal latihan dan flashcard dari materi pelajaranmu.","Buat 10 soal pilihan ganda beserta kunci jawaban dari materi berikut: ","Dokumen & Data"],
-  ["research","⌕","Deep Research","Laporan riset terstruktur dengan sumber bernomor. (Premium)","Riset tren energi surya di Indonesia 2026.","Riset & Web"],
-  ["web","🌐","Cari di Web","Jawaban untuk topik terkini, lengkap dengan sumber. (Pro)","Apa berita teknologi terbaru minggu ini?","Riset & Web"],
-  ["chat","🆚","Bandingkan Produk","Bandingkan produk, layanan, atau pilihan secara objektif dalam tabel.","Bandingkan laptop untuk programming di bawah 10 juta dalam bentuk tabel.","Riset & Web"],
-  ["chat","✔","Cek Fakta","Periksa kebenaran klaim atau berita dengan penalaran yang jelas.","Benarkah minum air dingin setelah makan berbahaya? Jelaskan faktanya.","Riset & Web"],
-  ["translate","文","Terjemahan","Terjemahan banyak bahasa yang menjaga makna, nada, dan format.","Terjemahkan ke Inggris: \"Terima kasih atas kesabaran Anda.\"","Bahasa"],
-  ["chat","🗣","Belajar Bahasa Asing","Latihan percakapan dan koreksi dalam bahasa Inggris, Jepang, Arab, dan lainnya.","Ajak saya latihan percakapan bahasa Inggris tentang perkenalan diri, dan koreksi kesalahan saya.","Bahasa"],
-  ["writing","🧒","Sederhanakan Teks","Ubah teks rumit jadi bahasa yang mudah dipahami siapa saja.","Jelaskan teks berikut dengan bahasa yang mudah dipahami anak SMP: ","Bahasa"],
-  ["voice","◉","Hologram Voice","Bicara langsung dengan HoWhy lewat suara dan wajah hologram.","","Suara & Visual"],
-  ["chat","🖼","Pahami Gambar","Unggah foto atau screenshot — HoWhy jelaskan isinya.","Jelaskan isi gambar yang saya lampirkan.","Suara & Visual"],
-  ["image","🎨","Buat Gambar","Ubah idemu jadi gambar, cukup dengan menuliskannya.","Kucing astronot di bulan, gaya ilustrasi digital.","Suara & Visual"],
+  ["chat","✦","AI Chat","Tanya apa saja — jawaban jelas dengan Markdown, tabel, dan kode.","Jelaskan perbedaan REST dan GraphQL dengan contoh singkat.","Chat & Ide","chat"],
+  ["chat","💡","Brainstorm Ide","Ide segar untuk bisnis, konten, tugas, atau proyek — lengkap dengan alasannya.","Beri 10 ide bisnis online modal kecil untuk mahasiswa, beserta kelebihannya.","Chat & Ide","brainstorm"],
+  ["chat","🎓","Tutor Belajar","Belajar langkah demi langkah: HoWhy menjelaskan, memberi contoh, lalu menguji pemahamanmu.","Ajari saya konsep turunan (kalkulus) dari nol, step by step, lalu beri 3 soal latihan.","Chat & Ide","tutor"],
+  ["chat","⚖","Debat & Sudut Pandang","Lihat argumen pro dan kontra sebuah topik secara seimbang.","Berikan argumen pro dan kontra tentang kerja remote vs kerja di kantor.","Chat & Ide","debate"],
+  ["chat","🎤","Latihan Wawancara","HoWhy berperan sebagai pewawancara dan memberi masukan atas jawabanmu.","Jadilah pewawancara HRD untuk posisi Junior Web Developer. Tanyakan satu per satu dan beri feedback.","Chat & Ide","interview"],
+  ["chat","🗓","Perencana & Jadwal","Susun rencana harian, jadwal belajar, itinerary, atau target mingguan.","Buatkan jadwal belajar 2 minggu untuk persiapan ujian Basis Data, 2 jam per hari.","Chat & Ide","planner"],
+  ["writing","✎","Writing Assistant","Tulis dan sunting email, artikel, dan konten dengan nada yang kamu pilih.","Tulis email profesional untuk menunda rapat ke hari Jumat.","Menulis","writing"],
+  ["writing","↻","Parafrase & Tulis Ulang","Ubah kalimat jadi lebih jelas, formal, santai, atau lebih singkat tanpa mengubah makna.","Parafrasekan paragraf ini agar lebih formal dan tidak terdeteksi plagiat: ","Menulis","paraphrase"],
+  ["writing","✓","Cek Tata Bahasa","Perbaiki ejaan, tanda baca, dan susunan kalimat sesuai EYD.","Perbaiki ejaan dan tata bahasa teks berikut sesuai EYD: ","Menulis","grammar"],
+  ["writing","📣","Konten Media Sosial","Caption Instagram, thread X, naskah TikTok, dan hashtag yang relevan.","Buat 3 caption Instagram untuk promosi kedai kopi baru, gaya santai, plus hashtag.","Menulis","social"],
+  ["writing","📰","Artikel & Blog SEO","Kerangka dan artikel lengkap dengan judul menarik dan kata kunci.","Buat artikel blog 600 kata tentang tips hemat listrik di rumah, ramah SEO.","Menulis","seo_article"],
+  ["writing","📄","CV & Surat Lamaran","Susun CV dan surat lamaran yang rapi dan sesuai posisi yang dilamar.","Buatkan surat lamaran kerja untuk posisi Staff Admin, saya lulusan SMK jurusan Akuntansi.","Menulis","cv_letter"],
+  ["writing","📖","Cerita & Puisi","Tulis cerpen, puisi, lirik, atau naskah dengan gaya yang kamu mau.","Tulis puisi pendek tentang hujan di kota Jakarta.","Menulis","story_poem"],
+  ["coding","⌘","Coding Assistant","Kode lengkap berlabel bahasa, penjelasan singkat, serta edge case.","Buat fungsi JavaScript debounce dengan penjelasan.","Coding","coding"],
+  ["coding","🐞","Debug Error","Tempel pesan error dan kodemu — HoWhy cari penyebab dan solusinya.","Kode saya error \"Cannot read properties of undefined\". Ini kodenya: ","Coding","debug"],
+  ["coding","🔍","Jelaskan Kode","Pahami kode orang lain baris demi baris dengan bahasa sederhana.","Jelaskan kode berikut baris per baris: ","Coding","explain_code"],
+  ["coding","🧪","Review & Unit Test","Review kualitas kode dan buatkan unit test-nya.","Review kode berikut dan buatkan unit test-nya: ","Coding","review_test"],
+  ["coding","🗄","SQL & Database","Buat query SQL, desain tabel, dan optimasi database.","Buat query SQL untuk menampilkan 5 produk terlaris per bulan dari tabel orders dan order_items.","Coding","sql"],
+  ["coding","⇄","Konversi Bahasa Kode","Ubah kode dari satu bahasa pemrograman ke bahasa lain.","Ubah kode Python berikut ke JavaScript: ","Coding","code_convert"],
+  ["coding",".*","Regex & Formula","Buat regex, formula Excel/Google Sheets, atau rumus lainnya.","Buat formula Excel untuk menghitung grade A-E dari nilai di kolom B.","Coding","regex_formula"],
+  ["summarize","≡","Ringkas Teks & PDF","Ringkas teks panjang atau PDF menjadi inti dan poin penting.","Ringkas teks berikut menjadi 5 poin: ","Dokumen & Data","summarize"],
+  ["document","▦","Analisis Dokumen","Tanya isi PDF, Word, PowerPoint, atau ZIP terlampir dan dapatkan jawaban berdasarkan isinya.","Apa kewajiban utama pihak kedua dalam dokumen ini?","Dokumen & Data","doc_analysis"],
+  ["document","📊","Analisis Data & Tabel","Unggah Excel, CSV, atau tabel — temukan tren, rangkuman, dan insight.","Analisis data penjualan terlampir: tren bulanan dan produk terlaris.","Dokumen & Data","data_analysis"],
+  ["summarize","🗒","Notulen Rapat","Ubah catatan atau transkrip rapat jadi notulen rapi dengan tugas & keputusan.","Rapikan catatan rapat berikut menjadi notulen dengan daftar keputusan dan tugas: ","Dokumen & Data","meeting_notes"],
+  ["chat","🃏","Kuis & Flashcard","Buat soal latihan dan flashcard dari materi pelajaranmu.","Buat 10 soal pilihan ganda beserta kunci jawaban dari materi berikut: ","Dokumen & Data","quiz"],
+  ["research","⌕","Deep Research","Laporan riset terstruktur dengan sumber bernomor. (Premium)","Riset tren energi surya di Indonesia 2026.","Riset & Web","deep_research"],
+  ["web","🌐","Cari di Web","Jawaban untuk topik terkini, lengkap dengan sumber. (Pro)","Apa berita teknologi terbaru minggu ini?","Riset & Web","web_search"],
+  ["chat","🆚","Bandingkan Produk","Bandingkan produk, layanan, atau pilihan secara objektif dalam tabel.","Bandingkan laptop untuk programming di bawah 10 juta dalam bentuk tabel.","Riset & Web","compare"],
+  ["chat","✔","Cek Fakta","Periksa klaim dengan sumber web bernomor dan vonis yang jelas; tanpa sumber, HoWhy menyatakan tidak dapat diverifikasi.","Benarkah minum air dingin setelah makan berbahaya? Jelaskan faktanya.","Riset & Web","fact_check"],
+  ["translate","文","Terjemahan","Terjemahan banyak bahasa yang menjaga makna, nada, dan format.","Terjemahkan ke Inggris: \"Terima kasih atas kesabaran Anda.\"","Bahasa","translate"],
+  ["chat","🗣","Belajar Bahasa Asing","Latihan percakapan dan koreksi dalam bahasa Inggris, Jepang, Arab, dan lainnya.","Ajak saya latihan percakapan bahasa Inggris tentang perkenalan diri, dan koreksi kesalahan saya.","Bahasa","language_practice"],
+  ["writing","🧒","Sederhanakan Teks","Ubah teks rumit jadi bahasa yang mudah dipahami siapa saja.","Jelaskan teks berikut dengan bahasa yang mudah dipahami anak SMP: ","Bahasa","simplify"],
+  ["voice","◉","Hologram Voice","Bicara langsung dengan HoWhy lewat suara dan wajah hologram.","","Suara & Visual","hologram"],
+  ["chat","🖼","Pahami Gambar","Unggah foto atau screenshot — HoWhy jelaskan isinya.","Jelaskan isi gambar yang saya lampirkan.","Suara & Visual","image_explain"],
+  ["image","🎨","Buat Gambar","Ubah idemu jadi gambar, cukup dengan menuliskannya.","Kucing astronot di bulan, gaya ilustrasi digital.","Suara & Visual","image_gen"],
 ];
 
 const searchOn = () => Boolean(S.caps?.search);
@@ -60,6 +60,14 @@ export function limitText(f) {
   if (!f || !f.enabled) return null;
   return f.limit == null ? 'Tanpa batas' : `${num(f.limit)} ${PERIOD_LABEL[f.period] || ''}`.trim();
 }
+// Kartu paket: fitur dikelompokkan per produk; produk baru diberi label "Baru". Fitur yang tidak masuk grup tetap tampil di "Lainnya".
+const PLAN_GROUPS_BASE = [
+  ['HoWhy Chat', false, ['chat_messages', 'smart_messages', 'deep_messages', 'web_search', 'deep_research', 'document_analysis', 'image_understanding', 'image_generation', 'file_uploads', 'memory_items', 'projects']],
+  ['HoWhy Scholar', true, ['scholar_ai', 'reference_lookups', 'scholar_projects']],
+  ['Hologram', true, ['desktop_turns', 'tts_chars']],
+  ['HoWhy Code & lainnya', false, ['code_tokens', 'priority_queue', 'byok']],
+];
+const PLAN_GROUPS = (() => { const used = new Set(PLAN_GROUPS_BASE.flatMap((g) => g[2])); const rest = Object.keys(FEATURE_LABEL).filter((k) => !used.has(k)); const g = PLAN_GROUPS_BASE.map((x) => [...x]); if (rest.length) g[3][2] = [...g[3][2], ...rest]; return g; })();
 export function planCards(plans, cycle, { current, onSelect, ctaLabel } = {}) {
   return h(`div.grid.${plans.length >= 4 ? 'g4' : 'g3'}`, plans.map((p) => {
     const price = cycle === 'yearly' ? p.price_yearly : p.price_monthly; const hot = p.code === 'PRO';
@@ -70,7 +78,8 @@ export function planCards(plans, cycle, { current, onSelect, ctaLabel } = {}) {
       h('div.price', price === 0 ? 'Gratis' : usd(price), price > 0 && h('small', cycle === 'yearly' ? ' / tahun' : ' / bulan')),
       price > 0 && h('p.plan-idr', `≈ ${rupiah(price)} saat checkout`),
       p.trial_days > 0 && h('div.badge.ok', { style: 'align-self:flex-start' }, `Trial ${p.trial_days} hari gratis`),
-      h('ul', Object.keys(FEATURE_LABEL).map((k) => { const t = limitText(p.features[k]); const name = `${FEATURE_LABEL[k]}${['web_search', 'deep_research'].includes(k) && !searchOn() ? ' (segera hadir)' : ''}`; return h(`li${t ? '' : '.off'}`, t ? `${name}: ` : name, t && h('b', t)); })),
+      ...PLAN_GROUPS.map(([title, isNew, keys]) => h('div.plan-grp', h('div.plan-grp-h', title, isNew ? h('span.plan-new', 'Baru') : null),
+        h('ul', keys.filter((k) => FEATURE_LABEL[k]).map((k) => { const t = limitText(p.features[k]); const name = `${FEATURE_LABEL[k]}${['web_search', 'deep_research'].includes(k) && !searchOn() ? ' (segera hadir)' : ''}`; return h(`li${t ? '' : '.off'}`, t ? `${name}: ` : name, t && h('b', t)); })))),
       h('div', { style: 'margin-top:auto' }, onSelect ? h(`button.btn.block${hot ? '.primary' : ''}`, { disabled: isCur, onclick: () => onSelect(p) }, isCur ? 'Paket saat ini' : (ctaLabel ? ctaLabel(p) : 'Pilih paket'))
         : h(`a.btn.block${hot ? '.primary' : ''}`, { href: S.user ? '/app/subscription' : '/register', 'data-link': '' }, p.code === 'FREE' ? 'Mulai gratis' : `Pilih ${p.name}`)));
   }));
@@ -106,7 +115,7 @@ export async function home() {
       h('h1', 'Satu tempat untuk', h('br'), 'semua ', h('span.hz-mark', 'rasa penasaranmu')),
       h('p.hz-sub', 'Chat, ringkas dokumen, bantu coding, atau ngobrol pakai suara — dengan Gemini, Claude, dan ChatGPT dalam satu akun.'),
       h('div.hz-box', box),
-      h('nav.hz-links', h('a', { href: '/app/chat', 'data-link': '' }, icon('chat'), 'HoWhy Chat', h('em', '→')), h('a', { href: '/hologram' }, icon('holo'), 'HoWhy Hologram', h('em', '→'))),
+      h('nav.hz-links', h('a', { href: '/app/chat', 'data-link': '' }, icon('chat'), 'HoWhy Chat', h('em', '→')), h('a', { href: '/hologram' }, icon('holo'), 'HoWhy Hologram', h('em', '→')), h('a', { href: '/app/scholar', 'data-link': '' }, icon('pen'), 'HoWhy Scholar', h('em', '→'))),
       note),
     h('div.hz-models', h('p', 'Didukung model AI terkemuka'), h('div', [['g', 'Gemini', 'googlegemini'], ['c', 'Claude', 'claude'], ['o', 'ChatGPT', 'openai'], ['r', 'OpenRouter', 'openrouter']].map(([k, n, file]) => h('span', h(`i.${k}`, { style: `--logo:url(/demo/howhy/img/ai/${file}.svg)` }), n))))));
 
@@ -124,6 +133,12 @@ export async function home() {
     if (!('IntersectionObserver' in window)) { el.classList.add('in'); return; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }), { threshold: 0.35 });
     io.observe(el.closest('.bx')); onLeave(() => io.disconnect()); }, 0);
+  wrap.append(h('section.section', h('div.container', h('div.sch',
+    h('div.sch-txt', h('span.mono.eyebrow', 'Baru · HoWhy Scholar'), h('h2', 'Asisten skripsi & jurnal yang tidak mengarang referensi'),
+      h('p', 'Tulis Bab 1–5, kelola referensi, dan baca PDF jurnal dalam satu proyek. AI hanya boleh mengutip referensi di pustaka Anda.'),
+      h('ul', ['Verifikasi DOI & judul ke Crossref dan OpenAlex', 'Cari literatur di OpenAlex, Crossref & Semantic Scholar', 'Daftar pustaka otomatis: APA 7, IEEE, MLA, Chicago, Harvard', 'Ekspor Word/PDF — referensi yang belum terverifikasi selalu ditandai'].map((x) => h('li', x))),
+      h('div.hx-cta', h('a.btn.primary', { href: '/app/scholar', 'data-link': '' }, 'Coba HoWhy Scholar →'), h('a.btn', { href: '/features#fx-scholar', 'data-link': '' }, 'Lihat fiturnya'))),
+    h('div.sch-vis', scholarMock())))));
   wrap.append(h('section.section', h('div.container', h('div.section-h', h('span.mono.eyebrow', 'AI Tools'), h('h2', `${TOOLS.length} alat AI siap pakai`), h('p', searchOn() ? 'Hampir semuanya bisa dicoba gratis. Pencarian web terbuka di Pro, Deep Research di Premium.' : 'Hampir semuanya bisa dicoba gratis.')),
     tierLegend(), h('div.tl-grid', [0, 2, 6, 13, 21, 26, 33, 25].map((i) => toolCard(TOOLS[i]))),
     h('div.center.mt-l', h('a.btn', { href: '/ai-tools', 'data-link': '' }, `Lihat semua ${TOOLS.length} AI Tools →`)))));
@@ -139,6 +154,13 @@ export async function home() {
   return wrap;
 }
 
+// Mockup mini HoWhy Scholar: paragraf dengan sitasi + status verifikasi referensi
+function scholarMock() {
+  return h('div.mk.mk-scholar', h('div.mk-sc-h', h('b', 'Bab 1 · Latar Belakang'), h('span', 'APA 7')),
+    h('p.mk-sc-p.no-i18n', 'Literasi digital berhubungan dengan prestasi akademik mahasiswa ', h('mark', '(Santoso & Lestari, 2021)'), '. Namun, akses perangkat masih menjadi kendala ', h('mark.need', '[perlu referensi]'), '.'),
+    h('div.mk-sc-ref', h('i.ok', '✓'), h('div', h('b', 'Santoso & Lestari (2021)'), h('span', 'DOI cocok dengan Crossref'))),
+    h('div.mk-sc-ref', h('i.no', '✗'), h('div', h('b', 'DOI 10.9999/karangan'), h('span', 'Bukan dari pustaka Anda — dihapus'))));
+}
 export async function features() {
   const [href, label] = CTA();
   // mockup mini untuk tiap fitur unggulan (HTML murni, tanpa gambar)
@@ -147,6 +169,7 @@ export async function features() {
     models: () => h('div.mk.mk-models', h('div.mk-pick', 'HoWhy Otomatis'), ...[['Gemini', 'Riset & konteks panjang'], ['Claude', 'Coding & penalaran'], ['ChatGPT', 'Ide & tulisan'], ['OpenRouter', 'Model tambahan']].map(([n, d], i) => h(`div.mk-row${i === 1 ? '.on' : ''}`, h('b', n), h('span', d), i === 1 ? h('em', '✓') : null))),
     docs: () => h('div.mk.mk-docs', h('div.mk-file', h('i', 'PDF'), h('div', h('b', 'Skripsi_Bab2.pdf'), h('span', '2,4 MB · 38 halaman'))), h('div.mk-msg.u', 'Ringkas jadi 5 poin'), h('div.mk-msg.a', h('b', 'HoWhy'), h('ol', h('li', 'Latar belakang masalah…'), h('li', 'Tujuan penelitian…'), h('li', 'Metode TOPSIS…')))),
     research: () => h('div.mk.mk-research', h('div.mk-step.done', '✓ Mencari 15 sumber'), h('div.mk-step.done', '✓ Membaca & membandingkan'), h('div.mk-step.run', h('i'), 'Menyusun laporan…'), h('div.mk-src', ...['kompas.com', 'bps.go.id', 'nature.com'].map((s, i) => h('span', `[${i + 1}] ${s}`)))),
+    scholar: () => scholarMock(),
     voice: () => h('div.mk.mk-voice', h('div.mk-orb', h('span', '?')), h('div.mk-wave', ...Array.from({ length: 28 }, (_, i) => h('i', { style: `--d:${(i * 0.07).toFixed(2)}s;--h:${20 + ((i * 37) % 70)}%` }))), h('p', '“Halo! Penasaran soal apa hari ini?”')),
   };
   const SHOW = [
@@ -154,6 +177,7 @@ export async function features() {
     ['models', 'spark', 'Banyak otak, satu tempat', 'Gemini, Claude, ChatGPT, dan model lain lewat OpenRouter. HoWhy memilih yang terbaik untuk setiap pertanyaan, jadi kamu tinggal bertanya.', ['Model dipilih otomatis', 'Otomatis beralih bila satu penyedia bermasalah', 'Pakai API key sendiri (BYOK)']],
     ['docs', 'file', 'Paham dokumenmu', 'Unggah PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), ZIP, CSV, kode, atau gambar. Tanyakan isinya, ringkas, atau ambil poin penting dalam hitungan detik.', ['PDF, DOCX, PPTX, XLSX, CSV, dan file kode', 'ZIP berisi teks atau kode', 'Ringkas & tanya jawab isi file', 'Analisis gambar — sudah bisa dicoba gratis']],
     ['research', 'search', 'Riset dengan sumber', searchOn() ? 'Pencarian web untuk topik terkini dan Deep Research yang menyusun laporan terstruktur lengkap dengan sumber bernomor.' : 'Pencarian web dan Deep Research sedang disiapkan dan belum aktif.', searchOn() ? ['Sumber bisa diklik & dicek', 'Laporan terstruktur', 'Cocok untuk tugas & kerja'] : []],
+    ['scholar', 'pen', 'HoWhy Scholar untuk skripsi & jurnal', 'Proyek skripsi, tesis, atau jurnal dengan AI Writer, Research Library untuk PDF, dan Reference Manager. AI hanya boleh mengutip referensi di pustaka Anda — DOI atau sitasi lain dihapus atau ditandai.', ['Verifikasi DOI & judul ke Crossref/OpenAlex', 'Chat dengan PDF, sumber per halaman', 'Cek konsistensi Bab 1–5 & pedoman kampus', 'Ekspor Word/PDF dengan daftar pustaka']],
     ['voice', 'holo', 'Ada wajah di balik HoWhy', 'Bicara langsung lewat suara. Wajah hologram HoWhy bereaksi saat mendengar, berpikir, dan menjawab — singkat, jelas, dan enak diajak curhat.', ['Yang diucapkan cuma kesimpulannya', 'Rumus dijelaskan dengan kata-kata', 'Bisa diajak curhat, dalam banyak bahasa']],
   ];
   const MORE = [['folder', 'Project Workspace', 'Kelompokkan chat & file per proyek dengan instruksi khusus.'], ['memory', 'Memory pribadi', 'HoWhy mengingat hal penting tentang Anda.'], ['user', 'Instruksi kustom', 'Atur gaya bahasa dan cara HoWhy menjawab.'], ['shield', 'Keamanan serius', 'Enkripsi, sesi aman, proteksi login, dan audit log.'],
@@ -169,7 +193,7 @@ export async function features() {
       h('div.fx-h-l', h('span.fx-kicker', '01 — Fitur'), h('h1', 'Dibuat untuk', h('br'), 'rasa penasaran.')),
       h('div.fx-h-r', h('p', 'Chat, dokumen, coding, dan suara hologram — dirancang menyatu dalam satu AI, bukan aplikasi yang ditempel-tempel.'),
         h('dl.fx-stats', [[String(TOOLS.length), 'AI Tools siap pakai'], ['4', 'Penyedia AI didukung'], ['40+', 'Bahasa didukung'], ['1', 'Akun untuk semuanya']].map(([n, l]) => h('div', h('dt', n), h('dd', l)))))),
-    h('nav.fx-tabs', SHOW.map(([k, ic]) => h('a', { href: `#fx-${k}`, onclick: (e) => { e.preventDefault(); e.currentTarget.parentElement.querySelectorAll('a').forEach((x) => x.classList.toggle('on', x === e.currentTarget)); document.getElementById(`fx-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, icon(ic), { chat: 'AI Chat', models: 'Multi-model', docs: 'Dokumen', research: 'Riset', voice: 'Hologram' }[k]))),
+    h('nav.fx-tabs', SHOW.map(([k, ic]) => h('a', { href: `#fx-${k}`, onclick: (e) => { e.preventDefault(); e.currentTarget.parentElement.querySelectorAll('a').forEach((x) => x.classList.toggle('on', x === e.currentTarget)); document.getElementById(`fx-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, icon(ic), { chat: 'AI Chat', models: 'Multi-model', docs: 'Dokumen', research: 'Riset', scholar: 'Scholar', voice: 'Hologram' }[k]))),
     h('div.fx-list', SHOW.map(([k, ic, t, d, pts], i) => h(`section.fx-row${i % 2 ? '.flip' : ''}`, { id: `fx-${k}` },
       h('div.fx-txt', h('span.fx-ic', icon(ic)), h('h2', t), h('p', d), h('ul', pts.map((x) => h('li', x)))),
       h('div.fx-vis', mock[k]())))),
@@ -180,8 +204,9 @@ export async function features() {
 // Paket minimum tiap alat — selaras dengan fitur paket (document_analysis, image_understanding, web_search: Pro; deep_research: Premium)
 const TIER = { free: ['Gratis', 'free'], pro: ['Pro', 'pro'], premium: ['Premium', 'premium'] };
 const toolTier = (d) => (/\(Premium\)/.test(d) ? TIER.premium : /\(Pro\)/.test(d) ? TIER.pro : TIER.free);
-export function toolCard([mode, ic, t, d, ex, cat]) {
-  const chatUrl = `/app/chat${ex ? `?prompt=${encodeURIComponent(ex)}&tool=${mode}` : ''}`;
+export function toolCard([mode, ic, t, d, ex, cat, id]) {
+  // Kartu membawa id preset: di jalur Central Brain, alat ini punya instruksi, kebijakan pencarian, dan pemeriksa format sendiri.
+  const chatUrl = `/app/chat${ex ? `?prompt=${encodeURIComponent(ex)}&tool=${mode}${id ? `&preset=${id}` : ''}` : ''}`;
   // Pengunjung yang belum masuk dibawa kembali ke alat yang dipilih setelah login.
   const href = mode === 'voice' ? '/hologram' : S.user ? chatUrl : `/login?next=${encodeURIComponent(chatUrl)}`;
   const [tl, tc] = ['web', 'research'].includes(mode) && !searchOn() ? ['Segera hadir', 'pro'] : toolTier(d);

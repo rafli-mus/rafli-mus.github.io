@@ -1,4 +1,4 @@
-import { S, h, $, clear, GET, POST, PATCH, route, defineLayouts, startRouter, toast, themeButton, menu, onLeave, fail, can, canAdmin, refreshUnread, logout, icon, avatar, mustVerify, verifyBanner } from './core.js';
+import { S, h, $, clear, GET, POST, PATCH, route, productSwitcher, defineLayouts, startRouter, toast, themeButton, menu, onLeave, fail, can, canAdmin, refreshUnread, logout, icon, avatar, mustVerify, verifyBanner } from './core.js';
 import { holoBackdrop } from './holo.js';
 import './motion.js';
 import * as pub from './views/public.js';
@@ -7,6 +7,8 @@ import * as app from './views/app.js';
 import * as chat from './views/chat.js';
 import * as billing from './views/billing.js';
 import * as admin from './views/admin.js';
+import * as scholar from './views/scholar.js';
+import * as desktopView from './views/desktop.js';
 
 // Tombol ganti bahasa ID ⇄ EN (pengguna yang login: tersimpan di akun)
 export function langButton() {
@@ -85,7 +87,7 @@ function shellLayout(kind) {
       const banner = h('div');
       const view = h('main#view', { style: 'flex:1;display:flex;flex-direction:column;min-width:0' });
       const mobile = h('nav.mobile-tabs', { 'aria-label': 'Navigasi cepat' });
-      root.append(h('div.shell', sidebar, scrim, h('div.main', banner, h('header.topbar', h('button.btn.ghost.icon.side-toggle', { 'aria-label': 'Buka menu', onclick: () => toggle(true) }, '☰'), title, h('div.grow'), themeButton(), kind === 'app' ? bell : null, userMenu), view)), mobile);
+      root.append(h('div.shell', sidebar, scrim, h('div.main', banner, h('header.topbar', h('button.btn.ghost.icon.side-toggle', { 'aria-label': 'Buka menu', onclick: () => toggle(true) }, '☰'), title, h('div.grow'), kind === 'app' ? productSwitcher({ current: () => HW.path().startsWith('/app/scholar') ? 'scholar' : HW.path().startsWith('/app/code') ? 'code' : HW.path().startsWith('/app/desktop') ? 'desktop' : '' }) : null, themeButton(), kind === 'app' ? bell : null, userMenu), view)), mobile);
       const shell = { view, sidebar, title, toggle, mobile, banner, bell, kind };
       renderSidebar(shell); renderBanner(shell);
       return shell;
@@ -101,12 +103,12 @@ function shellLayout(kind) {
 const matchNav = (p, path, exact) => (exact ? path === p : path === p || path.startsWith(`${p}/`));
 
 const USER_NAV = [
-  ['', [['/app/chat', 'Chat', 'chat'], ['/app/projects', 'Proyek', 'folder'], ['/app/files', 'File', 'file'], ['/app/memory', 'Memory', 'memory'], ['/app/code', 'HoWhy Code', 'code']]],
+  ['', [['/app/chat', 'Chat', 'chat'], ['/app/scholar', 'Scholar', 'pen'], ['/app/projects', 'Proyek', 'folder'], ['/app/files', 'File', 'file'], ['/app/memory', 'Memory', 'memory'], ['/app/code', 'HoWhy Code', 'code']]],
   ['Akun', [['/app/overview', 'Ringkasan', 'home'], ['/app/subscription', 'Langganan', 'star'], ['/app/settings', 'Pengaturan', 'gear']]],
 ];
 const ADMIN_NAV = [
   ['', [['/admin', 'Ringkasan', 'home', 1, 'users.read'], ['/admin/users', 'Pengguna', 'users', 0, 'users.read'], ['/admin/subscriptions', 'Langganan', 'star', 0, 'subscriptions.read'], ['/admin/payments', 'Pembayaran', 'card', 0, 'payments.read'],
-    ['/admin/plans', 'Paket & Kupon', 'box', 0, 'plans.manage'], ['/admin/ai', 'AI', 'spark', 0, 'ai.manage'], ['/admin/code', 'HoWhy Code', 'code', 0, 'ai.manage'], ['/admin/content', 'Konten', 'pen', 0, 'content.manage'], ['/admin/support', 'Bantuan', 'help', 0, 'support.manage'],
+    ['/admin/plans', 'Paket & Kupon', 'box', 0, 'plans.manage'], ['/admin/ai', 'AI', 'spark', 0, 'ai.manage'], ['/admin/code', 'HoWhy Code', 'code', 0, 'ai.manage'], ['/admin/scholar', 'Scholar', 'pen', 0, 'ai.manage'], ['/admin/content', 'Konten', 'pen', 0, 'content.manage'], ['/admin/support', 'Bantuan', 'help', 0, 'support.manage'],
     ['/admin/settings', 'Pengaturan', 'gear', 0, 'settings.manage'], ['/admin/security', 'Keamanan', 'shield', 0, 'audit.read']]],
 ];
 function renderSidebar(shell) {
@@ -119,7 +121,7 @@ function renderSidebar(shell) {
   }
   sb.append(h('div.side-foot', shell.kind === 'app' ? h('a.nav-item', { href: '/hologram' }, icon('holo'), 'Hologram') : null, shell.kind === 'app' && canAdmin() ? h('a.nav-item', { href: '/admin', 'data-link': '' }, icon('shield'), 'Admin panel') : null,
     shell.kind === 'admin' ? h('a.nav-item', { href: '/', 'data-link': '' }, icon('link'), 'Lihat situs') : null));
-  const tabs = shell.kind === 'app' ? [['/app/chat', 'Chat', '✦'], ['/app/projects', 'Proyek', '▤'], ['/app/files', 'File', '⎘'], ['/app/settings', 'Akun', '⚙']]
+  const tabs = shell.kind === 'app' ? [['/app/chat', 'Chat', '✦'], ['/app/scholar', 'Scholar', '✎'], ['/app/projects', 'Proyek', '▤'], ['/app/files', 'File', '⎘'], ['/app/settings', 'Akun', '⚙']]
     : [['/admin', 'Ringkasan', '⌂', 1], ['/admin/users', 'Pengguna', '☺'], ['/admin/payments', 'Bayar', '▣'], ['/admin/ai', 'AI', '✦'], ['/admin/settings', 'Atur', '⚙']];
   clear(shell.mobile).append(...tabs.map(([p, l, ic, ex]) => h('a', { href: p, 'data-link': '', 'data-p': p, 'data-exact': ex ? '1' : '0' }, h('b', ic), l)));
 }
@@ -150,6 +152,14 @@ route('/app/subscription', billing.subscription, { ...A, title: 'Subscription' }
 route('/app/billing', billing.history, { ...A, title: 'Billing History' }); route('/app/billing/invoice/:number', billing.invoice, { ...A, title: 'Invoice' });
 route('/app/notifications', app.notifications, { ...A, title: 'Notifications' }); route('/app/settings', app.settings, { ...A, title: 'Pengaturan' });
 route('/app/security', app.security, { ...A, title: 'Security Settings' }); route('/admin/code', app.code, { layout: 'admin', auth: true, perm: 'dashboard.admin', title: 'HoWhy Code' }); route('/admin/account', app.security, { layout: 'admin', auth: true, perm: 'dashboard.admin', title: 'Keamanan akun' }); route('/app/help', app.help, { ...A, title: 'Help & Support' });
+// Phase 6: HoWhy Scholar
+// Dashboard & AI Writer bisa dibuka tamu (layout situs); login baru diminta saat menekan Generate
+const SG = { layout: () => (S.user ? 'app' : 'site'), guestOk: true };
+route('/app/scholar', scholar.dashboard, { ...SG, title: 'HoWhy Scholar' }); route('/app/scholar/tools/:slug', scholar.writer, { ...SG, title: 'AI Writer' });
+route('/app/scholar/projects/:id', scholar.workspace, { ...A, title: 'Workspace' }); route('/app/scholar/library', scholar.library, { ...A, title: 'Research Library' });
+route('/app/scholar/papers/:id', scholar.paper, { ...A, title: 'Paper' }); route('/app/scholar/references', scholar.references, { ...A, title: 'Reference Manager' });
+route('/app/scholar/chat', scholar.chat, { ...A, title: 'Chat Akademik' }); route('/app/scholar/chat/:id', scholar.chat, { ...A, title: 'Chat Akademik' });
+route('/app/scholar/fast-track', scholar.fastTrack, { ...A, title: 'Fast Track Skripsi' }); route('/app/scholar/guidelines', scholar.guidelines, { ...A, title: 'Pedoman Kampus' }); route('/app/desktop', desktopView.desktop, { ...A, skipOnboarding: true, title: 'Hologram Desktop' }); route('/admin/desktop', desktopView.desktop, { layout: 'admin', auth: true, perm: 'dashboard.admin', title: 'Hologram Desktop' }); route('/admin/scholar', scholar.adminTools, { layout: 'admin', auth: true, perm: 'ai.manage', title: 'Scholar' });
 route('/pay/mock', billing.mockPay, { layout: 'bare', auth: true, title: 'Pembayaran Sandbox' });
 const AD = (perm) => ({ layout: 'admin', auth: true, perm, title: 'Admin' });
 route('/admin', admin.overview, AD('users.read')); route('/admin/users', admin.users, AD('users.read')); route('/admin/users/:id', admin.userDetail, AD('users.read'));

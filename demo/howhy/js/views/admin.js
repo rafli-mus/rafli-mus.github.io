@@ -212,7 +212,26 @@ async function couponsTab() {
 }
 
 // ---------------------------------------------------------------- AI management
-export async function ai() { return h('div.page', head('AI', 'Provider, model, dan pemakaian AI.'), tabs([['prov', 'Provider', provTab], ['models', 'Model', modelsTab], ['usage', 'Pemakaian', aiUsageTab]])); }
+export async function ai() { return h('div.page', head('AI', 'Provider, model, dan pemakaian AI.'), tabs([['prov', 'Provider', provTab], ['models', 'Model', modelsTab], ['ollama', 'Ollama (lokal)', ollamaTab], ['usage', 'Pemakaian', aiUsageTab]])); }
+// Phase 3B: Ollama opsional — status, model terpasang, daftarkan (tanpa unduh otomatis)
+async function ollamaTab() {
+  const box = h('div');
+  const load = async (fresh) => {
+    box.replaceChildren(skeleton(3, 30));
+    try {
+      const d = await GET(`/admin/ai/ollama${fresh ? '?fresh=1' : ''}`); const st = d.status; const reg = new Set(d.registered.map((m) => m.name));
+      box.replaceChildren(
+        h('div.alert.mb', 'Opsional. HoWhy TIDAK pernah mengunduh model. Pasang Ollama dan model sendiri (mis. ', h('code', 'ollama pull qwen2.5:3b'), '), nyalakan penyedia di tab Provider, lalu daftarkan model di sini. Default & level Central Brain tidak berubah; biaya model lokal dicatat 0.'),
+        h('div.card.col.mb', h('div.row.between', h('h3', { style: 'margin:0' }, 'Server Ollama'), h('span', { class: `badge ${st.up ? 'ok' : ''}` }, st.up ? `Hidup · v${st.version || '?'}` : 'Tidak terjangkau')),
+          h('div.small.muted', `${st.baseUrl} · penyedia ${d.provider?.enabled ? 'aktif' : 'nonaktif'}`), st.error ? h('div.xs', { style: 'color:var(--red)' }, st.error) : null,
+          h('button.btn.sm', { style: 'align-self:flex-start', onclick: () => load(true) }, 'Periksa ulang')),
+        h('div.card.col', h('h3', `Model terpasang (${st.models.length})`), st.models.length ? h('div.col', st.models.map((m) => h('div.row.between', h('div', h('b', m.name), h('div.xs.faint', [m.parameterSize, m.quantization, m.sizeGB ? `${m.sizeGB} GB` : null, m.capabilities.vision ? 'vision' : null].filter(Boolean).join(' · '))),
+          reg.has(m.name) ? h('span.badge.ok', 'Terdaftar') : h('button.btn.sm', { onclick: async (e) => { await busy(e.currentTarget, async () => { try { await POST('/admin/ai/ollama/models', { name: m.name }); toast('Model didaftarkan'); load(true); } catch (er) { fail(er); } }); } }, 'Daftarkan'))))
+            : h('p.muted', st.up ? 'Belum ada model terpasang di Ollama.' : 'Nyalakan Ollama untuk melihat model.')));
+    } catch (e) { box.replaceChildren(errorState(e, () => load(true))); }
+  };
+  load(false); return box;
+}
 async function provTab() {
   const { providers } = await GET('/admin/ai/providers'); const box = h('div'); const reload = async () => { box.replaceChildren(await provTab()); };
   box.append(h('div.alert.mb', 'API key disimpan terenkripsi dan tidak pernah ditampilkan kembali. Key dari environment (.env) tetap bisa dipakai bila key admin kosong.'),
@@ -231,9 +250,10 @@ async function modelsTab() {
     const f = h('form.col', { novalidate: true }, h('div.grid.g2', field('Provider', sel('providerId', providers.map((p) => [p.id, p.name]), m?.providerId, { disabled: !!m })), field('Nama tampilan', h('input.input', { name: 'displayName', value: m?.displayName || '' }))),
       field('Model key (ID di API provider)', h('input.input', { name: 'modelKey', value: m?.modelKey || '', placeholder: 'gemini-2.5-flash' })),
       h('div.grid.g3', field('Harga input / 1M token ($)', h('input.input', { name: 'inputCost', type: 'number', step: '0.01', min: 0, value: m?.inputCost ?? 0 })), field('Harga output / 1M token ($)', h('input.input', { name: 'outputCost', type: 'number', step: '0.01', min: 0, value: m?.outputCost ?? 0 })), field('Min. tier paket', sel('minPlanTier', [[0, 'Free'], [1, 'Pro'], [2, 'Premium']], m?.minPlanTier ?? 0))),
-      h('div.row.wrap.gap-l', h('label.check', h('input', { type: 'checkbox', name: 'vision', checked: m?.capabilities?.vision }), 'Mendukung gambar'), h('label.check', h('input', { type: 'checkbox', name: 'isEnabled', checked: m ? m.isEnabled : true }), 'Aktif'), h('label.check', h('input', { type: 'checkbox', name: 'isDefault', checked: m?.isDefault }), 'Default')));
+      h('div.grid.g2', field('Jendela konteks (token, kosongkan bila tidak tahu)', h('input.input', { name: 'contextWindow', type: 'number', min: 0, step: 1, value: m?.contextWindow ?? '' })), field('Kecepatan', sel('latencyClass', [['', 'Tidak diketahui'], ['fast', 'Cepat'], ['medium', 'Sedang'], ['slow', 'Lambat']], m?.capabilities?.latencyClass || ''))),
+      h('div.row.wrap.gap-l', h('label.check', h('input', { type: 'checkbox', name: 'vision', checked: m?.capabilities?.vision }), 'Mendukung gambar'), h('label.check', { title: 'Matikan bila model ini sering salah memakai format alat HoWhy (hasil benchmark).' }, h('input', { type: 'checkbox', name: 'tools', checked: m?.capabilities?.tools !== false }), 'Bisa memakai alat'), h('label.check', h('input', { type: 'checkbox', name: 'isEnabled', checked: m ? m.isEnabled : true }), 'Aktif'), h('label.check', h('input', { type: 'checkbox', name: 'isDefault', checked: m?.isDefault }), 'Default')));
     modal({ title: m ? 'Edit model' : 'Model baru', wide: true, body: f, actions: [{ label: 'Batal' }, { label: 'Simpan', kind: 'primary', onClick: async (c) => {
-      const v = Object.fromEntries(new FormData(f)); const body = { displayName: v.displayName, modelKey: v.modelKey, inputCost: +v.inputCost, outputCost: +v.outputCost, minPlanTier: +v.minPlanTier, capabilities: { text: true, streaming: true, vision: f.vision.checked }, isEnabled: f.isEnabled.checked, isDefault: f.isDefault.checked };
+      const v = Object.fromEntries(new FormData(f)); const body = { displayName: v.displayName, modelKey: v.modelKey, inputCost: +v.inputCost, outputCost: +v.outputCost, minPlanTier: +v.minPlanTier, capabilities: { ...Object.fromEntries(['json', 'maxOutput', 'languages'].filter((k) => m?.capabilities?.[k] !== undefined).map((k) => [k, m.capabilities[k]])), text: true, streaming: true, vision: f.vision.checked, tools: f.tools.checked, ...(v.latencyClass ? { latencyClass: v.latencyClass } : {}) }, contextWindow: v.contextWindow ? Math.floor(+v.contextWindow) : null, isEnabled: f.isEnabled.checked, isDefault: f.isDefault.checked };
       try { if (m) await PATCH(`/admin/ai/models/${m.id}`, body); else await POST('/admin/ai/models', { ...body, providerId: +v.providerId }); toast('Model disimpan'); c(); reload(); } catch (e) { formError(f, e); return false; } } }] });
   };
   box.append(h('div.right.mb', h('button.btn.primary', { onclick: () => form(null) }, '+ Model baru')), table([{ label: 'Model', render: (m) => h('span', h('b', m.displayName), m.isDefault ? h('span.badge.info', { style: 'margin-left:6px' }, 'default') : null, h('div.xs.muted', `${m.provider} · ${m.modelKey}`)) }, { label: 'Tier', render: (m) => ['Free', 'Pro', 'Premium'][m.minPlanTier] || m.minPlanTier }, { label: 'Vision', render: (m) => (m.capabilities.vision ? '✓' : '—') },
@@ -241,10 +261,26 @@ async function modelsTab() {
     { label: '', render: (m) => h('div.row.gap-s', h('button.btn.ghost.sm', { onclick: () => form(m) }, 'Edit'), h('button.btn.ghost.sm', { style: 'color:var(--red)', onclick: async () => { if (await confirmDialog({ title: 'Hapus model?', message: m.displayName, danger: true, confirmLabel: 'Hapus' })) await DEL(`/admin/ai/models/${m.id}`).then(reload, fail); } }, 'Hapus')) }], models, { empty: 'Belum ada model.' }));
   return box;
 }
+// Biaya harian 14 hari dari /admin/ai/budget (dijumlah lintas penyedia); hari tanpa pemakaian bernilai 0.
+function costDaily(b) {
+  if (!b) return h('p.small.muted', 'Data biaya tidak tersedia.');
+  const days = Array.from({ length: 14 }, (_, i) => new Date(Date.now() - (13 - i) * 864e5).toISOString().slice(0, 10));
+  const sum = Object.fromEntries(days.map((d) => [d, 0])); for (const r of b.daily) if (r.date in sum) sum[r.date] += r.costUsd;
+  return h('div', barChart(days.map((d) => Math.round(sum[d] * 100) / 100), days.map((d) => d.slice(5))),
+    h('p.xs.faint', `Total 14 hari: $${days.reduce((s, d) => s + sum[d], 0).toFixed(2)}${b.budgetUsd ? ` · anggaran harian $${b.budgetUsd}` : ''}`));
+}
 async function aiUsageTab() {
-  const d = await GET('/admin/ai/usage?days=30');
-  return h('div', h('div.grid.g3.mb', stat('Token masuk (30 hari)', num(d.totals.tokensIn)), stat('Token keluar (30 hari)', num(d.totals.tokensOut)), stat('Estimasi biaya', `$${d.totals.costUsd.toFixed(2)}`)),
-    h('div.card.mb', h('h3', 'Token per hari'), barChart(d.daily.map((x) => x.value), d.daily.map((x) => x.date.slice(5)))),
+  const [d, q, b] = await Promise.all([GET('/admin/ai/usage?days=30'), GET('/admin/ai/quality?days=30').catch(() => ({ models: [] })), GET('/admin/ai/budget').catch(() => null)]);
+  const budget = b ? h('div.grid.g3.mb', stat('Biaya AI hari ini', `$${b.todayUsd.toFixed(2)}`), stat('Anggaran harian', b.budgetUsd ? `$${b.budgetUsd}` : 'Tanpa batas'),
+    stat('Mode hemat', b.economy ? 'AKTIF — jawaban memakai AI cepat' : 'Tidak aktif')) : null;
+  // Kualitas per model (Evaluation Engine): penilaian pengguna, cadangan, jawaban terhenti, ditandai pemeriksa, latensi.
+  const quality = h('div.card.mb', h('h3', 'Kualitas per model (30 hari)'), h('p.xs.faint', 'Kepuasan = 👍 / (👍 + 👎). Latensi dan "ditandai" hanya dari jawaban jalur Central Brain.'),
+    table([{ label: 'Model', key: 'model' }, { label: 'Jawaban', num: true, render: (x) => num(x.answers) }, { label: '👍', num: true, render: (x) => num(x.up) }, { label: '👎', num: true, render: (x) => num(x.down) },
+      { label: 'Kepuasan', num: true, render: (x) => (x.satisfaction == null ? '—' : `${x.satisfaction}%`) }, { label: 'Cadangan', num: true, render: (x) => num(x.fallbacks) }, { label: 'Dihentikan', num: true, render: (x) => num(x.stopped) },
+      { label: 'Ditandai', num: true, render: (x) => num(x.flagged) }, { label: 'Latensi model', num: true, render: (x) => (x.avgModelMs == null ? '—' : `${num(x.avgModelMs)} ms`) }], q.models, { empty: 'Belum ada jawaban' }));
+  return h('div', h('div.grid.g3.mb', stat('Token masuk (30 hari)', num(d.totals.tokensIn)), stat('Token keluar (30 hari)', num(d.totals.tokensOut)), stat('Estimasi biaya', `$${d.totals.costUsd.toFixed(2)}`)), budget, quality,
+    h('div.grid.g2.mb', h('div.card', h('h3', 'Token per hari'), barChart(d.daily.map((x) => x.value), d.daily.map((x) => x.date.slice(5)))),
+      h('div.card', h('h3', 'Biaya AI per hari (USD, 14 hari)'), costDaily(b))),
     h('div.grid.g2', h('div', h('h3', 'Per model'), table([{ label: 'Model', render: (x) => `${x.model} (${x.provider})` }, { label: 'Request', num: true, render: (x) => num(x.requests) }, { label: 'Token', num: true, render: (x) => num(x.tokensIn + x.tokensOut) }, { label: 'Biaya', num: true, render: (x) => `$${x.costUsd.toFixed(3)}` }], d.byModel, { empty: 'Belum ada pemakaian' })),
       h('div', h('h3', 'Pengguna teratas'), table([{ label: 'Email', key: 'email' }, { label: 'Pesan', num: true, render: (x) => num(x.requests) }, { label: 'Token', num: true, render: (x) => num(x.tokens) }, { label: 'Biaya', num: true, render: (x) => `$${x.costUsd.toFixed(3)}` }], d.topUsers, { empty: 'Belum ada pemakaian' }))));
 }
@@ -326,7 +362,6 @@ const SET = {
   'payments.midtrans.server_key': ['Server Key', 'Dashboard Midtrans → Settings → Access Keys.'],
   'payments.midtrans.production': ['Mode uang sungguhan', 'Matikan selama uji coba. Nyalakan saat siap menerima pembayaran asli.'],
   'payments.verify_with_api': ['Cek ulang ke gateway', 'Disarankan tetap nyala: status lunas dicek ulang langsung ke Midtrans.'],
-  'payments.mock_enabled': ['Pembayaran simulasi', 'Hanya untuk uji coba — paket bisa aktif tanpa uang sungguhan. Matikan saat sudah online.'],
   'auth.email_login': ['Izinkan masuk & daftar dengan email', 'Matikan setelah Google/Apple aktif: pengguna hanya melihat tombol Google & Apple. Akun admin tetap bisa masuk dengan password di /login?admin.'],
   'auth.google.client_id': ['Client ID', 'Contoh: 1234-abcd.apps.googleusercontent.com'],
   'auth.google.client_secret': ['Client Secret', ''],
@@ -349,6 +384,8 @@ const SET = {
   'tts.elevenlabs_key': ['API key ElevenLabs', 'Dari elevenlabs.io → Profile → API Keys.'],
   'tts.elevenlabs_voice': ['ID suara ElevenLabs', 'Suara yang dipakai hologram.'],
   'ai.fallback_enabled': ['Pindah otomatis kalau AI error', 'Kalau satu penyedia AI gagal, HoWhy mencoba penyedia lain.'],
+  'ai.budget_daily_usd': ['Anggaran AI harian (USD)', '0 = tanpa batas. Bila biaya hari ini mencapai angka ini, jawaban pintar/mendalam otomatis memakai AI cepat (mode hemat) sampai besok.'],
+  'ai.anomaly_daily_usd': ['Peringatan pemakaian per pengguna (USD/hari)', '0 = mati. Admin mendapat notifikasi bila satu pengguna melewati angka ini dalam sehari. Pengguna tidak diblokir.'],
   'brain.fast': ['Level Cepat', 'ID model untuk pertanyaan ringan, urut dari yang diutamakan, pisahkan dengan koma. Kosongkan untuk memakai bawaan.'],
   'brain.smart': ['Level Pintar', 'ID model untuk menulis, analisis, dan coding biasa. Dipakai selama kuota Jawaban Pintar masih ada.'],
   'brain.deep': ['Level Mendalam', 'ID model untuk riset dan masalah sulit. Dipakai selama kuota Jawaban Mendalam masih ada.'],
@@ -371,7 +408,7 @@ const SECTIONS = [
   { id: 'pay', ic: 'card', t: 'Pembayaran', d: 'Pembayaran paket lewat payment gateway, otomatis dan tanpa konfirmasi manual.',
     guide: ['Pembeli klik bayar, lalu memilih DANA, GoPay, QRIS, atau virtual account di halaman Midtrans. Nominal terisi otomatis dan paket langsung aktif.', 'Daftar di Midtrans, salin Server Key ke bawah, lalu daftarkan alamat webhook setelah situs online.'],
     blocks: [['Payment gateway (otomatis)', 'Paket langsung aktif tanpa perlu kamu cek.', [], 'gateway'],
-      ['Lanjutan', '', ['payments.verify_with_api', 'payments.mock_enabled']]] },
+      ['Lanjutan', '', ['payments.verify_with_api']]] }, // pembayaran simulasi: otomatis mati di production (Phase 5.6), tidak bisa dinyalakan dari sini
   { id: 'login', ic: 'user', t: 'Login Google & Apple', d: 'Pengguna bisa masuk dengan satu klik. Tombolnya muncul otomatis di halaman Masuk & Daftar setelah kunci diisi.',
     guide: [`<b>Google:</b> buka console.cloud.google.com → APIs & Services → Credentials → Create Credentials → <b>OAuth client ID</b> (Web application). Isi <i>Authorized redirect URI</i> dengan <b>${location.origin}/auth/oauth/google/callback</b>, lalu salin Client ID & Client Secret ke bawah.`,
       `<b>Apple:</b> perlu akun Apple Developer (berbayar). Buat <b>Services ID</b> dengan Sign in with Apple, isi Return URL <b>${location.origin}/auth/oauth/apple/callback</b> (harus domain HTTPS, bukan localhost), lalu buat <b>Key</b> Sign in with Apple dan unduh file .p8.`,
@@ -381,7 +418,7 @@ const SECTIONS = [
     guide: ['Daftar gratis di <b>brevo.com</b>, lalu verifikasi alamat pengirim di <b>Senders</b>.', 'Buat key di <b>SMTP &amp; API → API Keys</b>.', 'Isi <b>API key Brevo</b> dan <b>Nama &amp; alamat pengirim</b>. Simpan, lalu klik <b>Kirim email uji</b>.', 'Hosting seperti Railway paket non-Pro memblokir SMTP, jadi pakai Brevo di sana.'],
     blocks: [['Pengiriman (Brevo)', '', ['email.brevo_key', 'smtp.from']], ['SMTP (opsional)', '', ['smtp.host', 'smtp.port', 'smtp.user', 'smtp.pass']], ['Notifikasi', '', ['notify.email_enabled', 'notify.email_quota', 'notify.email_billing']]] },
   { id: 'ai', ic: 'spark', t: 'AI & Suara', d: 'Pencarian web, suara hologram, dan batas jawaban AI.', note: 'API key Gemini, Claude, ChatGPT, dan OpenRouter diatur di menu AI.',
-    blocks: [['Pencarian web', '', ['search.provider', 'search.key']], ['Suara hologram', '', ['tts.provider', 'tts.elevenlabs_key', 'tts.elevenlabs_voice']], ['HoWhy Brain', 'HoWhy memilih otomatis level yang pas untuk tiap pesan.', ['brain.fast', 'brain.smart', 'brain.deep']], ['HoWhy Code', '', ['code.models']], ['Batas jawaban AI', 'Biarkan default kalau ragu.', ['ai.fallback_enabled', 'ai.max_input_chars', 'ai.max_output_tokens', 'ai.history_messages', 'ai.doc_chars', 'ai.max_concurrency']]] },
+    blocks: [['Pencarian web', '', ['search.provider', 'search.key']], ['Suara hologram', '', ['tts.provider', 'tts.elevenlabs_key', 'tts.elevenlabs_voice']], ['HoWhy Brain', 'HoWhy memilih otomatis level yang pas untuk tiap pesan.', ['brain.fast', 'brain.smart', 'brain.deep']], ['HoWhy Code', '', ['code.models']], ['Batas biaya', 'Melindungi tagihan AI platform. Pengguna tidak perlu memasukkan API key sendiri.', ['ai.budget_daily_usd', 'ai.anomaly_daily_usd']], ['Batas jawaban AI', 'Biarkan default kalau ragu.', ['ai.fallback_enabled', 'ai.max_input_chars', 'ai.max_output_tokens', 'ai.history_messages', 'ai.doc_chars', 'ai.max_concurrency']]] },
   { id: 'access', ic: 'shield', t: 'Akses & Keamanan', d: 'Pendaftaran, verifikasi, dan mode perbaikan.',
     blocks: [['Pendaftaran', '', ['security.registration_open', 'security.require_verified_email']], ['Mode perbaikan', '', ['security.maintenance_mode', 'security.maintenance_message']], ['Batas upload', '', ['upload.max_bytes', 'upload.user_quota_bytes']], ['Perlindungan spam', '', ['rate.api_per_minute', 'rate.chat_per_minute']]] },
   { id: 'gen', ic: 'home', t: 'Umum', d: 'Nama, kontak, dan logo.', brand: true,
@@ -456,8 +493,10 @@ export async function security() { return h('div.page', head('Keamanan', 'Peran 
 async function backupTab() {
   const box = h('div'); const size = (n) => `${(n / 1024).toFixed(0)} KB`;
   const draw = (backups) => box.replaceChildren(backups.length ? table([{ label: 'File', key: 'name' }, { label: 'Ukuran', render: (b) => size(b.size) }, { label: 'Dibuat', render: (b) => dt(b.createdAt) }, { label: '', render: (b) => h('button.btn.sm', { onclick: async () => { try { const res = await api('GET', `/admin/backups/${encodeURIComponent(b.name)}`, undefined, { raw: true }); const a = h('a', { href: URL.createObjectURL(await res.blob()), download: b.name }); document.body.append(a); a.click(); a.remove(); } catch (e) { fail(e); } } }, 'Unduh') }], backups) : emptyState('▤', 'Belum ada backup', 'Backup otomatis dibuat sekali sehari.'));
-  draw((await GET('/admin/backups')).backups);
-  return h('div', h('div.row.between.mb', h('p.muted.small', { style: 'margin:0' }, 'Dibuat otomatis sekali sehari, 7 terakhir disimpan. Unduh sesekali dan simpan di tempat lain, karena isinya data seluruh pengguna.'),
+  const first = await GET('/admin/backups'); draw(first.backups);
+  const encNote = first.encrypted ? h('div.alert.ok.mb', '🔒 Backup baru dienkripsi (AES-256-GCM, BACKUP_ENCRYPTION_KEY). Simpan kuncinya di tempat terpisah — tanpa kunci, backup tidak bisa dipulihkan.')
+    : h('div.alert.warn.mb', '⚠ Backup belum dienkripsi. Isi variabel lingkungan BACKUP_ENCRYPTION_KEY (minimal 16 karakter, berbeda dari APP_SECRET) lalu mulai ulang server.');
+  return h('div', encNote, h('div.row.between.mb', h('p.muted.small', { style: 'margin:0' }, 'Dibuat otomatis sekali sehari, 7 terakhir disimpan. Unduh sesekali dan simpan di tempat lain, karena isinya data seluruh pengguna.'),
     h('button.btn.primary.sm', { onclick: (e) => busy(e.target, async () => { try { const r = await POST('/admin/backups'); draw(r.backups); toast('Backup dibuat.'); } catch (er) { fail(er); } }) }, 'Buat sekarang')), box);
 }
 async function rolesTab() {

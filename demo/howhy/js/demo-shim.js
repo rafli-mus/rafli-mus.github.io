@@ -208,6 +208,22 @@ Yang bisa kamu coba di demo:
     return new Response(body, { status: 200, headers: { 'content-type': 'text/event-stream' } });
   }
 
+  // ------------------------------------------------------------ HoWhy Scholar (katalog dari demo-scholar.js)
+  function scholarGet(key, query) {
+    if (/\/tools$/.test(key) && FX[key]) {
+      const cat = query.get('category'); const q = (query.get('q') || '').toLowerCase();
+      let tools = FX[key].tools;
+      if (cat) tools = tools.filter((t) => t.category === cat);
+      if (q) tools = tools.filter((t) => (t.name + ' ' + t.description).toLowerCase().includes(q));
+      if (query.get('favorites') === '1') tools = [];
+      return json({ tools });
+    }
+    if (FX[key]) return json(FX[key]);
+    const dasar = key.split('/').slice(0, 2).join('/');
+    if (FX[dasar] && key.split('/').length === 2) return json(FX[dasar]);
+    return err(404, 'demo', 'Tidak tersedia di versi demo.');
+  }
+
   // ------------------------------------------------------------ router API palsu
   async function handle(method, path, query, body) {
     const u = st.user;
@@ -237,6 +253,7 @@ Yang bisa kamu coba di demo:
     if (p === '/public/contact') return demoMsg('Pesan terkirim (demo — tidak benar-benar dikirim).');
     if (p === '/public/settings' || p === '/public/faqs' || p === '/public/plans' || p === '/public/announcements') return json(FX[p.slice(1)]);
     if (p.startsWith('/public/pages/')) { const f = FX['public/pages/' + p.split('/').pop()]; return f ? json(f) : err(404, 'not_found', 'Halaman tidak ditemukan'); }
+    if (method === 'GET' && p.startsWith('/public/scholar/')) return scholarGet(p.slice(1), query);
     if (p.startsWith('/public/')) return err(404, 'not_found', 'Tidak tersedia di demo');
 
     if (!u) return unauth();
@@ -273,6 +290,12 @@ Yang bisa kamu coba di demo:
     }
     m = p.match(/^\/chat\/conversations\/([^/]+)\/messages\/(\d+)\/(edit|regenerate)$/);
     if (m) return sse(m[1], String(body?.content || ''), null);
+
+    // HoWhy Scholar: katalog asli (85 alat) bisa dijelajahi; menjalankan AI & menyimpan butuh server
+    if (p.startsWith('/scholar/')) {
+      if (method === 'GET') return scholarGet(p.slice(1), query);
+      return err(403, 'demo', 'HoWhy Scholar butuh server — di demo hanya katalog alatnya yang bisa dijelajahi. Coba HoWhy Chat untuk jawaban simulasi.');
+    }
 
     // data akun lainnya: rekaman asli dari server HoWhy (akun baru, paket Free)
     if (method === 'GET') {

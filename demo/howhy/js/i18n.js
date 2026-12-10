@@ -14,7 +14,8 @@
   const guess = () => { const nav = (navigator.languages && navigator.languages[0]) || navigator.language || ''; let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* abaikan */ }
     return /^(id|ms|jv|su)\b/i.test(nav) || /^Asia\/(Jakarta|Pontianak|Makassar|Jayapura)$/.test(tz) ? 'id-ID' : 'en-US'; };
   let L = detect();
-  const SKIP = 'script,style,noscript,title,textarea,code,pre,.md,.bubble,.no-i18n,[contenteditable="true"]';
+  // .sc-ud & selektor Scholar = data pengguna (judul proyek/referensi/PDF/chat, kutipan) — diterjemahkan akan mengubah makna isi pengguna
+  const SKIP = 'script,style,noscript,title,textarea,code,pre,.md,.bubble,.no-i18n,[contenteditable="true"],.sc-ud,.sc-ref > b,.sc-q-row > b,.sc-ref .small.muted,.sc-proj h3,.sc-doc > span,.sc-paper h4';
   const SKIP_ATTR = '.md,.bubble,.no-i18n'; // placeholder kotak teks tetap diterjemahkan, isinya tidak
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   const off = () => L !== 'en' || HW.path() === '/admin' || HW.path().startsWith('/admin/');

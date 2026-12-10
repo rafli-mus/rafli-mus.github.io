@@ -960,3 +960,40 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 
 /* Di HP latar chat polos, tanpa cahaya biru di tengah */
 @media(max-width:760px){body:has(.chat-view) .chat-view{background:var(--c-bg)!important}}
+/* Phase 2: penilaian jawaban, catatan pemeriksaan, usulan memori, saran lanjutan */
+.msg .tools .rate{opacity:.7}.msg .tools .rate.on{opacity:1;background:var(--panel2);border-radius:6px}
+.check-note{margin-top:8px;padding:6px 10px;border-left:2px solid var(--line2)}
+.mem-proposals{display:flex;flex-direction:column;gap:6px;margin-top:10px}.mem-prop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px dashed var(--line2);border-radius:8px}
+.follow-ups{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.follow-ups .chip{cursor:pointer;text-align:left;max-width:100%;white-space:normal}
+/* Phase 6: topbar aplikasi di HP kecil (360-480 px) — nama akun disembunyikan, judul dipotong elipsis; dulu melebar di 360 px */
+@media(max-width:480px){.topbar{gap:8px}.topbar h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}.topbar .menu .hide-m{display:none}}
+/* Product Switcher (Phase 6 final) */
+.prod-sw{position:relative}.prod-btn{font-size:17px}
+.prod-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:min(300px,calc(100vw - 24px));background:var(--panel-solid);border:1px solid var(--line2);border-radius:var(--radius);padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:2px}
+.prod-pop.left{left:0;right:auto}.prod-h{font:600 11.5px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px}
+.prod-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius-s);color:var(--text);text-decoration:none}
+.prod-item:hover{background:var(--panel2)}.prod-item.on{background:var(--panel2);color:var(--text-strong)}.prod-item.off{opacity:.55;cursor:not-allowed}
+.prod-ic{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(var(--holo-rgb),.12);color:var(--holo)}
+.prod-n{flex:1;min-width:0;display:flex;flex-direction:column}.prod-n small{color:var(--faint);font-size:11.5px}
+.side-prod{display:flex;align-items:center;gap:6px;padding:2px 4px}
+/* ===== HoWhy Scholar di halaman publik (beranda & fitur) ===== */
+.mk-scholar{gap:12px}
+.mk-sc-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)}.mk-sc-h b{color:#fff}.mk-sc-h span{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(47,107,255,.16);color:#8ab4ff}
+.mk-sc-p{margin:0;line-height:1.7;color:#d8dbe2}.mk-sc-p mark{background:rgba(47,107,255,.18);color:#9cc4ff;border-radius:5px;padding:0 4px}.mk-sc-p mark.need{background:rgba(255,209,102,.16);color:#ffd166}
+.mk-sc-ref{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.mk-sc-ref i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800}.mk-sc-ref i.ok{background:rgba(76,240,176,.16);color:#4cf0b0}.mk-sc-ref i.no{background:rgba(255,93,115,.16);color:#ff5d73}
+.mk-sc-ref b{display:block;color:#fff;font-size:13px}.mk-sc-ref span{color:#8c919c;font-size:12px}
+.sch{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,3.5vw,44px);border-radius:28px;border:1px solid var(--line);
+  background:radial-gradient(600px 300px at 0% 0%,rgba(47,107,255,.14),transparent 70%),var(--panel)}
+.sch h2{margin:10px 0 12px;font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em}
+.sch p{color:var(--muted);font-size:15.5px;line-height:1.6;margin:0 0 14px}
+.sch ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:8px}
+.sch li{display:flex;gap:10px;align-items:flex-start;color:var(--text)}.sch li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#5b9bff;background:rgba(47,107,255,.16)}
+.sch-vis{min-height:300px;border-radius:22px;padding:24px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,rgba(47,107,255,.16),transparent 65%),#07090e;border:1px solid rgba(255,255,255,.06)}
+@media(max-width:900px){.sch{grid-template-columns:1fr}.sch-vis{min-height:0;padding:18px}}
+.sch .hx-cta{justify-content:flex-start}
+/* kartu paket: fitur per produk */
+.plan-grp{display:flex;flex-direction:column;gap:8px}.plan-grp+.plan-grp{padding-top:12px;border-top:1px solid var(--line)}
+.plan-grp-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+.plan-new{font-size:10.5px;letter-spacing:.04em;padding:2px 7px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#2f6bff,#8b5cf6)}
+.plan-grp ul{font-size:13.5px;gap:7px}
