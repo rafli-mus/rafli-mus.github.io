@@ -143,7 +143,7 @@ route('/share/:token', pub.shared, { title: 'Percakapan dibagikan' }); route('/a
 route('/terms', pub.page('terms'), { title: 'Syarat & Ketentuan' }); route('/privacy', pub.page('privacy'), { title: 'Kebijakan Privasi' }); route('/p/:slug', pub.dynamicPage);
 route('/login', auth.login, { layout: 'auth', guest: true, title: 'Masuk' }); route('/register', auth.register, { layout: 'auth', guest: true, title: 'Daftar' });
 route('/forgot-password', auth.forgot, { layout: 'auth', guest: true, title: 'Lupa password' }); route('/reset-password', auth.reset, { layout: 'auth', title: 'Reset password' });
-route('/verify-email', auth.verify, { layout: 'auth', title: 'Verifikasi email' }); route('/onboarding', auth.onboarding, { layout: 'auth', auth: true, skipOnboarding: true, title: 'Selamat datang' });
+route('/verify-email', auth.verify, { layout: 'auth', title: 'Verifikasi email' }); route('/2fa-setup', auth.setup2fa, { layout: 'auth', auth: true, skipOnboarding: true, title: 'Verifikasi dua langkah' }); route('/onboarding', auth.onboarding, { layout: 'auth', auth: true, skipOnboarding: true, title: 'Selamat datang' });
 const C = { layout: 'chat', auth: true, title: 'Chat' };
 route('/app', chat.chatPage, C); route('/app/chat', chat.chatPage, { layout: 'chat', title: 'Chat' }); route('/app/chat/:id', chat.chatPage, C); route('/app/overview', app.overview, { ...A, title: 'Ringkasan' });
 route('/app/tools', app.tools, { ...A, title: 'Explore AI Tools' }); route('/app/projects', app.projects, { ...A, title: 'Projects' }); route('/app/projects/:id', app.projectDetail, { ...A, title: 'Project' });

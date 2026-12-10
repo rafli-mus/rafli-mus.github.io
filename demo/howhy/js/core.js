@@ -104,6 +104,8 @@ export async function api(method, path, body, opts = {}) {
     if (res.ok) return data;
     if (res.status === 403 && attempt === 0 && /csrf/i.test(JSON.stringify(data || {}))) continue; // token expired: refetch once
     const err = new ApiError(res.status, data);
+    // admin belum memasang 2FA (wajib): arahkan ke halaman pemasangan, bukan galat mentah
+    if (res.status === 403 && err.code === 'two_factor_setup_required' && S.user && HW.path() !== '/2fa-setup') navigate('/2fa-setup', { replace: true });
     if (res.status === 401 && S.user && !opts.quiet401) { S.user = null; toast('Sesi Anda berakhir. Silakan login kembali.', 'warn'); navigate(`/login?next=${encodeURIComponent(HW.path())}`, { replace: true }); }
     throw err;
   }

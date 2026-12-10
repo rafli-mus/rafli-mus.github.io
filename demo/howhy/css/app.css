@@ -997,3 +997,10 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 .plan-grp-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
 .plan-new{font-size:10.5px;letter-spacing:.04em;padding:2px 7px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#2f6bff,#8b5cf6)}
 .plan-grp ul{font-size:13.5px;gap:7px}
+/* verifikasi dua langkah (2FA) */
+.otp-input{font:600 22px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.35em;text-align:center}
+.qr-2fa{background:#fff;padding:8px;border-radius:12px;width:200px;height:200px;image-rendering:pixelated}
+.secret-2fa{display:block;margin-top:8px;padding:10px;border-radius:10px;background:var(--panel-2,rgba(255,255,255,.05));word-break:break-all;user-select:all}
+.setup-steps{margin:0 0 14px;padding-left:20px;line-height:1.7}
+.recovery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.recovery-grid code{padding:8px 10px;border-radius:8px;text-align:center;background:var(--panel-2,rgba(255,255,255,.05));border:1px solid var(--line)}

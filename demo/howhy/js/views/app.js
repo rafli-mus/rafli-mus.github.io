@@ -1,6 +1,7 @@
 // User dashboard pages (everything except chat and billing, which have their own modules).
 import { S, h, GET, POST, PATCH, PUT, DEL, api, qs, toast, fail, busy, modal, confirmDialog, promptDialog, navigate, num, dt, ago, bytes, field, formError, stat, bar, skeleton, emptyState, errorState, pager, table, statusBadge, FEATURE_LABEL, PERIOD_LABEL, PLAN_LABEL, MODE_LABEL, debounce, download, icon, avatar } from '../core.js';
 import { TOOLS, toolCard } from './public.js';
+import { twoFactorCard } from './auth.js';
 
 function apiFail(e) { if (e?.details?.upgrade) toast(h('span', e.message, ' ', h('a', { href: '/app/subscription', 'data-link': '' }, 'Upgrade →')), 'warn', 8000); else fail(e); }
 
@@ -292,7 +293,7 @@ export async function security() {
       actions: [{ label: 'Batal' }, { label: 'Hapus akun saya', kind: 'danger', onClick: async (close) => { try { await POST('/account/delete', { password: inp.value }); close(); S.user = null; S.csrf = null; navigate('/'); toast('Akun dijadwalkan untuk dihapus.'); } catch (e) { fail(e); return false; } } }] });
   } }, 'Hapus akun saya');
   return h('div.page', h('div.page-h', h('div', h('h2', 'Security Settings'), h('p', 'Password, sesi login, API key, dan penghapusan akun.'))),
-    h('div.col.gap-l', h('div.card', h('h3', 'Ubah password'), pw), h('div.card', h('h3', 'Sesi aktif'), sessionsBox), h('div.card', h('h3', 'API key sendiri (BYOK)'), h('p.muted.small', 'Gunakan kunci milik Anda agar pemakaian ditagihkan ke penyedia langsung. Kunci tidak pernah ditampilkan kembali.'), keysBox),
+    h('div.col.gap-l', h('div.card', h('h3', 'Ubah password'), pw), twoFactorCard(), h('div.card', h('h3', 'Sesi aktif'), sessionsBox), h('div.card', h('h3', 'API key sendiri (BYOK)'), h('p.muted.small', 'Gunakan kunci milik Anda agar pemakaian ditagihkan ke penyedia langsung. Kunci tidak pernah ditampilkan kembali.'), keysBox),
       h('div.card', h('h3', 'Riwayat login'), historyBox), h('div.card', { style: 'border-color:rgba(255,93,115,.4)' }, h('h3', { style: 'color:var(--red)' }, 'Zona berbahaya'), h('p.muted', 'Menghapus akun bersifat permanen setelah masa tenggang 30 hari.'), del)));
 }
 

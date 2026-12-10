@@ -291,6 +291,10 @@ Yang bisa kamu coba di demo:
     m = p.match(/^\/chat\/conversations\/([^/]+)\/messages\/(\d+)\/(edit|regenerate)$/);
     if (m) return sse(m[1], String(body?.content || ''), null);
 
+    // verifikasi dua langkah: status saja; pemasangan butuh server
+    if (p === '/account/2fa' && method === 'GET') return json({ enabled: false, required: false, recoveryCodesLeft: 0 });
+    if (p.startsWith('/account/2fa/')) return err(403, 'demo', 'Verifikasi dua langkah tidak tersedia di versi demo.');
+
     // HoWhy Scholar: katalog asli (85 alat) bisa dijelajahi; menjalankan AI & menyimpan butuh server
     if (p.startsWith('/scholar/')) {
       if (method === 'GET') return scholarGet(p.slice(1), query);

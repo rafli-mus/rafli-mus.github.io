@@ -489,15 +489,39 @@ export async function systemSettings(ctx) {
 }
 
 // ---------------------------------------------------------------- security
-export async function security() { return h('div.page', head('Keamanan', 'Peran admin, izin, dan catatan aktivitas.'), tabs([...(can('roles.manage') ? [['roles', 'Role & izin', rolesTab]] : []), ['audit', 'Audit log', auditTab], ...(can('settings.manage') ? [['backup', 'Backup', backupTab]] : [])])); }
+export async function security() { return h('div.page', head('Keamanan', 'Peran admin, izin, dan catatan aktivitas.'), tabs([...(can('roles.manage') ? [['roles', 'Role & izin', rolesTab]] : []), ['errors', 'Error server', errorsTab], ['audit', 'Audit log', auditTab], ...(can('settings.manage') ? [['backup', 'Backup', backupTab]] : [])])); }
+function errorsTab() {
+  let status = 'open'; const box = h('div');
+  const load = async () => {
+    box.replaceChildren(skeleton(4, 28));
+    try {
+      const r = await GET(`/admin/security/errors?status=${status}`);
+      const pick = h('div.row.between.mb', h('p.muted.small', { style: 'margin:0' }, `Error server dikelompokkan per jenis. Admin mendapat email paling sering sekali per 6 jam untuk error yang sama. Belum selesai: ${r.open}.`),
+        h('select.input', { style: 'max-width:180px', onchange: (e) => { status = e.target.value; load(); } }, h('option', { value: 'open', selected: status === 'open' }, 'Belum selesai'), h('option', { value: 'resolved', selected: status === 'resolved' }, 'Sudah selesai')));
+      const detail = (x) => modal({ title: x.event, wide: true, body: h('div.col', h('p', h('b', `${x.method || ''} ${x.route || ''}`)), h('p', x.message || '-'),
+        h('p.small.muted', `${x.occurrences}× · pertama ${dt(x.first_seen_at)} · terakhir ${dt(x.last_seen_at)} · ID permintaan ${x.last_request_id || '-'}`),
+        x.stack ? h('pre.small', { style: 'white-space:pre-wrap;max-height:320px;overflow:auto' }, x.stack) : null), actions: [{ label: 'Tutup' }] });
+      box.replaceChildren(pick, r.errors.length ? table([
+        { label: 'Error', render: (x) => h('div', h('b', x.event), h('div.small.muted', `${x.method || ''} ${x.route || ''}`), h('div.small', String(x.message || '').slice(0, 140))) },
+        { label: 'Jumlah', render: (x) => `${x.occurrences}×` }, { label: 'Terakhir', render: (x) => dt(x.last_seen_at) },
+        { label: '', render: (x) => h('div.row.gap-s', h('button.btn.ghost.sm', { onclick: () => detail(x) }, 'Detail'),
+          x.resolved_at ? null : h('button.btn.sm', { onclick: async (e) => { e.target.disabled = true; try { await POST(`/admin/security/errors/${x.id}/resolve`); load(); } catch (er) { fail(er); e.target.disabled = false; } } }, 'Selesai')) },
+      ], r.errors) : emptyState('✓', status === 'open' ? 'Tidak ada error yang belum selesai' : 'Belum ada error yang ditandai selesai', ''));
+    } catch (er) { box.replaceChildren(errorState(er, load)); }
+  };
+  load(); return box;
+}
 async function backupTab() {
   const box = h('div'); const size = (n) => `${(n / 1024).toFixed(0)} KB`;
   const draw = (backups) => box.replaceChildren(backups.length ? table([{ label: 'File', key: 'name' }, { label: 'Ukuran', render: (b) => size(b.size) }, { label: 'Dibuat', render: (b) => dt(b.createdAt) }, { label: '', render: (b) => h('button.btn.sm', { onclick: async () => { try { const res = await api('GET', `/admin/backups/${encodeURIComponent(b.name)}`, undefined, { raw: true }); const a = h('a', { href: URL.createObjectURL(await res.blob()), download: b.name }); document.body.append(a); a.click(); a.remove(); } catch (e) { fail(e); } } }, 'Unduh') }], backups) : emptyState('▤', 'Belum ada backup', 'Backup otomatis dibuat sekali sehari.'));
   const first = await GET('/admin/backups'); draw(first.backups);
+  const o = first.offsite || {};
+  const offNote = !o.configured ? h('div.alert.warn.mb', '⚠ Backup baru tersimpan di server ini saja. Isi BACKUP_S3_ENDPOINT, BACKUP_S3_BUCKET, BACKUP_S3_ACCESS_KEY, dan BACKUP_S3_SECRET_KEY (mis. Cloudflare R2, gratis 10 GB) agar salinan harian juga dikirim ke luar server.')
+    : h(`div.alert.${o.last?.ok ? 'ok' : o.last ? 'bad' : 'warn'}.mb`, `☁ Salinan luar server: ${o.target}. `, o.last ? (o.last.ok ? `Terakhir berhasil ${dt(o.last.at)}.` : `Terakhir GAGAL ${dt(o.last.at)}: ${o.last.error}`) : 'Belum ada salinan (dikirim bersama backup harian berikutnya).');
   const encNote = first.encrypted ? h('div.alert.ok.mb', '🔒 Backup baru dienkripsi (AES-256-GCM, BACKUP_ENCRYPTION_KEY). Simpan kuncinya di tempat terpisah — tanpa kunci, backup tidak bisa dipulihkan.')
     : h('div.alert.warn.mb', '⚠ Backup belum dienkripsi. Isi variabel lingkungan BACKUP_ENCRYPTION_KEY (minimal 16 karakter, berbeda dari APP_SECRET) lalu mulai ulang server.');
-  return h('div', encNote, h('div.row.between.mb', h('p.muted.small', { style: 'margin:0' }, 'Dibuat otomatis sekali sehari, 7 terakhir disimpan. Unduh sesekali dan simpan di tempat lain, karena isinya data seluruh pengguna.'),
-    h('button.btn.primary.sm', { onclick: (e) => busy(e.target, async () => { try { const r = await POST('/admin/backups'); draw(r.backups); toast('Backup dibuat.'); } catch (er) { fail(er); } }) }, 'Buat sekarang')), box);
+  return h('div', encNote, offNote, h('div.row.between.mb', h('p.muted.small', { style: 'margin:0' }, 'Dibuat otomatis sekali sehari, 7 terakhir disimpan. Unduh sesekali dan simpan di tempat lain, karena isinya data seluruh pengguna.'),
+    h('button.btn.primary.sm', { onclick: (e) => busy(e.target, async () => { try { const r = await POST('/admin/backups'); draw(r.backups); if (r.offsiteError) toast(`Backup dibuat, tapi salinan luar server gagal: ${r.offsiteError}`, 'warn', 8000); else toast(r.offsite?.configured ? 'Backup dibuat dan disalin ke luar server.' : 'Backup dibuat.'); } catch (er) { fail(er); } }) }, 'Buat sekarang')), box);
 }
 async function rolesTab() {
   const { roles, permissions } = await GET('/admin/security/roles'); const box = h('div'); const reload = async () => { box.replaceChildren(await rolesTab()); };

@@ -1,4 +1,4 @@
-import { S, h, POST, GET, PATCH, field, formError, busy, toast, navigate, fail, spinner } from '../core.js';
+import { S, h, POST, GET, PATCH, field, formError, busy, toast, navigate, fail, spinner, modal, promptDialog, download } from '../core.js';
 
 const brand = () => h('a.brand', { href: '/', 'data-link': '' }, h('img', { src: '/demo/howhy/img/howhy-logo.svg', alt: 'HoWhy AI' }), h('span', (S.settings['platform.name'] || 'HoWhy AI').split(' ')[0]));
 const pwScore = (p) => { let s = 0; if (p.length >= 8) s++; if (p.length >= 12) s++; if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++; if (/\d/.test(p)) s++; if (/[^A-Za-z0-9]/.test(p)) s++; return Math.min(4, s); };
@@ -17,6 +17,7 @@ const afterLogin = (user, next) => {
   const relang = window.HoWhyI18n && user.locale ? window.HoWhyI18n.set(user.locale, { reload: false, source: 'account' }) : false;
   const safe = safeNext(next);
   if ((user.permissions || []).includes('dashboard.admin')) { // akun admin khusus panel admin
+    if (user.twoFactor?.required && !user.twoFactor.enabled) { navigate('/2fa-setup', { replace: true }); return; }
     sessionStorage.setItem('howhy.adminWelcome', '1');
     navigate(safe.startsWith('/admin') ? safe : '/admin', { replace: true }); return;
   }
@@ -54,13 +55,117 @@ export async function login(ctx) {
     h('button.btn.primary.block', { type: 'submit' }, 'Masuk'));
   form.addEventListener('submit', (e) => { e.preventDefault(); err.classList.add('hidden'); busy(form.querySelector('button[type=submit]'), async () => {
     const f = new FormData(form);
-    try { const r = await POST('/auth/login', { email: f.get('email'), password: f.get('password'), remember: f.get('remember') === 'on' }); afterLogin(r.user, ctx.query.next); }
+    try {
+      const r = await POST('/auth/login', { email: f.get('email'), password: f.get('password'), remember: f.get('remember') === 'on' });
+      if (r.twoFactor) { wrap.replaceChildren(...codeStep(ctx)); return; }
+      afterLogin(r.user, ctx.query.next);
+    }
     catch (er) { err.textContent = er.status === 429 ? er.message : er.message; err.classList.remove('hidden'); form.querySelector('[name=password]').value = ''; }
   }); });
+  const wrap = h('div');
+  // setelah Google/Apple: akun ber-2FA langsung ke langkah kode (tantangan ada di cookie httpOnly)
+  if (ctx.query.step === '2fa') { wrap.append(...codeStep(ctx)); return card(wrap); }
   // /login?admin: jalan masuk admin dengan password (tidak ditampilkan ke pengguna)
-  if (ctx.query.admin !== undefined) { setTimeout(() => form.email.focus(), 50); return card(h('h2', 'Masuk admin'), h('p.sub', 'Masuk dengan email dan password akun admin.'), form); }
-  return card(h('h2', 'Selamat datang kembali'), h('p.sub', 'Masuk untuk melanjutkan ke HoWhy.'), oauthButtons(ctx.query.next), emailOn() ? emailToggle('Masuk dengan email', form) : null,
+  if (ctx.query.admin !== undefined) { setTimeout(() => form.email.focus(), 50); wrap.append(h('h2', 'Masuk admin'), h('p.sub', 'Masuk dengan email dan password akun admin.'), form); return card(wrap); }
+  wrap.append(h('h2', 'Selamat datang kembali'), h('p.sub', 'Masuk untuk melanjutkan ke HoWhy.'), oauthButtons(ctx.query.next), emailOn() ? emailToggle('Masuk dengan email', form) : null,
     h('p.center.small.muted', { style: 'margin:18px 0 0' }, 'Belum punya akun? ', h('a', { href: withNext('/register', ctx.query.next), 'data-link': '' }, 'Daftar gratis')));
+  return card(wrap);
+}
+
+// ---------------------------------------------------------------- verifikasi dua langkah (2FA)
+function codeStep(ctx) {
+  let recovery = false;
+  const err = h('div.alert.bad.hidden', { role: 'alert' });
+  const inp = h('input.input.otp-input', { name: 'code', required: true, inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, placeholder: '123456', 'aria-label': 'Kode 6 digit' });
+  const lbl = h('span', 'Kode 6 digit');
+  const sub = h('p.sub', 'Buka aplikasi autentikator (Google Authenticator, Microsoft Authenticator, dll.) lalu masukkan kodenya.');
+  const toggle = h('button.btn.ghost.block', { type: 'button', style: 'margin-top:8px', onclick: () => {
+    recovery = !recovery;
+    Object.assign(inp, recovery ? { inputMode: 'text', maxLength: 11, placeholder: 'XXXXX-XXXXX', autocomplete: 'off' } : { inputMode: 'numeric', maxLength: 6, placeholder: '123456', autocomplete: 'one-time-code' });
+    inp.value = ''; lbl.textContent = recovery ? 'Kode cadangan' : 'Kode 6 digit';
+    toggle.textContent = recovery ? 'Pakai kode dari aplikasi' : 'Pakai kode cadangan'; inp.focus();
+  } }, 'Pakai kode cadangan');
+  const form = h('form.col', { novalidate: true }, h('label.field', lbl, inp), err, h('button.btn.primary.block', { type: 'submit' }, 'Verifikasi'));
+  if (!recovery) inp.addEventListener('input', () => { if (!recovery && /^\d{6}$/.test(inp.value)) form.requestSubmit(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); err.classList.add('hidden'); busy(form.querySelector('button[type=submit]'), async () => {
+    try {
+      const r = await POST('/auth/login/2fa', { code: inp.value.trim() });
+      if (r.usedRecovery) toast('Kode cadangan terpakai. Buat kode baru di Keamanan bila sisanya sedikit.', 'warn', 7000);
+      afterLogin(r.user, r.next || ctx.query.next);
+    } catch (er) {
+      if (er.code === 'two_factor_expired' || er.data?.error?.code === 'two_factor_expired') { toast(er.message, 'warn'); navigate('/login', { replace: true }); return; }
+      err.textContent = er.message; err.classList.remove('hidden'); inp.value = ''; inp.focus();
+    }
+  }); });
+  setTimeout(() => inp.focus(), 50);
+  return [h('h2', 'Verifikasi dua langkah'), sub, form, toggle,
+    h('p.center.small.muted', { style: 'margin:14px 0 0' }, h('a', { href: '/login', 'data-link': '' }, '← Kembali ke halaman masuk'))];
+}
+
+function recoveryBox(codes) {
+  const text = `Kode cadangan HoWhy AI (setiap kode hanya bisa dipakai sekali)\n\n${codes.join('\n')}\n`;
+  return h('div.col',
+    h('div.alert.warn', 'Simpan kode cadangan ini di tempat aman. Kode ini hanya ditampilkan sekali dan dipakai bila HP Anda hilang.'),
+    h('div.recovery-grid.mono', codes.map((c) => h('code', c))),
+    h('div.row.wrap', { style: 'gap:8px' },
+      h('button.btn.sm', { type: 'button', onclick: () => navigator.clipboard?.writeText(text).then(() => toast('Disalin'), () => toast('Gagal menyalin', 'err')) }, 'Salin'),
+      h('button.btn.sm', { type: 'button', onclick: () => download('howhy-kode-cadangan.txt', new Blob([text], { type: 'text/plain' })) }, 'Unduh .txt')));
+}
+
+// /2fa-setup: pasang 2FA (wajib untuk admin sebelum panel admin terbuka)
+export async function setup2fa() {
+  const st = await GET('/account/2fa');
+  const isAdmin = (S.user?.permissions || []).includes('dashboard.admin');
+  const after = () => { if (isAdmin) sessionStorage.setItem('howhy.adminWelcome', '1'); navigate(isAdmin ? '/admin' : '/app/security', { replace: true }); };
+  if (st.enabled) return card(h('h2', '2FA sudah aktif'), h('p.sub', 'Akun Anda sudah dilindungi verifikasi dua langkah.'), h('button.btn.primary.block', { onclick: after }, 'Lanjutkan'));
+  const box = h('div.col');
+  const start = h('button.btn.primary.block', { onclick: (e) => busy(e.currentTarget, async () => {
+    try {
+      const s = await POST('/account/2fa/setup');
+      const err = h('div.alert.bad.hidden', { role: 'alert' });
+      const inp = h('input.input.otp-input', { name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, placeholder: '123456', required: true });
+      const form = h('form.col', { novalidate: true }, h('label.field', 'Masukkan kode 6 digit dari aplikasi', inp), err, h('button.btn.primary.block', { type: 'submit' }, 'Aktifkan 2FA'));
+      form.addEventListener('submit', (ev) => { ev.preventDefault(); err.classList.add('hidden'); busy(form.querySelector('button[type=submit]'), async () => {
+        try {
+          const r = await POST('/account/2fa/confirm', { code: inp.value.trim() });
+          if (S.user) S.user.twoFactor = { ...(S.user.twoFactor || {}), enabled: true };
+          box.replaceChildren(h('h3', '2FA aktif ✓'), recoveryBox(r.recoveryCodes), h('button.btn.primary.block', { style: 'margin-top:12px', onclick: after }, 'Saya sudah menyimpannya, lanjutkan'));
+        } catch (er) { err.textContent = er.message; err.classList.remove('hidden'); inp.value = ''; inp.focus(); }
+      }); });
+      box.replaceChildren(
+        h('ol.small.setup-steps', h('li', 'Pasang aplikasi autentikator di HP (Google Authenticator, Microsoft Authenticator, atau 2FAS).'), h('li', 'Pindai kode QR di bawah dengan aplikasi itu.'), h('li', 'Masukkan kode 6 digit yang muncul.')),
+        h('div.center', h('img.qr-2fa', { src: s.qr, alt: 'Kode QR 2FA', width: 200, height: 200 })),
+        h('details.small', h('summary', 'Tidak bisa memindai? Masukkan kode manual'), h('code.mono.secret-2fa', s.secret.replace(/(.{4})/g, '$1 ').trim())),
+        form);
+      setTimeout(() => inp.focus(), 50);
+    } catch (er) { fail(er); }
+  }) }, 'Mulai pasang 2FA');
+  box.append(start);
+  return card(h('h2', 'Verifikasi dua langkah'),
+    h('p.sub', st.required ? 'Akun admin wajib memakai verifikasi dua langkah sebelum membuka panel admin.' : 'Tambahkan lapisan keamanan: selain password, masuk juga butuh kode dari HP Anda.'),
+    box, h('p.center.small.muted', { style: 'margin:14px 0 0' }, h('a', { href: '#', onclick: async (e) => { e.preventDefault(); await POST('/auth/logout').catch(() => {}); S.user = null; navigate('/login', { replace: true }); } }, 'Keluar')));
+}
+
+// Kartu di halaman Keamanan
+export function twoFactorCard() {
+  const body = h('div', spinner());
+  async function load() {
+    try {
+      const st = await GET('/account/2fa');
+      const ask = (title) => promptDialog({ title, label: 'Kode 6 digit dari aplikasi, atau kode cadangan', confirmLabel: 'Lanjutkan' });
+      body.replaceChildren(st.enabled
+        ? h('div.col', h('p', h('span.badge.ok', 'Aktif'), ' ', h('span.muted.small', `Sisa kode cadangan: ${st.recoveryCodesLeft}`)),
+          h('div.row.wrap', { style: 'gap:8px' },
+            h('button.btn.sm', { onclick: async () => { const code = await ask('Buat ulang kode cadangan'); if (!code) return;
+              try { const r = await POST('/account/2fa/recovery-codes', { code }); modal({ title: 'Kode cadangan baru', body: recoveryBox(r.recoveryCodes), actions: [{ label: 'Selesai', kind: 'primary' }] }); load(); } catch (er) { fail(er); } } }, 'Buat ulang kode cadangan'),
+            st.required ? null : h('button.btn.ghost.sm', { style: 'color:var(--red)', onclick: async () => { const code = await ask('Matikan 2FA'); if (!code) return;
+              try { await POST('/account/2fa/disable', { code }); toast('2FA dimatikan'); load(); } catch (er) { fail(er); } } }, 'Matikan 2FA')))
+        : h('div.col', h('p.muted', 'Belum aktif. Selain password, masuk juga akan meminta kode dari aplikasi autentikator di HP Anda.'),
+          h('div', h('a.btn.primary.sm', { href: '/2fa-setup', 'data-link': '' }, 'Pasang 2FA'))));
+    } catch (er) { body.replaceChildren(h('p.muted', er.message)); }
+  }
+  load();
+  return h('div.card', h('h3', 'Verifikasi dua langkah (2FA)'), body);
 }
 
 export async function register(ctx = { query: {} }) {
