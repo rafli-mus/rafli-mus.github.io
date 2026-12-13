@@ -124,6 +124,10 @@ Ada dua cara memakaiku:
 > ⚠️ Kamu sedang membuka **versi demo** di portofolio Rafli. Jawabanku di sini **disimulasikan** — versi aslinya terhubung ke model AI seperti Gemini, Claude, dan GPT.
 
 Coba tanyakan: *"Kenapa langit berwarna biru?"* atau *"Bagaimana cara kerja internet?"*`,
+    pembuat: `Aku dibuat oleh **Rafli Musthofa**, mahasiswa **Program Studi Teknik Informatika** 👨‍💻
+
+Kalau mau kenalan atau lihat karya-karya lainnya, mampir ke portofolionya:
+🔗 [rafli-mus.github.io](https://rafli-mus.github.io)`,
     salam: `Halo juga! 😊 Aku HoWhy. Mau tanya apa hari ini? Aku paling suka pertanyaan yang diawali **"bagaimana"** atau **"kenapa"**.
 
 _(Ini versi demo — jawabannya disimulasikan.)_`,
@@ -148,8 +152,11 @@ Yang bisa kamu coba di demo:
     const out = Math.round(v * 1e6) / 1e6;
     return `Hasilnya:\n\n$$${expr.replace(/\*/g, '\\times ').replace(/\//g, '\\div ')} = ${out.toLocaleString('id-ID')}$$\n\nUrutan pengerjaan: kurung → pangkat → kali/bagi → tambah/kurang. 🧮`;
   }
+  const isCreator = (t) => /\b(pembuat|pencipta|pengembang|developer|creator|founder|maker)(mu|nya)?\b/.test(t)
+    || (/(buat|bikin|cipta|kembang|made|create|built|develop)/.test(t) && /\b(siapa|who)\b/.test(t) && /\b(kamu|kau|anda|howhy|you|mu)\b|\wmu\b/.test(t));
   function answer(q) {
     const t = q.toLowerCase();
+    if (isCreator(t)) return A.pembuat;
     const c = calc(q); if (c) return c;
     if (/internet/.test(t)) return A.internet;
     if (/langit|biru|rayleigh/.test(t)) return A.langit;
@@ -161,6 +168,7 @@ Yang bisa kamu coba di demo:
   }
   const voice = (q) => {
     const t = q.toLowerCase(); const c = calc(q);
+    if (isCreator(t)) return { reply: 'Aku dibuat oleh Rafli Musthofa, mahasiswa Teknik Informatika. Link portofolionya ada di layar ya.', detail: A.pembuat };
     if (c) return { reply: 'Hasilnya sudah aku tampilkan di layar ya.', detail: c };
     if (/langit|biru/.test(t)) return { reply: 'Langit biru karena cahaya biru paling banyak dihamburkan oleh molekul udara. Ini disebut hamburan Rayleigh.', detail: A.langit };
     if (/internet/.test(t)) return { reply: 'Internet bekerja seperti kantor pos raksasa: data dipecah jadi paket kecil, diberi alamat, lalu dikirim lewat banyak router sampai tujuan.', detail: A.internet };
